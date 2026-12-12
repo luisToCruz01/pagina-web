@@ -7,6 +7,8 @@ import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { cn } from "@/app/lib/cn";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy, type Locale } from "@/app/lib/i18n";
 
 // Seccion inspirada en "Use Cases" de la referencia Xirex: la seccion se queda
 // fija mientras haces scroll y recorre seis areas de la empresa. Las figuras
@@ -75,47 +77,124 @@ const SHAPES: Shape[][] = [
   ],
 ];
 
-const USE_CASES = [
-  {
-    area: "Ventas",
-    slug: "ventas",
-    help: "Ayudamos a los equipos de ventas a atender leads más rápido, dar seguimiento a tiempo y ordenar la información de cada cliente.",
-    get: ["Seguimiento de leads con IA", "Reactivación de base de datos", "CRM conectado"],
-  },
-  {
-    area: "Marketing",
-    slug: "marketing",
-    help: "Ayudamos a los equipos de marketing a producir contenido más rápido, ejecutar campañas y entender mejor a sus clientes.",
-    get: ["Secuencias de nutrición", "Reportes automáticos de campañas", "Asistente de contenido con IA"],
-  },
-  {
-    area: "Finanzas",
-    slug: "finanzas",
-    help: "Reducimos el trabajo manual en reportes, procesamiento de documentos y operación financiera.",
-    get: ["Procesamiento de documentos", "Reportes automáticos", "Asistente financiero con IA"],
-  },
-  {
-    area: "Operaciones",
-    slug: "operaciones",
-    help: "Agilizamos la operación diaria con flujos automáticos, respuestas más rápidas y procesos conectados.",
-    get: ["Automatización de flujos", "Integración de sistemas", "Tableros de operación"],
-  },
-  {
-    area: "Recursos humanos",
-    slug: "recursos-humanos",
-    help: "Simplificamos los procesos de personas con atención rápida al equipo, onboarding ordenado e información centralizada.",
-    get: ["Asistente interno con IA", "Onboarding automatizado", "Base de conocimiento"],
-  },
-  {
-    area: "Atención al cliente",
-    slug: "atencion-al-cliente",
-    help: "Ayudamos a tu equipo de soporte a responder más rápido, resolver con eficiencia y dar una experiencia consistente.",
-    get: ["Agente de atención 24/7", "Escalamiento a humano", "Base de conocimiento"],
-  },
-];
+type UseCase = { area: string; slug: string; help: string; get: string[] };
 
-// Enlaces del menu "Casos de uso": /#uso-<slug> lleva directo al area
-export const USE_CASE_LINKS = USE_CASES.map((uc) => ({ label: uc.area, href: `/#uso-${uc.slug}` }));
+// Los slugs (#uso-<slug>) son iguales en todos los idiomas
+const SLUGS = ["ventas", "marketing", "finanzas", "operaciones", "recursos-humanos", "atencion-al-cliente"];
+
+const CASES_COPY: Copy<Omit<UseCase, "slug">[]> = {
+  es: [
+    {
+      area: "Ventas",
+      help: "Ayudamos a los equipos de ventas a atender leads más rápido, dar seguimiento a tiempo y ordenar la información de cada cliente.",
+      get: ["Seguimiento de leads con IA", "Reactivación de base de datos", "CRM conectado"],
+    },
+    {
+      area: "Marketing",
+      help: "Ayudamos a los equipos de marketing a producir contenido más rápido, ejecutar campañas y entender mejor a sus clientes.",
+      get: ["Secuencias de nutrición", "Reportes automáticos de campañas", "Asistente de contenido con IA"],
+    },
+    {
+      area: "Finanzas",
+      help: "Reducimos el trabajo manual en reportes, procesamiento de documentos y operación financiera.",
+      get: ["Procesamiento de documentos", "Reportes automáticos", "Asistente financiero con IA"],
+    },
+    {
+      area: "Operaciones",
+      help: "Agilizamos la operación diaria con flujos automáticos, respuestas más rápidas y procesos conectados.",
+      get: ["Automatización de flujos", "Integración de sistemas", "Tableros de operación"],
+    },
+    {
+      area: "Recursos humanos",
+      help: "Simplificamos los procesos de personas con atención rápida al equipo, onboarding ordenado e información centralizada.",
+      get: ["Asistente interno con IA", "Onboarding automatizado", "Base de conocimiento"],
+    },
+    {
+      area: "Atención al cliente",
+      help: "Ayudamos a tu equipo de soporte a responder más rápido, resolver con eficiencia y dar una experiencia consistente.",
+      get: ["Agente de atención 24/7", "Escalamiento a humano", "Base de conocimiento"],
+    },
+  ],
+  en: [
+    {
+      area: "Sales",
+      help: "We help sales teams respond to leads faster, follow up on time and keep every client's information organized.",
+      get: ["AI lead follow-up", "Database reactivation", "Connected CRM"],
+    },
+    {
+      area: "Marketing",
+      help: "We help marketing teams produce content faster, run campaigns and understand their customers better.",
+      get: ["Nurture sequences", "Automated campaign reports", "AI content assistant"],
+    },
+    {
+      area: "Finance",
+      help: "We cut the manual work in reporting, document processing and day to day financial operations.",
+      get: ["Document processing", "Automated reports", "AI finance assistant"],
+    },
+    {
+      area: "Operations",
+      help: "We speed up daily operations with automated workflows, faster responses and connected processes.",
+      get: ["Workflow automation", "Systems integration", "Operations dashboards"],
+    },
+    {
+      area: "Human resources",
+      help: "We simplify people processes with fast answers for your team, organized onboarding and centralized information.",
+      get: ["AI internal assistant", "Automated onboarding", "Knowledge base"],
+    },
+    {
+      area: "Customer service",
+      help: "We help your support team answer faster, resolve issues efficiently and deliver a consistent experience.",
+      get: ["24/7 support agent", "Handoff to a person", "Knowledge base"],
+    },
+  ],
+  pt: [
+    {
+      area: "Vendas",
+      help: "Ajudamos as equipes de vendas a atender leads mais rápido, fazer o acompanhamento no tempo certo e organizar as informações de cada cliente.",
+      get: ["Acompanhamento de leads com IA", "Reativação de base de dados", "CRM conectado"],
+    },
+    {
+      area: "Marketing",
+      help: "Ajudamos as equipes de marketing a produzir conteúdo mais rápido, executar campanhas e entender melhor seus clientes.",
+      get: ["Sequências de nutrição", "Relatórios automáticos de campanhas", "Assistente de conteúdo com IA"],
+    },
+    {
+      area: "Finanças",
+      help: "Reduzimos o trabalho manual em relatórios, processamento de documentos e operação financeira.",
+      get: ["Processamento de documentos", "Relatórios automáticos", "Assistente financeiro com IA"],
+    },
+    {
+      area: "Operações",
+      help: "Agilizamos a operação diária com fluxos automáticos, respostas mais rápidas e processos conectados.",
+      get: ["Automação de fluxos", "Integração de sistemas", "Painéis de operação"],
+    },
+    {
+      area: "Recursos humanos",
+      help: "Simplificamos os processos de pessoas com atendimento rápido à equipe, onboarding organizado e informações centralizadas.",
+      get: ["Assistente interno com IA", "Onboarding automatizado", "Base de conhecimento"],
+    },
+    {
+      area: "Atendimento ao cliente",
+      help: "Ajudamos sua equipe de suporte a responder mais rápido, resolver com eficiência e oferecer uma experiência consistente.",
+      get: ["Agente de atendimento 24/7", "Encaminhamento para uma pessoa", "Base de conhecimento"],
+    },
+  ],
+};
+
+const LABELS: Copy<{ eyebrow: string; help: string; get: string; cta: string }> = {
+  es: { eyebrow: "Casos de uso", help: "Cómo ayuda", get: "Qué recibes", cta: "Habla con un experto" },
+  en: { eyebrow: "Use cases", help: "How it helps", get: "What you get", cta: "Talk to an expert" },
+  pt: { eyebrow: "Casos de uso", help: "Como ajuda", get: "O que você recebe", cta: "Fale com um especialista" },
+};
+
+function casesFor(lang: Locale): UseCase[] {
+  return CASES_COPY[lang].map((c, i) => ({ ...c, slug: SLUGS[i] }));
+}
+
+// Enlaces del menu "Casos de uso": /<idioma>#uso-<slug> lleva directo al area
+export function areaLinks(lang: Locale) {
+  return casesFor(lang).map((uc) => ({ label: uc.area, href: localeHref(lang, `/#uso-${uc.slug}`) }));
+}
 
 const CTA_HREF = "https://cal.com/rdmdco/30min";
 
@@ -123,7 +202,7 @@ const CTA_HREF = "https://cal.com/rdmdco/30min";
 function scrollToCase(el: HTMLElement, i: number) {
   const top = el.getBoundingClientRect().top + window.scrollY;
   const travel = el.offsetHeight - window.innerHeight;
-  window.scrollTo({ top: top + ((i + 0.5) / USE_CASES.length) * travel, behavior: "smooth" });
+  window.scrollTo({ top: top + ((i + 0.5) / SLUGS.length) * travel, behavior: "smooth" });
 }
 
 function ShapeArt({ index, className }: { index: number; className?: string }) {
@@ -181,8 +260,7 @@ function DividerRule({ top }: { top: number }) {
   );
 }
 
-function Details({ index }: { index: number }) {
-  const uc = USE_CASES[index];
+function Details({ uc, labels }: { uc: UseCase; labels: (typeof LABELS)["es"] }) {
   return (
     <div>
       <div className="flex items-center gap-3 text-fg-faint">
@@ -190,7 +268,7 @@ function Details({ index }: { index: number }) {
         <span className="h-px flex-1 bg-fg-faintest" />
       </div>
       <div className="grid gap-3 py-[min(1.75rem,3vh)] sm:grid-cols-[11rem_1fr] xl:grid-cols-[13rem_1fr]">
-        <span className="font-sans text-xs uppercase tracking-[0.18em] text-fg-faint">Cómo ayuda</span>
+        <span className="font-sans text-xs uppercase tracking-[0.18em] text-fg-faint">{labels.help}</span>
         <p className="font-sans text-base leading-relaxed text-fg-muted">{uc.help}</p>
       </div>
       <div className="flex items-center gap-3 text-fg-faint">
@@ -198,7 +276,7 @@ function Details({ index }: { index: number }) {
         <span className="h-px flex-1 bg-fg-faintest" />
       </div>
       <div className="grid gap-3 py-[min(1.75rem,3vh)] sm:grid-cols-[11rem_1fr] xl:grid-cols-[13rem_1fr]">
-        <span className="font-sans text-xs uppercase tracking-[0.18em] text-fg-faint">Qué recibes</span>
+        <span className="font-sans text-xs uppercase tracking-[0.18em] text-fg-faint">{labels.get}</span>
         <ul className="space-y-2.5">
           {uc.get.map((item) => (
             <li key={item} className="flex items-center gap-3 font-sans text-base text-fg-muted">
@@ -213,6 +291,9 @@ function Details({ index }: { index: number }) {
 }
 
 export function UseCases() {
+  const lang = useLang();
+  const USE_CASES = casesFor(lang);
+  const t = LABELS[lang];
   const ref = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -232,12 +313,12 @@ export function UseCases() {
     const handle = () => {
       const { hash } = window.location;
       if (!hash.startsWith("#uso-")) return;
-      const i = USE_CASES.findIndex((uc) => `#uso-${uc.slug}` === hash);
+      const i = SLUGS.findIndex((slug) => `#uso-${slug}` === hash);
       if (i < 0) return;
       if (window.matchMedia("(min-width: 1280px)").matches) {
         if (ref.current) scrollToCase(ref.current, i);
       } else {
-        document.getElementById(`uso-${USE_CASES[i].slug}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById(`uso-${SLUGS[i]}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     };
     const t = setTimeout(handle, 300);
@@ -308,7 +389,7 @@ export function UseCases() {
                 >
                   <div className="absolute left-0 right-0 top-[372px] grid grid-cols-[minmax(0,1fr)_400px]">
                     <span className="font-sans text-xs leading-[18px] uppercase tracking-[0.18em] text-fg-faint">
-                      Cómo ayuda
+                      {t.help}
                     </span>
                     <p className="font-sans text-base leading-[20.8px] text-fg-muted">
                       {USE_CASES[active].help}
@@ -316,7 +397,7 @@ export function UseCases() {
                   </div>
                   <div className="absolute left-0 right-0 top-[482px] grid grid-cols-[minmax(0,1fr)_400px]">
                     <span className="font-sans text-xs leading-[18px] uppercase tracking-[0.18em] text-fg-faint">
-                      Qué recibes
+                      {t.get}
                     </span>
                     <ul className="space-y-2">
                       {USE_CASES[active].get.map((item) => (
@@ -332,14 +413,14 @@ export function UseCases() {
 
               <div className="absolute bottom-[80px] left-0">
                 <Button href={CTA_HREF} external variant="primary">
-                  Habla con un experto
+                  {t.cta}
                 </Button>
               </div>
             </div>
 
             {/* Columna derecha: 500px, pegada abajo */}
             <div className="absolute bottom-[80px] right-0 w-[500px]">
-              <Eyebrow sparkle>Casos de uso</Eyebrow>
+              <Eyebrow sparkle>{t.eyebrow}</Eyebrow>
               <ul className="mt-8 space-y-2">
                 {USE_CASES.map((uc, i) => (
                   <li key={uc.area}>
@@ -373,7 +454,7 @@ export function UseCases() {
       {/* Movil: las areas apiladas, sin seccion fija */}
       <section className="border-t border-rule xl:hidden" style={glow}>
         <Container className="py-section">
-          <Eyebrow sparkle>Casos de uso</Eyebrow>
+          <Eyebrow sparkle>{t.eyebrow}</Eyebrow>
           <div className="mt-10 space-y-16">
             {USE_CASES.map((uc, i) => (
               <motion.div
@@ -395,14 +476,14 @@ export function UseCases() {
                   <ShapeArt index={i} className="h-16 w-16 shrink-0" />
                 </div>
                 <div className="mt-6">
-                  <Details index={i} />
+                  <Details uc={uc} labels={t} />
                 </div>
               </motion.div>
             ))}
           </div>
           <div className="mt-12">
             <Button href={CTA_HREF} external variant="primary">
-              Habla con un experto
+              {t.cta}
             </Button>
           </div>
         </Container>

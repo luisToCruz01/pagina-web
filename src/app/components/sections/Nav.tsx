@@ -8,46 +8,99 @@ import { Container } from "@/app/components/ui/Container";
 import { Button } from "@/app/components/ui/Button";
 import { cn } from "@/app/lib/cn";
 import { ease } from "@/app/lib/motion";
-import { USE_CASE_LINKS } from "@/app/components/sections/UseCases";
+import { areaLinks } from "@/app/components/sections/UseCases";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { LanguageSwitcher, LanguageSwitcherInline } from "@/app/components/ui/LanguageSwitcher";
+import { localeHref, type Copy, type Locale } from "@/app/lib/i18n";
 
 type DropdownItem = { label: string; href: string };
 type NavItem = { label: string; href: string; dropdown?: DropdownItem[] };
 
-// En el home, /#uso-<area> no recarga: actualiza el hash y avisa a UseCases para que baje al area
-function onUseCaseClick(e: React.MouseEvent, href: string) {
-  if (!href.startsWith("/#uso-") || window.location.pathname !== "/") return;
+// En el home, /<idioma>#uso-<area> no recarga: actualiza el hash y avisa a UseCases para que baje al area
+function onUseCaseClick(e: React.MouseEvent, href: string, lang: Locale) {
+  if (!href.startsWith(`/${lang}#uso-`) || window.location.pathname !== `/${lang}`) return;
   e.preventDefault();
-  window.history.pushState(null, "", href.slice(1));
+  window.history.pushState(null, "", href.slice(lang.length + 1));
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
-const NAV_ITEMS: NavItem[] = [
-  {
-    label: "Servicios",
-    href: "/servicios",
-    dropdown: [
-      { label: "Gestión de procesos", href: "/servicios/gestion-procesos" },
-      { label: "Desarrollo de software", href: "/servicios/desarrollo-software" },
-      { label: "Arquitectura tecnológica", href: "/servicios/arquitectura" },
-      { label: "Tecnologías emergentes", href: "/servicios/tecnologias-emergentes" },
-      { label: "Pruebas de software (QA)", href: "/servicios/pruebas-qa" },
-    ],
+const COPY: Copy<{
+  services: string;
+  serviceLinks: string[];
+  systems: string;
+  useCases: string;
+  learn: string;
+  blog: string;
+  cases: string;
+  cta: string;
+  openMenu: string;
+  closeMenu: string;
+  expand: string;
+}> = {
+  es: {
+    services: "Servicios",
+    serviceLinks: ["Gestión de procesos", "Desarrollo de software", "Arquitectura tecnológica", "Tecnologías emergentes", "Pruebas de software (QA)"],
+    systems: "Sistemas",
+    useCases: "Casos de uso",
+    learn: "Aprende",
+    blog: "Blog",
+    cases: "Casos de éxito",
+    cta: "Conversemos",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    expand: "Expandir",
   },
-  { label: "Sistemas", href: "/sistemas" },
-  {
-    label: "Casos de uso",
-    href: "/#casos-de-uso",
-    dropdown: USE_CASE_LINKS,
+  en: {
+    services: "Services",
+    serviceLinks: ["Process management", "Software development", "Technology architecture", "Emerging technologies", "Software testing (QA)"],
+    systems: "Systems",
+    useCases: "Use cases",
+    learn: "Learn",
+    blog: "Blog",
+    cases: "Case studies",
+    cta: "Let's talk",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    expand: "Expand",
   },
-  {
-    label: "Aprende",
-    href: "/blog",
-    dropdown: [
-      { label: "Blog", href: "/blog" },
-      { label: "Casos de éxito", href: "/casos" },
-    ],
+  pt: {
+    services: "Serviços",
+    serviceLinks: ["Gestão de processos", "Desenvolvimento de software", "Arquitetura tecnológica", "Tecnologias emergentes", "Testes de software (QA)"],
+    systems: "Sistemas",
+    useCases: "Casos de uso",
+    learn: "Aprenda",
+    blog: "Blog",
+    cases: "Casos de sucesso",
+    cta: "Vamos conversar",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    expand: "Expandir",
   },
-];
+};
+
+const SERVICE_SLUGS = ["gestion-procesos", "desarrollo-software", "arquitectura", "tecnologias-emergentes", "pruebas-qa"];
+
+function navItems(lang: Locale): NavItem[] {
+  const t = COPY[lang];
+  const h = (href: string) => localeHref(lang, href);
+  return [
+    {
+      label: t.services,
+      href: h("/servicios"),
+      dropdown: SERVICE_SLUGS.map((slug, i) => ({ label: t.serviceLinks[i], href: h(`/servicios/${slug}`) })),
+    },
+    { label: t.systems, href: h("/sistemas") },
+    { label: t.useCases, href: h("/#casos-de-uso"), dropdown: areaLinks(lang) },
+    {
+      label: t.learn,
+      href: h("/blog"),
+      dropdown: [
+        { label: t.blog, href: h("/blog") },
+        { label: t.cases, href: h("/casos") },
+      ],
+    },
+  ];
+}
 
 function MenuIcon({ open }: { open: boolean }) {
   return open ? (
@@ -80,6 +133,9 @@ function Chevron() {
 }
 
 export function Nav() {
+  const lang = useLang();
+  const t = COPY[lang];
+  const NAV_ITEMS = navItems(lang);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -142,7 +198,7 @@ export function Nav() {
       >
         {/* Logo — left */}
         <Link
-          href="/"
+          href={localeHref(lang, "/")}
           className="font-display text-xl font-medium tracking-tight text-fg transition-opacity duration-300 hover:opacity-80"
         >
           RDMD <span className="text-accent">&amp;</span> Co.
@@ -184,7 +240,7 @@ export function Nav() {
                           key={sub.href}
                           href={sub.href}
                           onClick={(e) => {
-                            onUseCaseClick(e, sub.href);
+                            onUseCaseClick(e, sub.href, lang);
                             setOpenDropdown(null);
                           }}
                           className="block rounded-lg px-3 py-2.5 text-sm text-fg-muted transition-colors duration-200 hover:bg-fg/5 hover:text-fg"
@@ -200,16 +256,19 @@ export function Nav() {
           ))}
         </nav>
 
-        {/* CTA — desktop right */}
+        {/* Idioma + CTA — derecha en escritorio */}
+        <div className="hidden items-center gap-7 md:flex">
+        <LanguageSwitcher />
         <a
           href="https://cal.com/rdmdco/30min"
           target="_blank"
           rel="noreferrer noopener"
-          aria-label="Conversemos"
-          className="group relative hidden items-center gap-2 self-center py-1 font-sans text-sm text-fg md:inline-flex"
+          aria-label={t.cta}
+          className="group relative inline-flex items-center gap-2 self-center py-1 font-sans text-sm text-fg"
         >
           <span className="flex transition-colors duration-300 group-hover:text-accent">
-            {"Conversemos".split("").map((ch, i) => (
+            {t.cta.split("").map((ch, i) => (
+              ch === " " ? <span key={i} aria-hidden>&nbsp;</span> :
               <span
                 key={i}
                 aria-hidden
@@ -231,13 +290,14 @@ export function Nav() {
             className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
           />
         </a>
+        </div>
 
         {/* Mobile toggle */}
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
           className="text-fg md:hidden"
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
         >
           <MenuIcon open={menuOpen} />
@@ -273,7 +333,7 @@ export function Nav() {
                         )
                       }
                       className="p-3 text-fg-muted"
-                      aria-label={`Expandir ${item.label}`}
+                      aria-label={`${t.expand} ${item.label}`}
                     >
                       <span
                         className={cn(
@@ -301,7 +361,7 @@ export function Nav() {
                             key={sub.href}
                             href={sub.href}
                             onClick={(e) => {
-                              onUseCaseClick(e, sub.href);
+                              onUseCaseClick(e, sub.href, lang);
                               setMenuOpen(false);
                             }}
                             className="block py-2.5 text-sm text-fg-faint transition-colors duration-200 hover:text-fg"
@@ -315,6 +375,7 @@ export function Nav() {
                 )}
               </div>
             ))}
+            <LanguageSwitcherInline onPick={() => setMenuOpen(false)} />
             <div className="pt-4">
               <Button
                 href="https://cal.com/rdmdco/30min"
@@ -322,7 +383,7 @@ export function Nav() {
                 variant="primary"
                 className="h-11 w-full text-[13px]"
               >
-                Conversemos
+                {t.cta}
               </Button>
             </div>
           </motion.div>
