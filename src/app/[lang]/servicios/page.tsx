@@ -5,15 +5,52 @@ import { Footer } from "@/app/components/sections/Footer";
 import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
-import { SERVICES } from "@/app/lib/services-data";
+import { getServices } from "@/app/lib/services-data";
+import { asLocale, languageAlternates, localeHref, type Copy } from "@/app/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Servicios — RDMD & Co.",
-  description:
-    "Servicios de automatización y software para empresas en Latinoamérica: gestión de procesos, desarrollo a medida, arquitectura, IA y pruebas de software.",
+const COPY: Copy<{ title: string; description: string; eyebrow: string; heading: string; lead: string; more: string }> = {
+  es: {
+    title: "Servicios — RDMD & Co.",
+    description:
+      "Servicios de automatización y software para empresas en Latinoamérica: gestión de procesos, desarrollo a medida, arquitectura, IA y pruebas de software.",
+    eyebrow: "Servicios",
+    heading: "Lo que construimos para tu empresa",
+    lead: "Cada servicio se diseña a medida de tu operación. No vendemos plantillas. Diagnosticamos, diseñamos y construimos el sistema que tu negocio necesita para operar al nivel siguiente.",
+    more: "Conocer el servicio",
+  },
+  en: {
+    title: "Services — RDMD & Co.",
+    description:
+      "Automation and software services for businesses across the Americas: process management, custom development, architecture, AI and software testing.",
+    eyebrow: "Services",
+    heading: "What we build for your business",
+    lead: "Every service is designed around your operation. We do not sell templates. We assess, design and build the system your business needs to operate at the next level.",
+    more: "Explore the service",
+  },
+  pt: {
+    title: "Serviços — RDMD & Co.",
+    description:
+      "Serviços de automação e software para empresas nas Américas: gestão de processos, desenvolvimento sob medida, arquitetura, IA e testes de software.",
+    eyebrow: "Serviços",
+    heading: "O que construímos para sua empresa",
+    lead: "Cada serviço é desenhado sob medida para a sua operação. Não vendemos modelos prontos. Diagnosticamos, desenhamos e construímos o sistema que seu negócio precisa para operar no próximo nível.",
+    more: "Conhecer o serviço",
+  },
 };
 
-export default function ServicesIndexPage() {
+export async function generateMetadata({ params }: PageProps<"/[lang]/servicios">): Promise<Metadata> {
+  const lang = asLocale((await params).lang);
+  return {
+    title: COPY[lang].title,
+    description: COPY[lang].description,
+    alternates: { canonical: `/${lang}/servicios`, languages: languageAlternates("/servicios") },
+  };
+}
+
+export default async function ServicesIndexPage({ params }: PageProps<"/[lang]/servicios">) {
+  const lang = asLocale((await params).lang);
+  const t = COPY[lang];
+  const SERVICES = getServices(lang);
   return (
     <>
       <Nav />
@@ -30,17 +67,15 @@ export default function ServicesIndexPage() {
           />
           <Container className="pb-[clamp(4rem,8vw,7rem)] pt-[clamp(7rem,12vw,10rem)]">
             <div className="max-w-3xl">
-              <Eyebrow tone="accent">Servicios</Eyebrow>
+              <Eyebrow tone="accent">{t.eyebrow}</Eyebrow>
               <h1
                 className="mt-6 font-display font-light leading-[1.04] tracking-[-0.02em] text-fg"
                 style={{ fontSize: "var(--text-h1)" }}
               >
-                Lo que construimos para tu empresa
+                {t.heading}
               </h1>
               <p className="mt-7 max-w-2xl font-sans text-lg leading-relaxed text-fg-muted">
-                Cada servicio se diseña a medida de tu operación. No vendemos
-                plantillas. Diagnosticamos, diseñamos y construimos el sistema que
-                tu negocio necesita para operar al nivel siguiente.
+                {t.lead}
               </p>
             </div>
           </Container>
@@ -58,7 +93,7 @@ export default function ServicesIndexPage() {
                 return (
                   <Link
                     key={service.slug}
-                    href={`/servicios/${service.slug}`}
+                    href={localeHref(lang, `/servicios/${service.slug}`)}
                     className={`group relative overflow-hidden bg-surface p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-12 ${
                       isLastOdd
                         ? "sm:col-span-2 sm:flex sm:items-center sm:justify-between sm:gap-16"
@@ -89,7 +124,7 @@ export default function ServicesIndexPage() {
                         isLastOdd ? "mt-8 sm:mt-0" : "mt-8"
                       }`}
                     >
-                      Conocer el servicio
+                      {t.more}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M5 12h14M13 6l6 6-6 6"

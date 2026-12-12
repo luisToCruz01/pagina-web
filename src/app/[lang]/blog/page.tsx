@@ -6,16 +6,47 @@ import { Footer } from "@/app/components/sections/Footer";
 import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
-import { ARTICLES } from "@/app/lib/blog-data";
+import { getArticles } from "@/app/lib/blog-i18n";
+import { asLocale, languageAlternates, localeHref, type Copy } from "@/app/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Blog — RDMD & Co.",
-  description:
-    "Historias y conocimiento sobre automatización, procesos e inteligencia artificial aplicada para empresas en Latinoamérica.",
+const COPY: Copy<{ description: string; heading: string; lead: string; read: string; more: string }> = {
+  es: {
+    description:
+      "Historias y conocimiento sobre automatización, procesos e inteligencia artificial aplicada para empresas en Latinoamérica.",
+    heading: "Historias y conocimiento",
+    lead: "Lo que aprendemos automatizando empresas en Latinoamérica, sin relleno. Procesos, inteligencia artificial aplicada y decisiones que hacen más inteligente tu operación.",
+    read: "Leer artículo",
+    more: "Más artículos",
+  },
+  en: {
+    description: "Stories and insights on automation, processes and applied artificial intelligence for businesses across the Americas.",
+    heading: "Stories and insights",
+    lead: "What we learn automating businesses across the Americas, without the filler. Processes, applied artificial intelligence and decisions that make your operation smarter.",
+    read: "Read article",
+    more: "More articles",
+  },
+  pt: {
+    description: "Histórias e conhecimento sobre automação, processos e inteligência artificial aplicada para empresas nas Américas.",
+    heading: "Histórias e conhecimento",
+    lead: "O que aprendemos automatizando empresas nas Américas, sem enrolação. Processos, inteligência artificial aplicada e decisões que tornam sua operação mais inteligente.",
+    read: "Ler artigo",
+    more: "Mais artigos",
+  },
 };
 
-export default function BlogIndexPage() {
-  const [featured, ...rest] = [...ARTICLES].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
+  const lang = asLocale((await params).lang);
+  return {
+    title: "Blog — RDMD & Co.",
+    description: COPY[lang].description,
+    alternates: { canonical: `/${lang}/blog`, languages: languageAlternates("/blog") },
+  };
+}
+
+export default async function BlogIndexPage({ params }: PageProps<"/[lang]/blog">) {
+  const lang = asLocale((await params).lang);
+  const t = COPY[lang];
+  const [featured, ...rest] = [...getArticles(lang)].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 
   return (
     <>
@@ -38,12 +69,10 @@ export default function BlogIndexPage() {
                 className="mt-6 font-display font-light leading-[1.04] tracking-[-0.02em] text-fg"
                 style={{ fontSize: "var(--text-h1)" }}
               >
-                Historias y conocimiento
+                {t.heading}
               </h1>
               <p className="mt-7 max-w-2xl font-sans text-lg leading-relaxed text-fg-muted">
-                Lo que aprendemos automatizando empresas en Latinoamérica, sin
-                relleno. Procesos, inteligencia artificial aplicada y decisiones
-                que hacen más inteligente tu operación.
+                {t.lead}
               </p>
             </div>
           </Container>
@@ -53,7 +82,7 @@ export default function BlogIndexPage() {
         <section className="border-b border-rule">
           <Container className="py-section">
             <Link
-              href={`/blog/${featured.slug}`}
+              href={localeHref(lang, `/blog/${featured.slug}`)}
               className="group grid gap-8 md:grid-cols-2 md:gap-12"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -89,7 +118,7 @@ export default function BlogIndexPage() {
                   <span>{featured.readingTime}</span>
                 </div>
                 <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
-                  Leer artículo
+                  {t.read}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -103,12 +132,12 @@ export default function BlogIndexPage() {
         {rest.length > 0 && (
           <section className="border-b border-rule">
             <Container className="py-section">
-              <Eyebrow>Más artículos</Eyebrow>
+              <Eyebrow>{t.more}</Eyebrow>
               <div className="mt-10 grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((article) => (
                   <Link
                     key={article.slug}
-                    href={`/blog/${article.slug}`}
+                    href={localeHref(lang, `/blog/${article.slug}`)}
                     className="group relative flex flex-col overflow-hidden bg-surface transition-colors duration-500 hover:bg-surface-raised"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden">

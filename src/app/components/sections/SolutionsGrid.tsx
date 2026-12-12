@@ -5,9 +5,21 @@ import * as motion from "motion/react-client";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { stagger, staggerItem } from "@/app/lib/motion";
-import { SOLUTIONS, WA_BASE } from "@/app/lib/solutions-data";
+import { getSolutions, getWaBase } from "@/app/lib/solutions-data";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
+
+const COPY: Copy<{ oneTime: string; cta: string }> = {
+  es: { oneTime: "Pago único", cta: "Quiero esta solución" },
+  en: { oneTime: "One-time payment", cta: "I want this solution" },
+  pt: { oneTime: "Pagamento único", cta: "Quero esta solução" },
+};
 
 export function SolutionsGrid() {
+  const lang = useLang();
+  const t = COPY[lang];
+  const SOLUTIONS = getSolutions(lang);
+  const WA_BASE = getWaBase(lang);
   return (
     <motion.div
       initial="hidden"
@@ -18,7 +30,7 @@ export function SolutionsGrid() {
     >
       {SOLUTIONS.map((s, idx) => (
         <motion.article
-          key={s.title}
+          key={s.image}
           variants={staggerItem}
           className="group relative flex flex-col overflow-hidden bg-surface transition-colors duration-500 hover:bg-surface-raised"
         >
@@ -64,7 +76,7 @@ export function SolutionsGrid() {
                 {s.price}
               </span>
               <span className="font-sans text-xs uppercase tracking-[0.2em] text-fg-faint">
-                Pago único
+                {t.oneTime}
               </span>
             </div>
 
@@ -95,7 +107,7 @@ export function SolutionsGrid() {
                 external
                 variant={s.featured ? "primary" : "secondary"}
               >
-                Quiero esta solución
+                {t.cta}
               </Button>
             </div>
           </div>

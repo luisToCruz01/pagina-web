@@ -5,15 +5,50 @@ import { Footer } from "@/app/components/sections/Footer";
 import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
-import { SECTORS } from "@/app/lib/sectors-data";
+import { getSectors } from "@/app/lib/sectors-data";
+import { asLocale, languageAlternates, localeHref, type Copy } from "@/app/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Sectores — RDMD & Co.",
-  description:
-    "Automatización especializada por sector: agencias de marketing, servicios profesionales y e-commerce en Latinoamérica.",
+const COPY: Copy<{ title: string; description: string; eyebrow: string; heading: string; lead: string; more: string }> = {
+  es: {
+    title: "Sectores — RDMD & Co.",
+    description:
+      "Automatización especializada por sector: agencias de marketing, servicios profesionales y e-commerce en Latinoamérica.",
+    eyebrow: "Sectores",
+    heading: "A quién servimos",
+    lead: "Trabajamos con empresas pequeñas en Latinoamérica. Nos especializamos en agencias de marketing, pero los mismos sistemas sirven a cualquier negocio con procesos manuales que repetir.",
+    more: "Ver el sector",
+  },
+  en: {
+    title: "Industries — RDMD & Co.",
+    description: "Automation specialized by industry: marketing agencies, professional services and e-commerce across the Americas.",
+    eyebrow: "Industries",
+    heading: "Who we serve",
+    lead: "We work with small businesses across the Americas. We specialize in marketing agencies, but the same systems serve any business with manual processes to repeat.",
+    more: "See the industry",
+  },
+  pt: {
+    title: "Setores — RDMD & Co.",
+    description: "Automação especializada por setor: agências de marketing, serviços profissionais e e-commerce nas Américas.",
+    eyebrow: "Setores",
+    heading: "A quem atendemos",
+    lead: "Trabalhamos com pequenas empresas nas Américas. Somos especializados em agências de marketing, mas os mesmos sistemas servem a qualquer negócio com processos manuais repetitivos.",
+    more: "Ver o setor",
+  },
 };
 
-export default function SectorsIndexPage() {
+export async function generateMetadata({ params }: PageProps<"/[lang]/sectores">): Promise<Metadata> {
+  const lang = asLocale((await params).lang);
+  return {
+    title: COPY[lang].title,
+    description: COPY[lang].description,
+    alternates: { canonical: `/${lang}/sectores`, languages: languageAlternates("/sectores") },
+  };
+}
+
+export default async function SectorsIndexPage({ params }: PageProps<"/[lang]/sectores">) {
+  const lang = asLocale((await params).lang);
+  const t = COPY[lang];
+  const SECTORS = getSectors(lang);
   return (
     <>
       <Nav />
@@ -29,17 +64,15 @@ export default function SectorsIndexPage() {
           />
           <Container className="pb-[clamp(4rem,8vw,7rem)] pt-[clamp(7rem,12vw,10rem)]">
             <div className="max-w-3xl">
-              <Eyebrow tone="accent">Sectores</Eyebrow>
+              <Eyebrow tone="accent">{t.eyebrow}</Eyebrow>
               <h1
                 className="mt-6 font-display font-light leading-[1.04] tracking-[-0.02em] text-fg"
                 style={{ fontSize: "var(--text-h1)" }}
               >
-                A quién servimos
+                {t.heading}
               </h1>
               <p className="mt-7 max-w-2xl font-sans text-lg leading-relaxed text-fg-muted">
-                Trabajamos con empresas pequeñas en Latinoamérica. Nos
-                especializamos en agencias de marketing, pero los mismos sistemas
-                sirven a cualquier negocio con procesos manuales que repetir.
+                {t.lead}
               </p>
             </div>
           </Container>
@@ -51,7 +84,7 @@ export default function SectorsIndexPage() {
               {SECTORS.map((sector, i) => (
                 <Link
                   key={sector.slug}
-                  href={`/sectores/${sector.slug}`}
+                  href={localeHref(lang, `/sectores/${sector.slug}`)}
                   className="group relative flex flex-col justify-between overflow-hidden bg-surface p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-10"
                 >
                   <span
@@ -70,7 +103,7 @@ export default function SectorsIndexPage() {
                     </p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
-                    Ver el sector
+                    {t.more}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12h14M13 6l6 6-6 6"

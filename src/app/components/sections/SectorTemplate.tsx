@@ -17,6 +17,54 @@ import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { ease } from "@/app/lib/motion";
 import type { Sector } from "@/app/lib/sectors-data";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
+
+const COPY: Copy<{
+  cta: string;
+  challenges: string;
+  solveEyebrow: string;
+  solveTitle: string;
+  seeService: string;
+  closingTitle: string;
+  closingBody: string;
+  closingCta: string;
+  all: string;
+}> = {
+  es: {
+    cta: "Agenda tu diagnóstico",
+    challenges: "Lo que enfrentan",
+    solveEyebrow: "Cómo lo resolvemos",
+    solveTitle: "Tus servicios, traducidos a tu operación",
+    seeService: "Ver el servicio",
+    closingTitle: "¿Listo para operar al nivel siguiente?",
+    closingBody: "Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
+    closingCta: "Agenda tu diagnóstico gratuito",
+    all: "Ver todos los servicios",
+  },
+  en: {
+    cta: "Book your assessment",
+    challenges: "What they face",
+    solveEyebrow: "How we solve it",
+    solveTitle: "Our services, translated to your operation",
+    seeService: "See the service",
+    closingTitle: "Ready to operate at the next level?",
+    closingBody: "Book a 30 minute call. Free. If your case is not a fit for us, we will tell you.",
+    closingCta: "Book your free assessment",
+    all: "See all services",
+  },
+  pt: {
+    cta: "Agende seu diagnóstico",
+    challenges: "O que enfrentam",
+    solveEyebrow: "Como resolvemos",
+    solveTitle: "Nossos serviços, traduzidos para a sua operação",
+    seeService: "Ver o serviço",
+    closingTitle: "Pronto para operar no próximo nível?",
+    closingBody: "Agende uma conversa de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
+    closingCta: "Agende seu diagnóstico gratuito",
+    all: "Ver todos os serviços",
+  },
+};
 
 const ICON_MAP: Record<string, LucideIcon> = {
   "file-text": FileText,
@@ -30,6 +78,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
 const CAL_URL = "https://cal.com/rdmdco/30min";
 
 export function SectorTemplate({ sector }: { sector: Sector }) {
+  const lang = useLang();
+  const t = COPY[lang];
   return (
     <article>
       {/* === HERO === */}
@@ -61,7 +111,7 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
             </p>
             <div className="mt-9">
               <Button href={CAL_URL} external variant="primary">
-                Agenda tu diagnóstico
+                {t.cta}
               </Button>
             </div>
           </motion.div>
@@ -82,7 +132,7 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
           </motion.p>
 
           <div className="mt-16">
-            <Eyebrow>Lo que enfrentan</Eyebrow>
+            <Eyebrow>{t.challenges}</Eyebrow>
             <div className="mt-10 grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
               {sector.challenges.map((c, i) => {
                 const Icon = ICON_MAP[c.icon] ?? Plus;
@@ -120,12 +170,12 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
             transition={{ duration: 0.7, ease: ease.outCinematic }}
             className="max-w-2xl"
           >
-            <Eyebrow sparkle>Cómo lo resolvemos</Eyebrow>
+            <Eyebrow sparkle>{t.solveEyebrow}</Eyebrow>
             <h2
               className="mt-6 font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-h2)" }}
             >
-              Tus servicios, traducidos a tu operación
+              {t.solveTitle}
             </h2>
           </motion.div>
 
@@ -150,10 +200,10 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
                   </p>
                   {sol.serviceSlug && (
                     <Link
-                      href={`/servicios/${sol.serviceSlug}`}
+                      href={localeHref(lang, `/servicios/${sol.serviceSlug}`)}
                       className="mt-4 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 hover:translate-x-1"
                     >
-                      Ver el servicio
+                      {t.seeService}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M5 12h14M13 6l6 6-6 6"
@@ -208,18 +258,17 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
               className="mx-auto max-w-[20ch] font-display font-light leading-[1.02] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-display)" }}
             >
-              ¿Listo para operar al nivel siguiente?
+              {t.closingTitle}
             </h2>
             <p className="mx-auto mt-7 max-w-xl font-sans text-lg leading-relaxed text-fg-muted">
-              Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para
-              nosotros, te lo decimos.
+              {t.closingBody}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button href={CAL_URL} external variant="primary">
-                Agenda tu diagnóstico gratuito
+                {t.closingCta}
               </Button>
-              <Button href="/servicios" variant="secondary">
-                Ver todos los servicios
+              <Button href={localeHref(lang, "/servicios")} variant="secondary">
+                {t.all}
               </Button>
             </div>
           </motion.div>

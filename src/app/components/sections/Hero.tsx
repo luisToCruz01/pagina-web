@@ -24,7 +24,7 @@ const COPY: Copy<{ lines: Word[][]; tags: string[]; lead: string; cta: string; s
   en: {
     lines: [[{ text: "Practical", accent: true }], [{ text: "solutions" }, { text: "for" }], [{ text: "businesses" }]],
     tags: ["Simple.", "Practical.", "Effective."],
-    lead: "We help businesses streamline their operations, automate repetitive work and put AI solutions in place that deliver measurable value and growth.",
+    lead: "We help businesses run their operations faster, automate repetitive work and put AI solutions in place that deliver measurable value and growth.",
     cta: "Talk to an expert",
     secondary: "Meet RDMD",
   },

@@ -31,6 +31,58 @@ import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { ease } from "@/app/lib/motion";
 import type { Service } from "@/app/lib/services-data";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
+
+const COPY: Copy<{
+  cta: string;
+  how: string;
+  includes: [string, string];
+  advantages: [string, string];
+  process: [string, string];
+  faq: [string, string];
+  closingTitle: string;
+  closingBody: string;
+  closingCta: string;
+  all: string;
+}> = {
+  es: {
+    cta: "Agenda tu diagnóstico",
+    how: "Ver cómo funciona",
+    includes: ["Qué incluye", "Todo lo que necesitas, en un solo lugar"],
+    advantages: ["Ventajas", "Por qué se hace bien"],
+    process: ["Cómo trabajamos", "Un proceso claro de principio a fin"],
+    faq: ["Preguntas frecuentes", "Lo que sueles querer saber"],
+    closingTitle: "¿Listo para llevar tu operación al nivel siguiente?",
+    closingBody: "Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
+    closingCta: "Agenda tu diagnóstico gratuito",
+    all: "Ver todos los servicios",
+  },
+  en: {
+    cta: "Book your assessment",
+    how: "See how it works",
+    includes: ["What's included", "Everything you need, in one place"],
+    advantages: ["Advantages", "Why it is done right"],
+    process: ["How we work", "A clear process from start to finish"],
+    faq: ["Frequently asked questions", "What you usually want to know"],
+    closingTitle: "Ready to take your operation to the next level?",
+    closingBody: "Book a 30 minute call. Free. If your case is not a fit for us, we will tell you.",
+    closingCta: "Book your free assessment",
+    all: "See all services",
+  },
+  pt: {
+    cta: "Agende seu diagnóstico",
+    how: "Ver como funciona",
+    includes: ["O que inclui", "Tudo o que você precisa, em um só lugar"],
+    advantages: ["Vantagens", "Por que é bem feito"],
+    process: ["Como trabalhamos", "Um processo claro do início ao fim"],
+    faq: ["Perguntas frequentes", "O que você costuma querer saber"],
+    closingTitle: "Pronto para levar sua operação ao próximo nível?",
+    closingBody: "Agende uma conversa de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
+    closingCta: "Agende seu diagnóstico gratuito",
+    all: "Ver todos os serviços",
+  },
+};
 
 const ICON_MAP: Record<string, LucideIcon> = {
   "git-branch": GitBranch,
@@ -57,6 +109,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
 const CAL_URL = "https://cal.com/rdmdco/30min";
 
 export function ServiceTemplate({ service }: { service: Service }) {
+  const lang = useLang();
+  const t = COPY[lang];
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -92,10 +146,10 @@ export function ServiceTemplate({ service }: { service: Service }) {
             </p>
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Button href={CAL_URL} external variant="primary">
-                Agenda tu diagnóstico
+                {t.cta}
               </Button>
               <Button href="#proceso" variant="secondary">
-                Ver cómo funciona
+                {t.how}
               </Button>
             </div>
           </motion.div>
@@ -112,12 +166,12 @@ export function ServiceTemplate({ service }: { service: Service }) {
             transition={{ duration: 0.7, ease: ease.outCinematic }}
             className="max-w-2xl"
           >
-            <Eyebrow>Qué incluye</Eyebrow>
+            <Eyebrow>{t.includes[0]}</Eyebrow>
             <h2
               className="mt-6 font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-h2)" }}
             >
-              Todo lo que necesitas, en un solo lugar
+              {t.includes[1]}
             </h2>
           </motion.div>
 
@@ -165,12 +219,12 @@ export function ServiceTemplate({ service }: { service: Service }) {
             transition={{ duration: 0.7, ease: ease.outCinematic }}
             className="max-w-2xl"
           >
-            <Eyebrow sparkle>Ventajas</Eyebrow>
+            <Eyebrow sparkle>{t.advantages[0]}</Eyebrow>
             <h2
               className="mt-6 font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-h2)" }}
             >
-              Por qué se hace bien
+              {t.advantages[1]}
             </h2>
           </motion.div>
 
@@ -225,12 +279,12 @@ export function ServiceTemplate({ service }: { service: Service }) {
             transition={{ duration: 0.7, ease: ease.outCinematic }}
             className="max-w-2xl"
           >
-            <Eyebrow>Cómo trabajamos</Eyebrow>
+            <Eyebrow>{t.process[0]}</Eyebrow>
             <h2
               className="mt-6 font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-h2)" }}
             >
-              Un proceso claro de principio a fin
+              {t.process[1]}
             </h2>
           </motion.div>
 
@@ -292,12 +346,12 @@ export function ServiceTemplate({ service }: { service: Service }) {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: ease.outCinematic }}
             >
-              <Eyebrow>Preguntas frecuentes</Eyebrow>
+              <Eyebrow>{t.faq[0]}</Eyebrow>
               <h2
                 className="mt-6 font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
                 style={{ fontSize: "var(--text-h2)" }}
               >
-                Lo que sueles querer saber
+                {t.faq[1]}
               </h2>
             </motion.div>
 
@@ -357,18 +411,17 @@ export function ServiceTemplate({ service }: { service: Service }) {
               className="mx-auto max-w-[20ch] font-display font-light leading-[1.02] tracking-[-0.02em] text-fg"
               style={{ fontSize: "var(--text-display)" }}
             >
-              ¿Listo para llevar tu operación al nivel siguiente?
+              {t.closingTitle}
             </h2>
             <p className="mx-auto mt-7 max-w-xl font-sans text-lg leading-relaxed text-fg-muted">
-              Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para
-              nosotros, te lo decimos.
+              {t.closingBody}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button href={CAL_URL} external variant="primary">
-                Agenda tu diagnóstico gratuito
+                {t.closingCta}
               </Button>
-              <Button href="/servicios" variant="secondary">
-                Ver todos los servicios
+              <Button href={localeHref(lang, "/servicios")} variant="secondary">
+                {t.all}
               </Button>
             </div>
           </motion.div>

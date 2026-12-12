@@ -4,15 +4,50 @@ import { Footer } from "@/app/components/sections/Footer";
 import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
-import { CASES } from "@/app/lib/cases-data";
+import { getCases } from "@/app/lib/cases-data";
+import { asLocale, languageAlternates, type Copy } from "@/app/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Casos de éxito — RDMD & Co.",
-  description:
-    "Resultados reales de automatización para empresas en Latinoamérica: reportería, atención al cliente y flujos de trabajo.",
+const COPY: Copy<{ title: string; description: string; eyebrow: string; heading: string; lead: string; note: string }> = {
+  es: {
+    title: "Casos de éxito — RDMD & Co.",
+    description:
+      "Resultados reales de automatización para empresas en Latinoamérica: reportería, atención al cliente y flujos de trabajo.",
+    eyebrow: "Casos de éxito",
+    heading: "Resultados que hemos producido",
+    lead: "Proyectos reales, números reales. Así se ve la automatización cuando se diseña a medida de la operación de cada empresa.",
+    note: "Los nombres de los clientes se mantienen reservados por acuerdo. Cuando un cliente autoriza, publicamos el caso completo con su nombre y testimonio.",
+  },
+  en: {
+    title: "Case studies — RDMD & Co.",
+    description: "Real automation results for businesses across the Americas: reporting, customer service and workflows.",
+    eyebrow: "Case studies",
+    heading: "Results we have delivered",
+    lead: "Real projects, real numbers. This is what automation looks like when it is designed around each company's operation.",
+    note: "Client names are kept confidential by agreement. When a client gives permission, we publish the full case with their name and testimonial.",
+  },
+  pt: {
+    title: "Casos de sucesso — RDMD & Co.",
+    description: "Resultados reais de automação para empresas nas Américas: relatórios, atendimento ao cliente e fluxos de trabalho.",
+    eyebrow: "Casos de sucesso",
+    heading: "Resultados que já entregamos",
+    lead: "Projetos reais, números reais. É assim que a automação fica quando é desenhada sob medida para a operação de cada empresa.",
+    note: "Os nomes dos clientes são mantidos em sigilo por acordo. Quando um cliente autoriza, publicamos o caso completo com o nome e o depoimento.",
+  },
 };
 
-export default function CasosPage() {
+export async function generateMetadata({ params }: PageProps<"/[lang]/casos">): Promise<Metadata> {
+  const lang = asLocale((await params).lang);
+  return {
+    title: COPY[lang].title,
+    description: COPY[lang].description,
+    alternates: { canonical: `/${lang}/casos`, languages: languageAlternates("/casos") },
+  };
+}
+
+export default async function CasosPage({ params }: PageProps<"/[lang]/casos">) {
+  const lang = asLocale((await params).lang);
+  const t = COPY[lang];
+  const CASES = getCases(lang);
   return (
     <>
       <Nav />
@@ -29,16 +64,15 @@ export default function CasosPage() {
           />
           <Container className="pb-[clamp(4rem,8vw,7rem)] pt-[clamp(7rem,12vw,10rem)]">
             <div className="max-w-3xl">
-              <Eyebrow tone="accent">Casos de éxito</Eyebrow>
+              <Eyebrow tone="accent">{t.eyebrow}</Eyebrow>
               <h1
                 className="mt-6 font-display font-light leading-[1.04] tracking-[-0.02em] text-fg"
                 style={{ fontSize: "var(--text-h1)" }}
               >
-                Resultados que hemos producido
+                {t.heading}
               </h1>
               <p className="mt-7 max-w-2xl font-sans text-lg leading-relaxed text-fg-muted">
-                Proyectos reales, números reales. Así se ve la automatización
-                cuando se diseña a medida de la operación de cada empresa.
+                {t.lead}
               </p>
             </div>
           </Container>
@@ -81,9 +115,7 @@ export default function CasosPage() {
             </div>
 
             <p className="mt-12 max-w-2xl font-sans text-sm leading-relaxed text-fg-faint">
-              Los nombres de los clientes se mantienen reservados por acuerdo.
-              Cuando un cliente autoriza, publicamos el caso completo con su
-              nombre y testimonio.
+              {t.note}
             </p>
           </Container>
         </section>

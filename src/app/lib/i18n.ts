@@ -14,6 +14,11 @@ export function hasLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
 
+// Para params de ruta: el layout ya devuelve 404 si el idioma no existe
+export function asLocale(value: string): Locale {
+  return hasLocale(value) ? value : DEFAULT_LOCALE;
+}
+
 // Idioma por país (cabecera x-vercel-ip-country): EE. UU. y Canadá en inglés, Brasil en portugués,
 // el resto de América en español. Otros países: idioma del navegador.
 const COUNTRY_LOCALE: Record<string, Locale> = { US: "en", CA: "en", BR: "pt" };
