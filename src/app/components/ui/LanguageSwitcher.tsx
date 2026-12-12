@@ -50,8 +50,10 @@ export function LanguageSwitcher() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.18, ease: ease.outCinematic }}
-            className="absolute right-0 top-[calc(100%+14px)] z-50 w-40 rounded-xl border border-rule bg-surface/95 p-2 backdrop-blur-xl"
+            // pt-3.5 cubre el espacio entre el botón y el menú: el mouse no "sale" al bajar a las opciones
+            className="absolute right-0 top-full z-50 pt-3.5"
           >
+            <div className="w-40 rounded-xl border border-rule bg-surface/95 p-2 backdrop-blur-xl">
             {LOCALES.map((l) => (
               <Link
                 key={l}
@@ -68,6 +70,7 @@ export function LanguageSwitcher() {
                 <span className="text-xs uppercase tracking-[0.1em] opacity-60">{l}</span>
               </Link>
             ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
