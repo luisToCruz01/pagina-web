@@ -201,3 +201,15 @@ Cuando Luis diga "vuelve a vX.Y" o "restaura vX.Y":
 ### Analytics — ELU instalado (2026-05-21)
 
 ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>` afterInteractive, key pública `elu_pk_live_D1ZYRDeC6K5iRcZNakMgMAowdx`). Graba sesiones, detecta fricción UX, y vía su MCP server (configurado en Claude Desktop/Cursor/Windsurf/VS Code) puede abrir PRs con fixes en el repo de GitHub. Internamente usa PostHog. Identity (`window.elu.identify`) NO cableado porque la landing no tiene auth.
+
+---
+
+## Idiomas (es / en / pt) — desde idiomas-v1 (2026-12-12)
+
+- **Rutas con prefijo:** todas las páginas viven en `src/app/[lang]/...` y se sirven como `/es/...`, `/en/...`, `/pt/...`. Los slugs (`/servicios/arquitectura`, `/blog/<slug>`) son iguales en los tres idiomas.
+- **Detección:** `src/proxy.ts` (en Next 16 el middleware se llama `proxy`). Si la ruta no trae idioma, redirige en este orden: cookie `NEXT_LOCALE` (último idioma visitado) > país (`x-vercel-ip-country`: US/CA → en, BR → pt, resto de América → es) > `Accept-Language` > es. Lógica en `src/app/lib/i18n.ts`.
+- **Selector:** `components/ui/LanguageSwitcher.tsx` (globo en la barra; fila de idiomas en el menú móvil). Visitar una ruta con prefijo guarda la cookie.
+- **Textos de componentes:** cada componente tiene su objeto `COPY: Copy<...>` con `es`, `en` y `pt`, y lee el idioma con `useLang()` (`components/ui/LangProvider.tsx`). Páginas de servidor: `asLocale((await params).lang)`.
+- **Enlaces internos:** siempre con `localeHref(lang, "/ruta")`. Un `href="/blog"` sin prefijo funciona (el proxy redirige) pero agrega un salto.
+- **Datos:** `services-data.en.ts` / `.pt.ts` (getters `getServices`, `getService(slug, lang)`), y traducciones dentro de `cases-data.ts`, `solutions-data.ts` y `sectors-data.ts`.
+- **Blog:** `blog-data.ts` sigue en español y con el mismo formato (lo usa la automatización semanal). Traducciones por slug en `blog-data.en.ts` / `blog-data.pt.ts`; getters en `blog-i18n.ts`. En en/pt solo se listan artículos traducidos; un artículo sin traducir se ve en español si alguien llega por enlace. **Cada artículo nuevo hay que traducirlo** para que aparezca en inglés y portugués.
