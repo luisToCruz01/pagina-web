@@ -6,22 +6,41 @@ import { Container } from "@/app/components/ui/Container";
 import { Button } from "@/app/components/ui/Button";
 import { cn } from "@/app/lib/cn";
 import { ease, wordContainer, wordItem } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
 
 // Estructura tomada del hero de la referencia Xirex: un renglon por linea,
 // el renglon central con la palabra destacada en dorado.
 type Word = { text: string; accent?: boolean };
-const HEADLINE_LINES: Word[][] = [
-  [{ text: "Soluciones" }],
-  [
-    { text: "prácticas", accent: true },
-    { text: "para" },
-  ],
-  [{ text: "empresas" }],
-];
 
-const TAGS = ["Simple.", "Práctico.", "Efectivo."];
+const COPY: Copy<{ lines: Word[][]; tags: string[]; lead: string; cta: string; secondary: string }> = {
+  es: {
+    lines: [[{ text: "Soluciones" }], [{ text: "prácticas", accent: true }, { text: "para" }], [{ text: "empresas" }]],
+    tags: ["Simple.", "Práctico.", "Efectivo."],
+    lead: "Ayudamos a las empresas a agilizar su operación, automatizar el trabajo repetitivo e implementar soluciones de IA que generan valor medible y crecimiento.",
+    cta: "Habla con un experto",
+    secondary: "Conoce RDMD",
+  },
+  en: {
+    lines: [[{ text: "Practical", accent: true }], [{ text: "solutions" }, { text: "for" }], [{ text: "businesses" }]],
+    tags: ["Simple.", "Practical.", "Effective."],
+    lead: "We help businesses streamline their operations, automate repetitive work and put AI solutions in place that deliver measurable value and growth.",
+    cta: "Talk to an expert",
+    secondary: "Meet RDMD",
+  },
+  pt: {
+    lines: [[{ text: "Soluções" }], [{ text: "práticas", accent: true }, { text: "para" }], [{ text: "empresas" }]],
+    tags: ["Simples.", "Prático.", "Eficaz."],
+    lead: "Ajudamos as empresas a agilizar sua operação, automatizar o trabalho repetitivo e implementar soluções de IA que geram valor mensurável e crescimento.",
+    cta: "Fale com um especialista",
+    secondary: "Conheça a RDMD",
+  },
+};
 
 export function Hero() {
+  const t = COPY[useLang()];
+  const HEADLINE_LINES = t.lines;
+  const TAGS = t.tags;
   const sectionRef = useRef<HTMLElement | null>(null);
 
   // Scroll-driven exit (lesanimals.digital pattern)
@@ -167,9 +186,7 @@ export function Hero() {
                 ))}
               </p>
               <p className="mt-4 font-sans text-base leading-relaxed text-fg-muted sm:text-lg">
-                Ayudamos a las empresas a agilizar su operación, automatizar el
-                trabajo repetitivo e implementar soluciones de IA que generan
-                valor medible y crecimiento.
+                {t.lead}
               </p>
 
               <motion.div
@@ -179,10 +196,10 @@ export function Hero() {
                 className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center [&_a]:whitespace-nowrap"
               >
                 <Button href="https://cal.com/rdmdco/30min" external variant="primary">
-                  Habla con un experto
+                  {t.cta}
                 </Button>
                 <Button href="#casos" variant="secondary">
-                  Conoce RDMD
+                  {t.secondary}
                 </Button>
               </motion.div>
             </motion.div>

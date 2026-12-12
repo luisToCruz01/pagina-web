@@ -4,7 +4,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { CASES } from "@/app/lib/cases-data";
+import { getCases } from "@/app/lib/cases-data";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 import { cn } from "@/app/lib/cn";
 
 // Seccion copiada del codigo de "Case Studies" de la referencia Xirex (plantilla con licencia).
@@ -22,18 +24,64 @@ const HOLD_END = 200;
 
 type Mark = "bars" | "signal" | "play";
 
-const CARDS: {
-  image: string;
-  number: string;
-  numberLabel: string;
-  tags: string[];
-  brand: string;
-  mark: Mark;
-}[] = [
-  { image: "/casos/caso-1.jpg", number: "36h", numberLabel: "Ahorradas al mes en reportería", tags: ["Agencias", "Reportes"], brand: "Agencia CDMX", mark: "bars" },
-  { image: "/casos/caso-2.jpg", number: "78%", numberLabel: "Tickets resueltos sin intervención humana", tags: ["E-commerce", "Atención 24/7"], brand: "Moda Bogotá", mark: "signal" },
-  { image: "/casos/caso-3.jpg", number: "2.5x", numberLabel: "Más contenido aprobado por semana", tags: ["Contenido", "Aprobaciones"], brand: "Productora BA", mark: "play" },
+// Lo que no cambia por idioma: foto, cifra y marca animada
+const CARD_MEDIA: { image: string; number: string; mark: Mark }[] = [
+  { image: "/casos/caso-1.jpg", number: "36h", mark: "bars" },
+  { image: "/casos/caso-2.jpg", number: "78%", mark: "signal" },
+  { image: "/casos/caso-3.jpg", number: "2.5x", mark: "play" },
 ];
+
+type CardCopy = { numberLabel: string; tags: string[]; brand: string };
+
+const COPY: Copy<{
+  cards: CardCopy[];
+  client: string;
+  sector: string;
+  viewAll: string;
+  heading: [string, string];
+  lead: string;
+  caption: string;
+}> = {
+  es: {
+    cards: [
+      { numberLabel: "Ahorradas al mes en reportería", tags: ["Agencias", "Reportes"], brand: "Agencia CDMX" },
+      { numberLabel: "Tickets resueltos sin intervención humana", tags: ["E-commerce", "Atención 24/7"], brand: "Moda Bogotá" },
+      { numberLabel: "Más contenido aprobado por semana", tags: ["Contenido", "Aprobaciones"], brand: "Productora BA" },
+    ],
+    client: "Cliente",
+    sector: "Sector",
+    viewAll: "Ver todos",
+    heading: ["Transformaciones", "reales"],
+    lead: "Cada proyecto empieza con un reto del negocio y termina con mejoras concretas en la operación.",
+    caption: "CASOS DE ÉXITO",
+  },
+  en: {
+    cards: [
+      { numberLabel: "Saved per month on reporting", tags: ["Agencies", "Reports"], brand: "Agency CDMX" },
+      { numberLabel: "Tickets resolved without human intervention", tags: ["E-commerce", "24/7 support"], brand: "Fashion Bogotá" },
+      { numberLabel: "More content approved per week", tags: ["Content", "Approvals"], brand: "Studio BA" },
+    ],
+    client: "Client",
+    sector: "Industry",
+    viewAll: "View all",
+    heading: ["Real", "transformations"],
+    lead: "Every project starts with a business challenge and ends with concrete improvements in operations.",
+    caption: "CASE STUDIES",
+  },
+  pt: {
+    cards: [
+      { numberLabel: "Economizadas por mês em relatórios", tags: ["Agências", "Relatórios"], brand: "Agência CDMX" },
+      { numberLabel: "Chamados resolvidos sem intervenção humana", tags: ["E-commerce", "Atendimento 24/7"], brand: "Moda Bogotá" },
+      { numberLabel: "Mais conteúdo aprovado por semana", tags: ["Conteúdo", "Aprovações"], brand: "Produtora BA" },
+    ],
+    client: "Cliente",
+    sector: "Setor",
+    viewAll: "Ver todos",
+    heading: ["Transformações", "reais"],
+    lead: "Cada projeto começa com um desafio do negócio e termina com melhorias concretas na operação.",
+    caption: "CASOS DE SUCESSO",
+  },
+};
 
 // ---------- Marcas animadas (159px, crema sobre dorado) ----------
 function BrandMark({ kind }: { kind: Mark }) {
@@ -79,8 +127,10 @@ function MotionPhoto({ src }: { src: string }) {
 // ---------- Tarjeta ----------
 // compact (<1280px): foto arriba y panel apilado debajo, porque las 3 columnas de 1107px no caben
 function CaseCard({ i, width, compact = false }: { i: number; width?: number; compact?: boolean }) {
-  const card = CARDS[i];
-  const data = CASES[i];
+  const lang = useLang();
+  const t = COPY[lang];
+  const card = { ...CARD_MEDIA[i], ...t.cards[i] };
+  const data = getCases(lang)[i];
   return (
     <article
       className={cn("relative shrink-0 overflow-hidden bg-[#0F0F0F]", !compact && "p-6")}
@@ -124,11 +174,11 @@ function CaseCard({ i, width, compact = false }: { i: number; width?: number; co
           </div>
           <div className={cn("flex", compact ? "gap-8" : "gap-12")}>
             <div>
-              <p className="font-sans text-xs font-medium uppercase leading-[18px] tracking-[0.08em] text-fg/40">Cliente</p>
+              <p className="font-sans text-xs font-medium uppercase leading-[18px] tracking-[0.08em] text-fg/40">{t.client}</p>
               <p className="font-sans text-base leading-[20.8px] text-fg">{data.client}</p>
             </div>
             <div>
-              <p className="font-sans text-xs font-medium uppercase leading-[18px] tracking-[0.08em] text-fg/40">Sector</p>
+              <p className="font-sans text-xs font-medium uppercase leading-[18px] tracking-[0.08em] text-fg/40">{t.sector}</p>
               <p className="font-sans text-base leading-[20.8px] text-fg">{data.sector}</p>
             </div>
           </div>
@@ -151,10 +201,11 @@ function CaseCard({ i, width, compact = false }: { i: number; width?: number; co
 }
 
 // ---------- Boton "Ver todos" (mismo estilo y animacion que Suscribirme) ----------
-const VIEW_ALL = "Ver todos";
 function ViewAllButton() {
+  const lang = useLang();
+  const VIEW_ALL = COPY[lang].viewAll;
   return (
-    <Link href="/casos" className="group inline-block bg-surface p-[2px]">
+    <Link href={localeHref(lang, "/casos")} className="group inline-block bg-surface p-[2px]">
       <span className="flex items-center gap-4 rounded-tl-lg bg-fg py-2.5 pl-3 pr-4 transition-colors duration-300 group-hover:bg-[#e6dfd2]">
         <span className="flex h-6 w-6 items-center justify-center bg-accent text-fg transition-transform duration-300 ease-out group-hover:rotate-90">
           <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 ease-out group-hover:-rotate-90" />
@@ -173,6 +224,7 @@ function ViewAllButton() {
 
 // ---------- Seccion ----------
 export function CaseStudies() {
+  const t = COPY[useLang()];
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [dims, setDims] = useState({ card: 1155, maxScroll: 2101 });
@@ -183,7 +235,7 @@ export function CaseStudies() {
     const measure = () => {
       const W = viewportRef.current?.clientWidth ?? 1388;
       const card = (W - GAP * (PER_VIEW - 1)) / PER_VIEW;
-      const total = card * CARDS.length + GAP * (CARDS.length - 1);
+      const total = card * CARD_MEDIA.length + GAP * (CARD_MEDIA.length - 1);
       setDims({ card, maxScroll: Math.max(0, total - W) });
     };
     measure();
@@ -202,23 +254,23 @@ export function CaseStudies() {
     return Math.min(1, Math.max(0, scrolledInside / Math.max(1, travel - HOLD_END)));
   });
   const x = useTransform(pinnedProgress, (p) => -p * dims.maxScroll);
-  const barWidth = useTransform(pinnedProgress, (p) => `${((p * (CARDS.length - 1) + 1) / CARDS.length) * 100}%`);
-  useMotionValueEvent(pinnedProgress, "change", (p) => setActive(Math.round(p * (CARDS.length - 1))));
+  const barWidth = useTransform(pinnedProgress, (p) => `${((p * (CARD_MEDIA.length - 1) + 1) / CARD_MEDIA.length) * 100}%`);
+  useMotionValueEvent(pinnedProgress, "change", (p) => setActive(Math.round(p * (CARD_MEDIA.length - 1))));
 
   return (
     <section id="casos" className="border-t border-rule py-section">
       {/* Encabezado */}
       <div className="mx-auto flex w-[min(1228px,calc(100vw-48px))] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="font-display font-light leading-[1] tracking-[-0.03em] text-fg" style={{ fontSize: "clamp(3rem, 6.1vw, 88px)" }}>
-          <span className="block">Transformaciones</span>
-          <span className="block italic text-accent">reales</span>
+          <span className="block">{t.heading[0]}</span>
+          <span className="block italic text-accent">{t.heading[1]}</span>
         </h2>
         <div className="flex max-w-[400px] flex-col gap-6 lg:pl-10">
           <div>
             <ViewAllButton />
           </div>
           <p className="max-w-[360px] font-sans text-base leading-[20.8px] text-fg/60">
-            Cada proyecto empieza con un reto del negocio y termina con mejoras concretas en la operación.
+            {t.lead}
           </p>
         </div>
       </div>
@@ -228,7 +280,7 @@ export function CaseStudies() {
         <div className="sticky" style={{ top: `calc(100vh - ${STAGE}px)`, height: STAGE }}>
           <div ref={viewportRef} className="mx-auto h-full w-[min(1388px,calc(100vw-52px))] overflow-hidden pb-5">
             <motion.div className="flex" style={{ x, gap: GAP }}>
-              {CARDS.map((_, i) => (
+              {CARD_MEDIA.map((_, i) => (
                 <CaseCard key={i} i={i} width={dims.card} />
               ))}
             </motion.div>
@@ -239,8 +291,8 @@ export function CaseStudies() {
             {/* Contador y etiqueta */}
             <div className="mt-3 flex pl-24 font-sans text-xs leading-[14.4px] tracking-[0.02em]">
               <span className="text-accent">.{String(active + 1).padStart(2, "0")}.</span>
-              <span className="text-[#999]">[{String(CARDS.length).padStart(2, "0")}]</span>
-              <span className="ml-[144px] text-[#999]">CASOS DE ÉXITO</span>
+              <span className="text-[#999]">[{String(CARD_MEDIA.length).padStart(2, "0")}]</span>
+              <span className="ml-[144px] text-[#999]">{t.caption}</span>
             </div>
           </div>
         </div>
@@ -248,7 +300,7 @@ export function CaseStudies() {
 
       {/* Tablet y movil: tarjetas apiladas */}
       <div className="mx-auto mt-14 flex w-[calc(100vw-32px)] flex-col gap-3 xl:hidden">
-        {CARDS.map((_, i) => (
+        {CARD_MEDIA.map((_, i) => (
           <CaseCard key={i} i={i} compact />
         ))}
       </div>

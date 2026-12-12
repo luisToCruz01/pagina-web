@@ -5,8 +5,38 @@ import { Container } from "@/app/components/ui/Container";
 import { Button } from "@/app/components/ui/Button";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { fadeUp, ease } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
+
+const COPY: Copy<{ eyebrow: string; heading: string; lead: string; cta: string; whatsapp: string; note: string }> = {
+  es: {
+    eyebrow: "Última parada",
+    heading: "¿Listo para dejar de hacerlo todo manual?",
+    lead: "Agenda una llamada de 30 minutos. Sin costo. Sin compromiso. Si tu caso no es para nosotros, te lo decimos.",
+    cta: "Agenda tu diagnóstico gratuito",
+    whatsapp: "Escríbenos en WhatsApp",
+    note: "Cupos limitados por mes",
+  },
+  en: {
+    eyebrow: "Last stop",
+    heading: "Ready to stop doing everything by hand?",
+    lead: "Book a 30 minute call. Free. No commitment. If your case is not a fit for us, we will tell you.",
+    cta: "Book your free assessment",
+    whatsapp: "Message us on WhatsApp",
+    note: "Limited spots each month",
+  },
+  pt: {
+    eyebrow: "Última parada",
+    heading: "Pronto para parar de fazer tudo à mão?",
+    lead: "Agende uma conversa de 30 minutos. Sem custo. Sem compromisso. Se o seu caso não for para nós, dizemos.",
+    cta: "Agende seu diagnóstico gratuito",
+    whatsapp: "Fale conosco no WhatsApp",
+    note: "Vagas limitadas por mês",
+  },
+};
 
 export function CtaClosing() {
+  const t = COPY[useLang()];
   return (
     <section id="contacto" className="border-t border-rule">
       <Container className="pb-[clamp(6rem,12vw,10rem)] pt-[clamp(3rem,6vw,5rem)] text-center">
@@ -16,7 +46,7 @@ export function CtaClosing() {
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeUp}
         >
-          <Eyebrow>Última parada</Eyebrow>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
         </motion.div>
 
         <motion.h2
@@ -27,7 +57,7 @@ export function CtaClosing() {
           className="mx-auto mt-8 max-w-[20ch] font-display font-light leading-[1.02] tracking-[-0.02em] text-fg"
           style={{ fontSize: "var(--text-display)" }}
         >
-          ¿Listo para dejar de hacerlo todo manual?
+          {t.heading}
         </motion.h2>
 
         <motion.p
@@ -37,8 +67,7 @@ export function CtaClosing() {
           transition={{ duration: 0.8, ease: ease.outCinematic, delay: 0.3 }}
           className="mx-auto mt-8 max-w-xl font-sans text-lg leading-relaxed text-fg-muted"
         >
-          Agenda una llamada de 30 minutos. Sin costo. Sin compromiso. Si tu
-          caso no es para nosotros, te lo decimos.
+          {t.lead}
         </motion.p>
 
         <motion.div
@@ -53,14 +82,14 @@ export function CtaClosing() {
             external
             variant="primary"
           >
-            Agenda tu diagnóstico gratuito
+            {t.cta}
           </Button>
           <Button
             href="https://wa.me/18299056168"
             external
             variant="secondary"
           >
-            Escríbenos en WhatsApp
+            {t.whatsapp}
           </Button>
         </motion.div>
 
@@ -71,7 +100,7 @@ export function CtaClosing() {
           transition={{ duration: 0.6, delay: 0.7 }}
           className="mt-10 font-sans text-xs uppercase tracking-[0.2em] text-fg-faint"
         >
-          Cupos limitados por mes
+          {t.note}
         </motion.p>
       </Container>
     </section>

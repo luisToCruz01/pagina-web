@@ -8,11 +8,43 @@ import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { ease } from "@/app/lib/motion";
 import type { Article } from "@/app/lib/blog-data";
-import { ARTICLES } from "@/app/lib/blog-data";
+import { getArticles } from "@/app/lib/blog-i18n";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 
 const CAL_URL = "https://cal.com/rdmdco/30min";
 
+const COPY: Copy<{ toc: string; ctaTitle: string; ctaBody: string; cta: string; keepReading: string; read: string }> = {
+  es: {
+    toc: "En este artículo",
+    ctaTitle: "¿Quieres aplicar esto en tu empresa?",
+    ctaBody: "Agenda un diagnóstico de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
+    cta: "Agenda tu diagnóstico",
+    keepReading: "Sigue leyendo",
+    read: "Leer artículo",
+  },
+  en: {
+    toc: "In this article",
+    ctaTitle: "Want to apply this in your business?",
+    ctaBody: "Book a 30 minute assessment. Free. If your case is not a fit for us, we will tell you.",
+    cta: "Book your assessment",
+    keepReading: "Keep reading",
+    read: "Read article",
+  },
+  pt: {
+    toc: "Neste artigo",
+    ctaTitle: "Quer aplicar isto na sua empresa?",
+    ctaBody: "Agende um diagnóstico de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
+    cta: "Agende seu diagnóstico",
+    keepReading: "Continue lendo",
+    read: "Ler artigo",
+  },
+};
+
 export function ArticleTemplate({ article }: { article: Article }) {
+  const lang = useLang();
+  const t = COPY[lang];
+  const articles = getArticles(lang);
   const headings = article.blocks.filter((b) => b.type === "h2") as {
     type: "h2";
     text: string;
@@ -20,7 +52,7 @@ export function ArticleTemplate({ article }: { article: Article }) {
   }[];
 
   const related = article.relatedSlugs
-    .map((slug) => ARTICLES.find((a) => a.slug === slug))
+    .map((slug) => articles.find((a) => a.slug === slug))
     .filter((a): a is Article => Boolean(a));
 
   return (
@@ -81,7 +113,7 @@ export function ArticleTemplate({ article }: { article: Article }) {
             <aside className="hidden lg:block">
               <div className="sticky top-28">
                 <p className="font-sans text-xs font-medium uppercase tracking-[0.28em] text-fg-faint">
-                  En este artículo
+                  {t.toc}
                 </p>
                 <nav className="mt-5 flex flex-col gap-3 border-l border-rule">
                   {headings.map((h) => (
@@ -181,15 +213,14 @@ export function ArticleTemplate({ article }: { article: Article }) {
               {/* CTA al final del artículo */}
               <div className="mt-14 border-t border-rule pt-10">
                 <h3 className="font-display text-2xl font-light leading-tight text-fg">
-                  ¿Quieres aplicar esto en tu empresa?
+                  {t.ctaTitle}
                 </h3>
                 <p className="mt-4 font-sans text-base leading-relaxed text-fg-muted">
-                  Agenda un diagnóstico de 30 minutos. Sin costo. Si tu caso no
-                  es para nosotros, te lo decimos.
+                  {t.ctaBody}
                 </p>
                 <div className="mt-7">
                   <Button href={CAL_URL} external variant="primary">
-                    Agenda tu diagnóstico
+                    {t.cta}
                   </Button>
                 </div>
               </div>
@@ -202,12 +233,12 @@ export function ArticleTemplate({ article }: { article: Article }) {
       {related.length > 0 && (
         <section className="border-b border-rule">
           <Container className="py-section">
-            <Eyebrow>Sigue leyendo</Eyebrow>
+            <Eyebrow>{t.keepReading}</Eyebrow>
             <div className="mt-10 grid gap-px bg-rule sm:grid-cols-2">
               {related.map((rel) => (
                 <Link
                   key={rel.slug}
-                  href={`/blog/${rel.slug}`}
+                  href={localeHref(lang, `/blog/${rel.slug}`)}
                   className="group relative flex flex-col justify-between overflow-hidden bg-surface p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-10"
                 >
                   <span
@@ -224,7 +255,7 @@ export function ArticleTemplate({ article }: { article: Article }) {
                     </p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
-                    Leer artículo
+                    {t.read}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                       <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

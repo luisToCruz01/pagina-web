@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { cn } from "@/app/lib/cn";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
 
 // Seccion copiada del codigo de "Journey Section" de la referencia Xirex (plantilla con licencia).
 // Valores de Xirex: contenedor de 1200px; bloque fijo (sticky) de 800px con padding superior 80;
@@ -12,15 +14,39 @@ import { cn } from "@/app/lib/cn";
 // palabras entran una a una: opacidad 0 -> 1 y 10px -> 0, 0.4s, 75ms entre palabras.
 // Cambios RDMD: textos en español, años 2021-2026 + Hoy, dorado en lugar de rojo, Cormorant/DM Sans.
 
-const STEPS = [
-  { year: "2021", title: "Fundación", text: "Empezamos con una idea simple: \"las automatizaciones empresariales deben resolver problemas reales del negocio, no crear más complejidad\". Ese principio se volvió la base de todo." },
-  { year: "2022", title: "Exploración", text: "Trabajamos con los primeros equipos para explorar automatización, datos y nuevas herramientas de IA, y aprender dónde la tecnología cambiaba de verdad la operación." },
-  { year: "2023", title: "Reposicionamiento", text: "Creemos que las automatizaciones que funcionan no se definen solo por la tecnología. Se construyen con criterio práctico, una implementación cuidadosa y valor real para el negocio a largo plazo." },
-  { year: "2024", title: "Implementación", text: "Pasamos de las recomendaciones a construir sistemas conectados directamente con los procesos, herramientas y equipos que nuestros clientes ya usaban." },
-  { year: "2025", title: "Expansión", text: "Nuestro trabajo creció hacia estrategia, automatización, soluciones de IA a la medida e integración de sistemas, con un solo camino práctico de la oportunidad a la implementación." },
-  { year: "2026", title: "Impacto a escala", text: "Ayudamos a empresas a pasar de pilotos aislados a capacidades que se repiten, con mejor adopción, reglas más claras y resultados medibles en el negocio." },
-  { year: "Hoy", title: "Listos para lo que viene", text: "Hoy, RDMD ayuda a empresas con ambición a encontrar las oportunidades correctas, implementar automatizaciones con confianza y mejorar de forma continua cómo generan valor en toda la organización." },
-];
+type Step = { year: string; title: string; text: string };
+
+const COPY: Copy<Step[]> = {
+  es: [
+    { year: "2021", title: "Fundación", text: "Empezamos con una idea simple: \"las automatizaciones empresariales deben resolver problemas reales del negocio, no crear más complejidad\". Ese principio se volvió la base de todo." },
+    { year: "2022", title: "Exploración", text: "Trabajamos con los primeros equipos para explorar automatización, datos y nuevas herramientas de IA, y aprender dónde la tecnología cambiaba de verdad la operación." },
+    { year: "2023", title: "Reposicionamiento", text: "Creemos que las automatizaciones que funcionan no se definen solo por la tecnología. Se construyen con criterio práctico, una implementación cuidadosa y valor real para el negocio a largo plazo." },
+    { year: "2024", title: "Implementación", text: "Pasamos de las recomendaciones a construir sistemas conectados directamente con los procesos, herramientas y equipos que nuestros clientes ya usaban." },
+    { year: "2025", title: "Expansión", text: "Nuestro trabajo creció hacia estrategia, automatización, soluciones de IA a la medida e integración de sistemas, con un solo camino práctico de la oportunidad a la implementación." },
+    { year: "2026", title: "Impacto a escala", text: "Ayudamos a empresas a pasar de pilotos aislados a capacidades que se repiten, con mejor adopción, reglas más claras y resultados medibles en el negocio." },
+    { year: "Hoy", title: "Listos para lo que viene", text: "Hoy, RDMD ayuda a empresas con ambición a encontrar las oportunidades correctas, implementar automatizaciones con confianza y mejorar de forma continua cómo generan valor en toda la organización." },
+  ],
+
+  en: [
+    { year: "2021", title: "Founding", text: "We started with a simple idea: \"business automation should solve real business problems, not create more complexity\". That principle became the foundation of everything." },
+    { year: "2022", title: "Exploration", text: "We worked with our first teams to explore automation, data and new AI tools, and to learn where technology truly changed the way a company operates." },
+    { year: "2023", title: "Repositioning", text: "We believe automations that work are not defined by technology alone. They are built with practical judgment, careful implementation and real long term value for the business." },
+    { year: "2024", title: "Implementation", text: "We moved from recommendations to building systems connected directly to the processes, tools and teams our clients already used." },
+    { year: "2025", title: "Expansion", text: "Our work grew into strategy, automation, custom AI solutions and systems integration, with one practical path from opportunity to implementation." },
+    { year: "2026", title: "Impact at scale", text: "We help companies move from isolated pilots to repeatable capabilities, with better adoption, clearer rules and measurable business results." },
+    { year: "Today", title: "Ready for what comes next", text: "Today, RDMD helps ambitious companies find the right opportunities, implement automations with confidence and keep improving how they create value across the organization." },
+  ],
+  pt: [
+    { year: "2021", title: "Fundação", text: "Começamos com uma ideia simples: \"as automações empresariais devem resolver problemas reais do negócio, não criar mais complexidade\". Esse princípio virou a base de tudo." },
+    { year: "2022", title: "Exploração", text: "Trabalhamos com as primeiras equipes para explorar automação, dados e novas ferramentas de IA, e aprender onde a tecnologia realmente mudava a operação." },
+    { year: "2023", title: "Reposicionamento", text: "Acreditamos que as automações que funcionam não se definem só pela tecnologia. Elas são construídas com critério prático, uma implementação cuidadosa e valor real para o negócio no longo prazo." },
+    { year: "2024", title: "Implementação", text: "Passamos das recomendações a construir sistemas conectados diretamente aos processos, ferramentas e equipes que nossos clientes já usavam." },
+    { year: "2025", title: "Expansão", text: "Nosso trabalho cresceu para estratégia, automação, soluções de IA sob medida e integração de sistemas, com um só caminho prático da oportunidade à implementação." },
+    { year: "2026", title: "Impacto em escala", text: "Ajudamos empresas a passar de pilotos isolados a capacidades que se repetem, com melhor adoção, regras mais claras e resultados mensuráveis no negócio." },
+    { year: "Hoje", title: "Prontos para o que vem", text: "Hoje, a RDMD ajuda empresas com ambição a encontrar as oportunidades certas, implementar automações com confiança e melhorar continuamente como geram valor em toda a organização." },
+  ],
+};
+const STEP_COUNT = 7;
 
 // Icono de Xirex (cruz de puntos 72x72), usado como mascara sobre el color de acento
 const ICON_MASK =
@@ -81,13 +107,15 @@ function Label({ text, active, centered = false }: { text: string; active: boole
 
 // ---------- Seccion ----------
 export function Journey() {
+  const lang = useLang();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState(0);
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start end", "end end"] });
   const rulerY = useTransform(scrollYProgress, [0, 1], [400, -400]);
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setStep(Math.min(STEPS.length - 1, Math.max(0, Math.floor(v * STEPS.length))));
+    setStep(Math.min(STEP_COUNT - 1, Math.max(0, Math.floor(v * STEP_COUNT))));
   });
+  const STEPS = COPY[lang];
   const s = STEPS[step];
 
   return (

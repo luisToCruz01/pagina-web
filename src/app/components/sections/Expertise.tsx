@@ -7,6 +7,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/app/components/ui/Container";
 import { Sparkle } from "@/app/components/ui/Sparkle";
 import { ease, fadeUp } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 
 // Seccion inspirada en "Services" de la referencia Xirex: pestanas que rotan
 // solas con barra de progreso, ilustracion isometrica animada y dos cifras.
@@ -16,43 +18,122 @@ import { ease, fadeUp } from "@/app/lib/motion";
 
 const TAB_MS = 5000;
 
-const TABS = [
-  {
-    title: ["Automatización", "de procesos"],
-    tag: "Optimización de procesos",
-    body: "Automatizamos los flujos repetitivos para ganar eficiencia, reducir el trabajo manual y lograr una operación consistente.",
-    href: "/servicios/gestion-procesos",
-    video: "/expertise/automatizacion.mp4",
-    stats: [
-      { value: "36 hrs/mes", label: "Ahorradas en reportería" },
-      { value: "90 seg", label: "Tiempo de respuesta" },
-    ],
-  },
-  {
-    title: ["Soluciones", "a la medida"],
-    tag: "Integración con tu negocio",
-    body: "Desarrollamos sistemas adaptados a los procesos, retos y metas de largo plazo de tu empresa.",
-    href: "/servicios/desarrollo-software",
-    video: "/expertise/integracion.mp4",
-    stats: [
-      { value: "2.5x", label: "Más capacidad, mismo equipo" },
-      { value: "78%", label: "Consultas resueltas solas" },
-    ],
-  },
-  {
-    title: ["Consultoría", "y estrategia"],
-    tag: "Diagnóstico de automatización",
-    body: "Identificamos oportunidades concretas y armamos una hoja de ruta clara para automatizar con éxito.",
-    href: "https://cal.com/rdmdco/30min",
-    video: "/expertise/estrategia.mp4",
-    stats: [
-      { value: "30 min", label: "Diagnóstico gratuito" },
-      { value: "4 pasos", label: "Del diagnóstico al soporte" },
-    ],
-  },
+// Lo que no cambia por idioma: destino y video de cada pestana
+const TAB_MEDIA = [
+  { href: "/servicios/gestion-procesos", video: "/expertise/automatizacion.mp4" },
+  { href: "/servicios/desarrollo-software", video: "/expertise/integracion.mp4" },
+  { href: "https://cal.com/rdmdco/30min", video: "/expertise/estrategia.mp4" },
 ];
+const TAB_COUNT = TAB_MEDIA.length;
+
+type TabCopy = { title: [string, string]; tag: string; body: string; stats: { value: string; label: string }[] };
+
+const COPY: Copy<{ heading: string; more: string; tabs: TabCopy[] }> = {
+  es: {
+    heading: "Lo que construimos para tu empresa",
+    more: "Ver más",
+    tabs: [
+      {
+        title: ["Automatización", "de procesos"],
+        tag: "Optimización de procesos",
+        body: "Automatizamos los flujos repetitivos para ganar eficiencia, reducir el trabajo manual y lograr una operación consistente.",
+        stats: [
+          { value: "36 hrs/mes", label: "Ahorradas en reportería" },
+          { value: "90 seg", label: "Tiempo de respuesta" },
+        ],
+      },
+      {
+        title: ["Soluciones", "a la medida"],
+        tag: "Integración con tu negocio",
+        body: "Desarrollamos sistemas adaptados a los procesos, retos y metas de largo plazo de tu empresa.",
+        stats: [
+          { value: "2.5x", label: "Más capacidad, mismo equipo" },
+          { value: "78%", label: "Consultas resueltas solas" },
+        ],
+      },
+      {
+        title: ["Consultoría", "y estrategia"],
+        tag: "Diagnóstico de automatización",
+        body: "Identificamos oportunidades concretas y armamos una hoja de ruta clara para automatizar con éxito.",
+        stats: [
+          { value: "30 min", label: "Diagnóstico gratuito" },
+          { value: "4 pasos", label: "Del diagnóstico al soporte" },
+        ],
+      },
+    ],
+  },
+  en: {
+    heading: "What we build for your business",
+    more: "Learn more",
+    tabs: [
+      {
+        title: ["Process", "automation"],
+        tag: "Process optimization",
+        body: "We automate repetitive workflows to gain efficiency, cut manual work and keep operations consistent.",
+        stats: [
+          { value: "36 hrs/mo", label: "Saved on reporting" },
+          { value: "90 sec", label: "Response time" },
+        ],
+      },
+      {
+        title: ["Custom", "solutions"],
+        tag: "Built around your business",
+        body: "We develop systems tailored to your company's processes, challenges and long term goals.",
+        stats: [
+          { value: "2.5x", label: "More capacity, same team" },
+          { value: "78%", label: "Inquiries resolved automatically" },
+        ],
+      },
+      {
+        title: ["Consulting", "and strategy"],
+        tag: "Automation assessment",
+        body: "We identify concrete opportunities and build a clear roadmap to automate successfully.",
+        stats: [
+          { value: "30 min", label: "Free assessment" },
+          { value: "4 steps", label: "From assessment to support" },
+        ],
+      },
+    ],
+  },
+  pt: {
+    heading: "O que construímos para sua empresa",
+    more: "Ver mais",
+    tabs: [
+      {
+        title: ["Automação", "de processos"],
+        tag: "Otimização de processos",
+        body: "Automatizamos os fluxos repetitivos para ganhar eficiência, reduzir o trabalho manual e manter uma operação consistente.",
+        stats: [
+          { value: "36 h/mês", label: "Economizadas em relatórios" },
+          { value: "90 s", label: "Tempo de resposta" },
+        ],
+      },
+      {
+        title: ["Soluções", "sob medida"],
+        tag: "Integração com seu negócio",
+        body: "Desenvolvemos sistemas adaptados aos processos, desafios e metas de longo prazo da sua empresa.",
+        stats: [
+          { value: "2.5x", label: "Mais capacidade, mesma equipe" },
+          { value: "78%", label: "Consultas resolvidas sozinhas" },
+        ],
+      },
+      {
+        title: ["Consultoria", "e estratégia"],
+        tag: "Diagnóstico de automação",
+        body: "Identificamos oportunidades concretas e montamos um roteiro claro para automatizar com sucesso.",
+        stats: [
+          { value: "30 min", label: "Diagnóstico gratuito" },
+          { value: "4 etapas", label: "Do diagnóstico ao suporte" },
+        ],
+      },
+    ],
+  },
+};
 
 export function Expertise() {
+  const lang = useLang();
+  const t = COPY[lang];
+  const TABS = t.tabs.map((tab, i) => ({ ...tab, ...TAB_MEDIA[i], href: localeHref(lang, TAB_MEDIA[i].href) }));
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const [active, setActive] = useState(0);
@@ -72,7 +153,7 @@ export function Expertise() {
       elapsed += dt;
       if (elapsed >= TAB_MS) {
         elapsed = 0;
-        setActive((a) => (a + 1) % TABS.length);
+        setActive((a) => (a + 1) % TAB_COUNT);
       }
       tabStart.current = elapsed;
       setProgress(elapsed / TAB_MS);
@@ -104,7 +185,7 @@ export function Expertise() {
             className="font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
             style={{ fontSize: "var(--text-h1)" }}
           >
-            Lo que construimos para tu empresa
+            {t.heading}
           </h2>
         </motion.div>
 
@@ -118,13 +199,13 @@ export function Expertise() {
               <span aria-hidden className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-fg-faint" />
 
               <div className="flex gap-2" role="tablist">
-                {TABS.map((t, i) => (
+                {TABS.map((tb, i) => (
                   <button
-                    key={t.tag}
+                    key={i}
                     type="button"
                     role="tab"
                     aria-selected={i === active}
-                    aria-label={t.title.join(" ")}
+                    aria-label={tb.title.join(" ")}
                     onClick={() => select(i)}
                     className="flex-1 cursor-pointer py-2"
                   >
@@ -171,7 +252,7 @@ export function Expertise() {
                       className="mt-10 inline-flex items-center gap-2 border-b border-fg pb-3 pr-6 font-sans text-sm font-medium uppercase tracking-[0.12em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent"
                     >
                       <ArrowUpRight size={18} strokeWidth={1.5} />
-                      Ver más
+                      {t.more}
                     </Link>
                   </div>
                 </motion.div>

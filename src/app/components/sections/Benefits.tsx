@@ -5,6 +5,8 @@ import { useInView } from "motion/react";
 import * as motion from "motion/react-client";
 import { Container } from "@/app/components/ui/Container";
 import { fadeUp, stagger, staggerItem } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
 import {
   IsoScene,
   clamp01,
@@ -67,26 +69,40 @@ function passScene(t: number): Item[] {
   return items;
 }
 
-const BENEFITS = [
-  {
-    title: "Elimina la repetición",
-    body: "Automatiza las tareas rutinarias que consumen tiempo valioso en cada área.",
-    scene: lineScene,
-    cycleMs: 1400,
-  },
-  {
-    title: "Acelera la operación",
-    body: "Mueve información, aprobaciones y tareas por tu empresa con más rapidez.",
-    scene: stairsScene,
-    cycleMs: 1600,
-  },
-  {
-    title: "Mejora el flujo de trabajo",
-    body: "Estandariza los procesos para elevar la calidad y reducir los errores manuales.",
-    scene: passScene,
-    cycleMs: 2200,
-  },
+const SCENES = [
+  { scene: lineScene, cycleMs: 1400 },
+  { scene: stairsScene, cycleMs: 1600 },
+  { scene: passScene, cycleMs: 2200 },
 ];
+
+type Benefit = { title: string; body: string; scene: (t: number) => Item[]; cycleMs: number };
+
+const COPY: Copy<{ heading: [string, string]; items: { title: string; body: string }[] }> = {
+  es: {
+    heading: ["Diseñado para", "operar mejor"],
+    items: [
+      { title: "Elimina la repetición", body: "Automatiza las tareas rutinarias que consumen tiempo valioso en cada área." },
+      { title: "Acelera la operación", body: "Mueve información, aprobaciones y tareas por tu empresa con más rapidez." },
+      { title: "Mejora el flujo de trabajo", body: "Estandariza los procesos para elevar la calidad y reducir los errores manuales." },
+    ],
+  },
+  en: {
+    heading: ["Designed to", "run better"],
+    items: [
+      { title: "Remove repetition", body: "Automate the routine tasks that take up valuable time in every area." },
+      { title: "Speed up operations", body: "Move information, approvals and tasks through your company faster." },
+      { title: "Improve your workflow", body: "Standardize processes to raise quality and reduce manual errors." },
+    ],
+  },
+  pt: {
+    heading: ["Feito para", "operar melhor"],
+    items: [
+      { title: "Elimine a repetição", body: "Automatize as tarefas rotineiras que consomem tempo valioso em cada área." },
+      { title: "Acelere a operação", body: "Leve informações, aprovações e tarefas pela sua empresa com mais rapidez." },
+      { title: "Melhore o fluxo de trabalho", body: "Padronize os processos para elevar a qualidade e reduzir os erros manuais." },
+    ],
+  },
+};
 
 // Bucle que corre mientras hay hover (o mientras se ve en pantalla en tactiles). Al salir, termina el ciclo en curso y se
 // detiene en la forma en reposo (t = 0).
@@ -124,7 +140,7 @@ function useHoverLoop(cycleMs: number) {
 const VIEW_W = 200;
 const VIEW_H = 220;
 
-function BenefitCard({ item, index }: { item: (typeof BENEFITS)[number]; index: number }) {
+function BenefitCard({ item, index }: { item: Benefit; index: number }) {
   const { t, start, stop } = useHoverLoop(item.cycleMs);
   const [cx, cy] = sceneCenter(item.scene(0));
   const ref = useRef<HTMLElement | null>(null);
@@ -164,6 +180,8 @@ function BenefitCard({ item, index }: { item: (typeof BENEFITS)[number]; index: 
 }
 
 export function Benefits() {
+  const t = COPY[useLang()];
+  const BENEFITS: Benefit[] = t.items.map((item, i) => ({ ...item, ...SCENES[i] }));
   return (
     <section className="border-t border-rule">
       <Container className="py-section">
@@ -175,8 +193,8 @@ export function Benefits() {
           className="text-center font-display font-light leading-[1] tracking-[-0.02em] text-fg"
           style={{ fontSize: "var(--text-h1)" }}
         >
-          <span className="block">Diseñado para</span>
-          <span className="block italic text-accent">operar mejor</span>
+          <span className="block">{t.heading[0]}</span>
+          <span className="block italic text-accent">{t.heading[1]}</span>
         </motion.h2>
 
         <div className="mt-16">
@@ -198,7 +216,7 @@ export function Benefits() {
             className="mt-2 grid divide-y divide-fg-faintest border-x border-fg-faintest lg:grid-cols-3 lg:divide-x lg:divide-y-0"
           >
             {BENEFITS.map((item, i) => (
-              <BenefitCard key={item.title} item={item} index={i} />
+              <BenefitCard key={i} item={item} index={i} />
             ))}
           </motion.div>
         </div>

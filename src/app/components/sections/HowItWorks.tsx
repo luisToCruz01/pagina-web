@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
 import { cn } from "@/app/lib/cn";
 
 // Seccion copiada del codigo de "How It Works" de la referencia Xirex (plantilla con licencia).
@@ -46,28 +48,42 @@ const svgMask = (inner: string, view = "0 0 24 24") =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg viewBox='${view}' xmlns='http://www.w3.org/2000/svg'>${inner}</svg>`)}")`;
 
 // Textos propios de RDMD (basados en la antigua seccion Proceso)
-const STEPS = [
-  {
-    title: "Descubrir",
-    body: "En un diagnóstico gratuito de 30 minutos analizamos tu operación y detectamos dónde se va el tiempo de tu equipo.",
+const COPY: Copy<{ eyebrow: string; heading: string; steps: { title: string; body: string }[] }> = {
+  es: {
+    eyebrow: "Cómo trabajamos",
+    heading: "Un método práctico para automatizar tu empresa",
+    steps: [
+      { title: "Descubrir", body: "En un diagnóstico gratuito de 30 minutos analizamos tu operación y detectamos dónde se va el tiempo de tu equipo." },
+      { title: "Planear", body: "Definimos juntos el alcance, los entregables y los tiempos de un plan hecho a la medida de tus procesos." },
+      { title: "Construir", body: "Construimos e integramos los flujos con las herramientas que ya usas. Tú apruebas cada avance." },
+      { title: "Lanzar", body: "Ponemos el sistema en marcha con tu equipo y acompañamos los primeros días de operación." },
+      { title: "Optimizar", body: "Medimos resultados, ajustamos y escalamos el sistema cuando tu operación lo necesita." },
+    ],
   },
-  {
-    title: "Planear",
-    body: "Definimos juntos el alcance, los entregables y los tiempos de un plan hecho a la medida de tus procesos.",
+  en: {
+    eyebrow: "How we work",
+    heading: "A practical method to automate your business",
+    steps: [
+      { title: "Discover", body: "In a free 30 minute assessment we review your operation and find where your team's time goes." },
+      { title: "Plan", body: "Together we define the scope, deliverables and timeline of a plan built around your processes." },
+      { title: "Build", body: "We build and integrate the workflows with the tools you already use. You approve every step." },
+      { title: "Launch", body: "We put the system to work with your team and stay with you through the first days of operation." },
+      { title: "Optimize", body: "We measure results, adjust and scale the system as your operation needs it." },
+    ],
   },
-  {
-    title: "Construir",
-    body: "Construimos e integramos los flujos con las herramientas que ya usas. Tú apruebas cada avance.",
+  pt: {
+    eyebrow: "Como trabalhamos",
+    heading: "Um método prático para automatizar sua empresa",
+    steps: [
+      { title: "Descobrir", body: "Em um diagnóstico gratuito de 30 minutos analisamos sua operação e identificamos para onde vai o tempo da sua equipe." },
+      { title: "Planejar", body: "Definimos juntos o escopo, as entregas e os prazos de um plano feito sob medida para seus processos." },
+      { title: "Construir", body: "Construímos e integramos os fluxos com as ferramentas que você já usa. Você aprova cada avanço." },
+      { title: "Lançar", body: "Colocamos o sistema em funcionamento com sua equipe e acompanhamos os primeiros dias de operação." },
+      { title: "Otimizar", body: "Medimos resultados, ajustamos e escalamos o sistema quando sua operação precisar." },
+    ],
   },
-  {
-    title: "Lanzar",
-    body: "Ponemos el sistema en marcha con tu equipo y acompañamos los primeros días de operación.",
-  },
-  {
-    title: "Optimizar",
-    body: "Medimos resultados, ajustamos y escalamos el sistema cuando tu operación lo necesita.",
-  },
-];
+};
+const STEP_COUNT = 5;
 
 function StepIcon({ index, color }: { index: number; color: string }) {
   const ic = ICONS[index];
@@ -188,6 +204,8 @@ function Illustration({ scrolled }: { scrolled: MotionValue<number> }) {
 
 // ---------- Seccion ----------
 export function HowItWorks() {
+  const t = COPY[useLang()];
+  const STEPS = t.steps;
   const ref = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -195,7 +213,7 @@ export function HowItWorks() {
 
   // El paso activo cambia cada vez que aterriza una capa (igual que en Xirex)
   useMotionValueEvent(scrolled, "change", (s) => {
-    setActive(Math.min(STEPS.length - 1, Math.max(0, Math.floor((s + LAYER_OFFSET) / LAYER_SCROLL))));
+    setActive(Math.min(STEP_COUNT - 1, Math.max(0, Math.floor((s + LAYER_OFFSET) / LAYER_SCROLL))));
   });
 
   const goTo = (i: number) => {
@@ -211,13 +229,13 @@ export function HowItWorks() {
         className="px-1 font-sans text-xs uppercase leading-[18px] tracking-[0.16em]"
         style={{ background: C.panel, color: C.eyebrow }}
       >
-        Cómo trabajamos
+        {t.eyebrow}
       </span>
       <h2
         className="mt-4 max-w-[560px] font-display text-[34px] font-normal leading-[38px] tracking-[-0.02em] sm:text-[48px] sm:leading-[52.8px]"
         style={{ color: C.ink }}
       >
-        Un método práctico para automatizar tu empresa
+        {t.heading}
       </h2>
     </div>
   );

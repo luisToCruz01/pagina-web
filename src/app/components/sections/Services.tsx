@@ -5,9 +5,41 @@ import * as motion from "motion/react-client";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { fadeUp, stagger, staggerItem } from "@/app/lib/motion";
-import { SERVICES } from "@/app/lib/services-data";
+import { getServices } from "@/app/lib/services-data";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
+
+const COPY: Copy<{ eyebrow: string; lead: string; more: string; allEyebrow: string; allTitle: string; allCta: string }> = {
+  es: {
+    eyebrow: "Servicios",
+    lead: "Cada servicio se diseña a medida de tu operación. Diagnosticamos, diseñamos y construimos el sistema que necesitas.",
+    more: "Conocer el servicio",
+    allEyebrow: "Todos los servicios",
+    allTitle: "Mira el catálogo completo",
+    allCta: "Ver servicios",
+  },
+  en: {
+    eyebrow: "Services",
+    lead: "Every service is designed around your operation. We assess, design and build the system you need.",
+    more: "Explore the service",
+    allEyebrow: "All services",
+    allTitle: "See the full catalog",
+    allCta: "View services",
+  },
+  pt: {
+    eyebrow: "Serviços",
+    lead: "Cada serviço é desenhado sob medida para a sua operação. Diagnosticamos, desenhamos e construímos o sistema que você precisa.",
+    more: "Conhecer o serviço",
+    allEyebrow: "Todos os serviços",
+    allTitle: "Veja o catálogo completo",
+    allCta: "Ver serviços",
+  },
+};
 
 export function Services() {
+  const lang = useLang();
+  const t = COPY[lang];
+  const SERVICES = getServices(lang);
   return (
     <section
       id="servicios"
@@ -47,10 +79,9 @@ export function Services() {
           variants={fadeUp}
           className="max-w-2xl"
         >
-          <Eyebrow sparkle>Servicios</Eyebrow>
+          <Eyebrow sparkle>{t.eyebrow}</Eyebrow>
           <p className="mt-6 font-sans text-lg leading-relaxed text-fg-muted">
-            Cada servicio se diseña a medida de tu operación. Diagnosticamos,
-            diseñamos y construimos el sistema que necesitas.
+            {t.lead}
           </p>
         </motion.div>
 
@@ -64,7 +95,7 @@ export function Services() {
           {SERVICES.map((service, i) => (
             <motion.div key={service.slug} variants={staggerItem}>
               <Link
-                href={`/servicios/${service.slug}`}
+                href={localeHref(lang, `/servicios/${service.slug}`)}
                 className="group relative flex h-full flex-col justify-between overflow-hidden bg-surface p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-10"
               >
                 <span
@@ -83,7 +114,7 @@ export function Services() {
                   </p>
                 </div>
                 <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
-                  Conocer el servicio
+                  {t.more}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M5 12h14M13 6l6 6-6 6"
@@ -101,15 +132,15 @@ export function Services() {
           {/* Card-CTA que completa el grid (6ta celda) */}
           <motion.div variants={staggerItem}>
             <Link
-              href="/servicios"
+              href={localeHref(lang, "/servicios")}
               className="group relative flex h-full flex-col justify-center overflow-hidden bg-surface-raised/40 p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-10"
             >
-              <Eyebrow tone="accent">Todos los servicios</Eyebrow>
+              <Eyebrow tone="accent">{t.allEyebrow}</Eyebrow>
               <h3 className="mt-6 font-display text-2xl font-light leading-tight text-fg">
-                Mira el catálogo completo
+                {t.allTitle}
               </h3>
               <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
-                Ver servicios
+                {t.allCta}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12h14M13 6l6 6-6 6"

@@ -7,6 +7,10 @@
  * nunca de dolor.
  */
 
+import type { Locale } from "./i18n";
+import { SERVICES_EN } from "./services-data.en";
+import { SERVICES_PT } from "./services-data.pt";
+
 export type SubService = {
   icon: string; // id de icono Lucide (ver ICON_MAP en ServiceTemplate)
   title: string;
@@ -230,8 +234,15 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export function getService(slug: string): Service | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+// Traducciones en services-data.en.ts y services-data.pt.ts (mismo orden y slugs)
+const BY_LOCALE: Record<Locale, Service[]> = { es: SERVICES, en: SERVICES_EN, pt: SERVICES_PT };
+
+export function getServices(lang: Locale): Service[] {
+  return BY_LOCALE[lang];
+}
+
+export function getService(slug: string, lang: Locale = "es"): Service | undefined {
+  return BY_LOCALE[lang].find((s) => s.slug === slug);
 }
 
 export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);

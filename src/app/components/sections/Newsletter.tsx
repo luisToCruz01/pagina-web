@@ -6,18 +6,53 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/app/components/ui/Container";
 import { Sparkle } from "@/app/components/ui/Sparkle";
 import { fadeUp } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import type { Copy } from "@/app/lib/i18n";
 
 // Seccion inspirada en "Newsletter" de la referencia Xirex.
 // El formulario envia el correo a /api/newsletter, que lo guarda en Airtable (RDMD CRM, tabla Newsletter).
 
-const SUBMIT_LABEL = "Suscribirme";
-
-const FOOTNOTES = [
-  "Blog RDMD",
-  "Un artículo por semana",
-  "Notas de campo",
-  "Para fundadores y directores",
-];
+const COPY: Copy<{
+  submit: string;
+  footnotes: string[];
+  heading: [string, string];
+  weekly: string;
+  lead: string;
+  done: string;
+  email: string;
+  error: string;
+}> = {
+  es: {
+    submit: "Suscribirme",
+    footnotes: ["Blog RDMD", "Un artículo por semana", "Notas de campo", "Para fundadores y directores"],
+    heading: ["Mantente un paso", "adelante"],
+    weekly: "Un artículo nuevo cada semana",
+    lead: "Ideas prácticas de automatización, casos de implementación y novedades que ayudan a las empresas a avanzar con confianza.",
+    done: "Listo. Te llegará el próximo artículo a tu correo.",
+    email: "Tu correo",
+    error: "No pudimos guardar tu correo. Inténtalo de nuevo en un momento.",
+  },
+  en: {
+    submit: "Subscribe",
+    footnotes: ["RDMD Blog", "One article a week", "Field notes", "For founders and executives"],
+    heading: ["Stay one step", "ahead"],
+    weekly: "A new article every week",
+    lead: "Practical automation ideas, implementation stories and news that help businesses move forward with confidence.",
+    done: "Done. The next article will arrive in your inbox.",
+    email: "Your email",
+    error: "We could not save your email. Please try again in a moment.",
+  },
+  pt: {
+    submit: "Inscrever-me",
+    footnotes: ["Blog RDMD", "Um artigo por semana", "Notas de campo", "Para fundadores e diretores"],
+    heading: ["Fique um passo", "à frente"],
+    weekly: "Um artigo novo toda semana",
+    lead: "Ideias práticas de automação, casos de implementação e novidades que ajudam as empresas a avançar com confiança.",
+    done: "Pronto. O próximo artigo chegará no seu e-mail.",
+    email: "Seu e-mail",
+    error: "Não conseguimos salvar seu e-mail. Tente novamente em instantes.",
+  },
+};
 
 function DotCross() {
   // Adorno de puntos en forma de cruz (esquina superior derecha)
@@ -38,6 +73,9 @@ function DotCross() {
 type Status = "idle" | "sending" | "done" | "error";
 
 export function Newsletter() {
+  const t = COPY[useLang()];
+  const SUBMIT_LABEL = t.submit;
+  const FOOTNOTES = t.footnotes;
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -75,39 +113,38 @@ export function Newsletter() {
               className="relative font-display font-light leading-[1] tracking-[-0.02em]"
               style={{ fontSize: "var(--text-h1)" }}
             >
-              <span className="block">Mantente un paso</span>
-              <span className="block italic">adelante</span>
+              <span className="block">{t.heading[0]}</span>
+              <span className="block italic">{t.heading[1]}</span>
             </h2>
 
             <div className="relative mt-16 grid gap-10 lg:mt-32 lg:grid-cols-2 lg:items-end lg:gap-16">
               <div>
                 <p className="flex items-center gap-2 font-sans text-sm font-medium">
                   <Sparkle size={12} className="text-surface" />
-                  Un artículo nuevo cada semana
+                  {t.weekly}
                 </p>
                 <p className="mt-4 max-w-[44ch] font-sans text-base leading-relaxed text-surface/80">
-                  Ideas prácticas de automatización, casos de implementación y
-                  novedades que ayudan a las empresas a avanzar con confianza.
+                  {t.lead}
                 </p>
               </div>
 
               {status === "done" ? (
                 <p role="status" className="font-sans text-base leading-relaxed text-surface">
-                  Listo. Te llegará el próximo artículo a tu correo.
+                  {t.done}
                 </p>
               ) : (
               <form onSubmit={onSubmit} className="flex flex-col gap-5">
                 {/* Campo trampa para bots: oculto para las personas */}
                 <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                 <label htmlFor="newsletter-email" className="sr-only">
-                  Tu correo
+                  {t.email}
                 </label>
                 <input
                   id="newsletter-email"
                   name="email"
                   type="email"
                   required
-                  placeholder="Tu correo"
+                  placeholder={t.email}
                   className="w-full border-b border-surface/40 bg-transparent pb-3 font-sans text-base text-surface placeholder:text-surface/60 focus:border-surface focus:outline-none"
                 />
                 <button
@@ -144,7 +181,7 @@ export function Newsletter() {
                 </button>
                 {status === "error" && (
                   <p role="alert" className="font-sans text-sm text-surface">
-                    No pudimos guardar tu correo. Inténtalo de nuevo en un momento.
+                    {t.error}
                   </p>
                 )}
               </form>

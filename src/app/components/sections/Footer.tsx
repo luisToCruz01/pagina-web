@@ -3,18 +3,37 @@
 import { motion } from "motion/react";
 import { Container } from "@/app/components/ui/Container";
 import { fadeUp, stagger, staggerItem } from "@/app/lib/motion";
+import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 
-const NAV = [
-  { label: "Servicios", href: "#servicios" },
-  { label: "Casos de uso", href: "/#casos-de-uso" },
-  { label: "Soluciones", href: "#soluciones" },
-  { label: "Contacto", href: "#contacto" },
-];
+const COPY: Copy<{
+  nav: string[];
+  contact: string[];
+  columns: [string, string, string];
+  rights: string;
+}> = {
+  es: {
+    nav: ["Servicios", "Casos de uso", "Soluciones", "Contacto"],
+    contact: ["Agenda diagnóstico", "WhatsApp"],
+    columns: ["Navegación", "Contacto", "Síguenos"],
+    rights: "Todos los derechos reservados.",
+  },
+  en: {
+    nav: ["Services", "Use cases", "Solutions", "Contact"],
+    contact: ["Book an assessment", "WhatsApp"],
+    columns: ["Navigation", "Contact", "Follow us"],
+    rights: "All rights reserved.",
+  },
+  pt: {
+    nav: ["Serviços", "Casos de uso", "Soluções", "Contato"],
+    contact: ["Agende um diagnóstico", "WhatsApp"],
+    columns: ["Navegação", "Contato", "Siga-nos"],
+    rights: "Todos os direitos reservados.",
+  },
+};
 
-const CONTACT = [
-  { label: "Agenda diagnóstico", href: "https://cal.com/rdmdco/30min" },
-  { label: "WhatsApp", href: "https://wa.me/18299056168" },
-];
+const NAV_HREFS = ["#servicios", "/#casos-de-uso", "#soluciones", "#contacto"];
+const CONTACT_HREFS = ["https://cal.com/rdmdco/30min", "https://wa.me/18299056168"];
 
 const SOCIAL = [
   { label: "@rdmd.co", href: "https://www.instagram.com/rdmd.co/" },
@@ -23,6 +42,10 @@ const SOCIAL = [
 const YEAR = new Date().getFullYear();
 
 export function Footer() {
+  const lang = useLang();
+  const t = COPY[lang];
+  const NAV = t.nav.map((label, i) => ({ label, href: localeHref(lang, NAV_HREFS[i]) }));
+  const CONTACT = t.contact.map((label, i) => ({ label, href: CONTACT_HREFS[i] }));
   return (
     <footer className="border-t border-rule">
       <Container className="py-16">
@@ -42,9 +65,9 @@ export function Footer() {
             </p>
           </motion.div>
 
-          <FooterColumn title="Navegación" links={NAV} />
-          <FooterColumn title="Contacto" links={CONTACT} external />
-          <FooterColumn title="Síguenos" links={SOCIAL} external />
+          <FooterColumn title={t.columns[0]} links={NAV} />
+          <FooterColumn title={t.columns[1]} links={CONTACT} external />
+          <FooterColumn title={t.columns[2]} links={SOCIAL} external />
         </motion.div>
 
         <motion.div
@@ -55,7 +78,7 @@ export function Footer() {
           className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-rule pt-8 sm:flex-row sm:items-center"
         >
           <p className="font-sans text-xs uppercase tracking-[0.2em] text-fg-faint">
-            © {YEAR} RDMD &amp; Co. — Todos los derechos reservados.
+            © {YEAR} RDMD &amp; Co. — {t.rights}
           </p>
         </motion.div>
       </Container>
