@@ -14,19 +14,19 @@ const COPY: Copy<{ eyebrow: string; heading: string; lead: string; all: string }
   es: {
     eyebrow: "Aprende",
     heading: "Historias y conocimiento",
-    lead: "Lo que aprendemos automatizando empresas, sin relleno. Procesos, IA aplicada y decisiones que hacen más inteligente tu operación.",
+    lead: "Lo que aprendemos automatizando empresas, sin relleno. Procesos, tecnología aplicada y decisiones que hacen más inteligente tu operación.",
     all: "Ver todo el blog",
   },
   en: {
     eyebrow: "Learn",
     heading: "Stories and insights",
-    lead: "What we learn automating businesses, without the filler. Processes, applied AI and decisions that make your operation smarter.",
+    lead: "What we learn automating businesses, without the filler. Processes, applied technology and decisions that make your operation smarter.",
     all: "See the full blog",
   },
   pt: {
     eyebrow: "Aprenda",
     heading: "Histórias e conhecimento",
-    lead: "O que aprendemos automatizando empresas, sem enrolação. Processos, IA aplicada e decisões que tornam sua operação mais inteligente.",
+    lead: "O que aprendemos automatizando empresas, sem enrolação. Processos, tecnologia aplicada e decisões que tornam sua operação mais inteligente.",
     all: "Ver todo o blog",
   },
 };
