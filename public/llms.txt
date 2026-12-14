@@ -15,6 +15,11 @@ Datos clave:
 - Idiomas del sitio: español, inglés y portugués.
 - Contacto: WhatsApp +1 829 905 6168. Agenda de diagnóstico: https://cal.com/rdmdco/30min
 
+## Especialidad
+
+- [Automatización para clínicas privadas](https://rdmdco.com/es/sectores/clinicas-privadas): agenda y recordatorios de citas, atención a pacientes por WhatsApp, seguimiento de tratamientos y reportes de la clínica.
+- [Otros sectores](https://rdmdco.com/es/sectores): servicios profesionales y e-commerce.
+
 ## Servicios
 
 - [Automatización de procesos y gestión de procesos de negocio](https://rdmdco.com/es/servicios/gestion-procesos): mapear, optimizar y automatizar los procesos manuales que consumen el tiempo del equipo.

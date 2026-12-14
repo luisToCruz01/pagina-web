@@ -12,26 +12,26 @@ const COPY: Copy<{ title: string; description: string; eyebrow: string; heading:
   es: {
     title: "Sectores — RDMD & Co.",
     description:
-      "Automatización especializada por sector: agencias de marketing, servicios profesionales y e-commerce en Latinoamérica.",
+      "Automatización especializada por sector: clínicas privadas, servicios profesionales y e-commerce, desde República Dominicana.",
     eyebrow: "Sectores",
     heading: "A quién servimos",
-    lead: "Trabajamos con empresas pequeñas en Latinoamérica. Nos especializamos en agencias de marketing, pero los mismos sistemas sirven a cualquier negocio con procesos manuales que repetir.",
+    lead: "Trabajamos con empresas pequeñas y medianas desde República Dominicana. Nos especializamos en clínicas privadas, y las mismas soluciones sirven a cualquier negocio con procesos manuales que repetir.",
     more: "Ver el sector",
   },
   en: {
     title: "Industries — RDMD & Co.",
-    description: "Automation specialized by industry: marketing agencies, professional services and e-commerce across the Americas.",
+    description: "Automation specialized by industry: private clinics, professional services and e-commerce, based in the Dominican Republic.",
     eyebrow: "Industries",
     heading: "Who we serve",
-    lead: "We work with small businesses across the Americas. We specialize in marketing agencies, but the same systems serve any business with manual processes to repeat.",
+    lead: "We work with small and midsize businesses from the Dominican Republic. We specialize in private clinics, and the same solutions serve any business with manual processes to repeat.",
     more: "See the industry",
   },
   pt: {
     title: "Setores — RDMD & Co.",
-    description: "Automação especializada por setor: agências de marketing, serviços profissionais e e-commerce nas Américas.",
+    description: "Automação especializada por setor: clínicas privadas, serviços profissionais e e-commerce, a partir da República Dominicana.",
     eyebrow: "Setores",
     heading: "A quem atendemos",
-    lead: "Trabalhamos com pequenas empresas nas Américas. Somos especializados em agências de marketing, mas os mesmos sistemas servem a qualquer negócio com processos manuais repetitivos.",
+    lead: "Trabalhamos com pequenas e médias empresas a partir da República Dominicana. Somos especializados em clínicas privadas, e as mesmas soluções servem a qualquer negócio com processos manuais repetitivos.",
     more: "Ver o setor",
   },
 };

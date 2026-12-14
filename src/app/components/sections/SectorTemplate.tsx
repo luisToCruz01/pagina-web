@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
+  CalendarCheck,
   FileText,
   Users,
   GitMerge,
@@ -67,6 +68,7 @@ const COPY: Copy<{
 };
 
 const ICON_MAP: Record<string, LucideIcon> = {
+  "calendar-check": CalendarCheck,
   "file-text": FileText,
   users: Users,
   "git-merge": GitMerge,

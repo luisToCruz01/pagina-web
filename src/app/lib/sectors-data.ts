@@ -1,5 +1,6 @@
 /**
- * Datos de los sectores donde RDMD se especializa.
+ * Datos de los sectores donde RDMD trabaja. Especialidad: clínicas privadas (desde 2026-12-14,
+ * reemplaza a agencias de marketing; /sectores/agencias-marketing redirige a clinicas-privadas).
  * Cada sector traduce los servicios generales al lenguaje de esa industria.
  * Alimenta la plantilla SectorTemplate vía /sectores/[slug].
  *
@@ -35,35 +36,35 @@ export type Sector = {
 
 export const SECTORS: Sector[] = [
   {
-    slug: "agencias-marketing",
+    slug: "clinicas-privadas",
     eyebrow: "Especialización",
-    title: "Automatización para agencias de marketing",
+    title: "Automatización para clínicas privadas",
     subtitle:
-      "El sector donde más casos acumulamos. Conocemos la operación de una agencia por dentro: las cuentas, los reportes, los entregables, la presión de escalar sin contratar a medio mundo.",
+      "Nuestra especialidad. Clínicas odontológicas, de estética y dermatología, médicas y de especialistas, de fisioterapia. Clínicas que ya atienden bien a sus pacientes y quieren que la operación de todos los días corra con el mismo orden.",
     metaDescription:
-      "Automatización y software para agencias de marketing en Latinoamérica: reportería, gestión de cuentas, seguimiento de leads y procesos internos.",
+      "Automatización para clínicas privadas en República Dominicana: agenda y confirmación de citas, recordatorios, atención a pacientes por WhatsApp, seguimiento y reportes.",
     intro:
-      "Una agencia crece atendiendo más cuentas, pero cada cuenta nueva multiplica los reportes, las aprobaciones y las tareas operativas. Llega un punto en que el equipo pasa más tiempo administrando que creando. Ahí entramos nosotros.",
+      "En una clínica, la atención médica es lo que el paciente recuerda. Detrás hay una operación entera: confirmar citas, responder WhatsApp, cuadrar la caja, gestionar las ARS, recordarle al paciente su próxima sesión. Ordenamos esa operación para que la clínica funcione con precisión aunque el director esté en consulta, siempre con la confidencialidad que exigen los datos de tus pacientes.",
     challenges: [
-      { icon: "file-text", title: "Reportería que devora horas", body: "Cada cuenta pide su reporte mensual. Multiplicado por todas las cuentas, son días enteros de copiar y pegar números entre plataformas." },
-      { icon: "users", title: "Crecer obliga a contratar", body: "Más clientes deberían significar más margen, pero terminan significando más gente operativa para sostener la carga manual." },
-      { icon: "git-merge", title: "Herramientas que no se hablan", body: "Meta Ads, Google Ads, el CRM, las hojas de cálculo, el WhatsApp de los clientes. Información dispersa que alguien tiene que unir a mano." },
+      { icon: "calendar-check", title: "Citas que se confirman una por una", body: "La recepción pasa parte de la mañana llamando o escribiendo para confirmar las citas del día siguiente, y aun así algunos pacientes no llegan." },
+      { icon: "message-square", title: "Un WhatsApp que no da tregua", body: "Precios, horarios, ubicación, seguros aceptados. Las mismas preguntas todo el día, mientras hay pacientes esperando en la sala." },
+      { icon: "refresh-cw", title: "Pacientes que no vuelven a su siguiente sesión", body: "Tratamientos de varias sesiones y controles que se quedan a medias porque nadie le escribió al paciente a tiempo." },
     ],
     solutions: [
-      { title: "Reportes automáticos por cuenta", body: "Conectamos las plataformas de cada cliente a un sistema que genera el reporte con métricas, comparativas y narrativa. De tres días al mes a una validación de minutos.", serviceSlug: "gestion-procesos" },
-      { title: "Seguimiento de leads sin fugas", body: "Cada lead que entra por los anuncios se captura, clasifica y recibe respuesta en menos de dos minutos. El equipo solo atiende los que ya están calientes.", serviceSlug: "tecnologias-emergentes" },
-      { title: "Flujos internos centralizados", body: "Aprobaciones, entregables y versiones en un solo lugar, con trazabilidad. Cero revisiones perdidas en cadenas de WhatsApp.", serviceSlug: "desarrollo-software" },
+      { title: "Agenda y recordatorios automáticos", body: "El paciente agenda y confirma por WhatsApp, recibe un recordatorio antes de su cita y la recepción recibe un aviso cuando alguien no confirma, a tiempo para llenar ese espacio.", serviceSlug: "gestion-procesos" },
+      { title: "Atención a pacientes por WhatsApp", body: "Respuestas inmediatas a las preguntas de siempre, a cualquier hora. Lo que necesita criterio pasa a la recepción con el contexto completo.", serviceSlug: "tecnologias-emergentes" },
+      { title: "Seguimiento y reportes de la clínica", body: "Mensajes para que el paciente vuelva a su siguiente sesión, y un reporte de citas, ausencias, cobros y pacientes nuevos que le llega al dueño sin pedirlo.", serviceSlug: "desarrollo-software" },
     ],
-    stat: { value: "36 hrs/mes", label: "ahorradas en reportería para una agencia de performance con 12 cuentas" },
+    stat: { value: "3 a 15 días", label: "laborales para tener el sistema funcionando en tu clínica" },
   },
   {
     slug: "servicios-profesionales",
     eyebrow: "Sector",
     title: "Automatización para servicios profesionales",
     subtitle:
-      "Consultoras, despachos, estudios y clínicas. Negocios donde el activo es el tiempo experto de la gente, y cada hora gastada en administración es una hora que no se factura.",
+      "Consultoras, despachos y estudios. Negocios donde el activo es el tiempo experto de la gente, y cada hora gastada en administración es una hora que no se factura.",
     metaDescription:
-      "Automatización para servicios profesionales en Latinoamérica: consultoras, despachos, estudios y clínicas. Menos administración, más tiempo facturable.",
+      "Automatización para servicios profesionales en Latinoamérica: consultoras, despachos y estudios. Menos administración, más tiempo facturable.",
     intro:
       "En un negocio de servicios profesionales, el producto es el criterio de tu equipo. Pero buena parte de su día se va en agendar, dar seguimiento, generar documentos y perseguir pagos. Liberamos ese tiempo para lo que de verdad cobras.",
     challenges: [
@@ -104,35 +105,35 @@ export const SECTORS: Sector[] = [
 
 const SECTORS_EN: Sector[] = [
   {
-    slug: "agencias-marketing",
+    slug: "clinicas-privadas",
     eyebrow: "Specialization",
-    title: "Automation for marketing agencies",
+    title: "Automation for private clinics",
     subtitle:
-      "The industry where we have the most cases. We know how an agency runs from the inside: the accounts, the reports, the deliverables, the pressure to scale without hiring half the world.",
+      "Our specialty. Dental, aesthetics and dermatology, medical and specialist, and physical therapy clinics. Clinics that already take good care of their patients and want their daily operations to run with the same order.",
     metaDescription:
-      "Automation and software for marketing agencies across the Americas: reporting, account management, lead follow-up and internal processes.",
+      "Automation for private clinics: appointment booking and confirmation, reminders, patient service over WhatsApp, follow-up and reporting. Based in the Dominican Republic.",
     intro:
-      "An agency grows by serving more accounts, but every new account multiplies the reports, approvals and operational tasks. At some point the team spends more time managing than creating. That is where we come in.",
+      "In a clinic, the medical care is what patients remember. Behind it sits a whole operation: confirming appointments, answering WhatsApp, closing out the register, handling insurance authorizations, reminding patients about their next session. We organize that operation so the clinic runs with precision even while the director is seeing patients, always with the confidentiality your patients' data requires.",
     challenges: [
-      { icon: "file-text", title: "Reporting that eats up hours", body: "Every account needs its monthly report. Multiplied across all accounts, that is entire days of copying numbers between platforms." },
-      { icon: "users", title: "Growth forces you to hire", body: "More clients should mean more margin, but they end up meaning more operations staff to carry the manual load." },
-      { icon: "git-merge", title: "Tools that do not talk", body: "Meta Ads, Google Ads, the CRM, spreadsheets, clients' WhatsApp. Scattered information someone has to stitch together by hand." },
+      { icon: "calendar-check", title: "Appointments confirmed one by one", body: "The front desk spends part of the morning calling or messaging to confirm the next day's appointments, and some patients still do not show up." },
+      { icon: "message-square", title: "A WhatsApp that never lets up", body: "Prices, hours, location, accepted insurance. The same questions all day, while patients wait in the lobby." },
+      { icon: "refresh-cw", title: "Patients who miss their next session", body: "Multi-session treatments and checkups left unfinished because nobody messaged the patient in time." },
     ],
     solutions: [
-      { title: "Automated reports per account", body: "We connect each client's platforms to a system that builds the report with metrics, comparisons and narrative. From three days a month to a review of a few minutes.", serviceSlug: "gestion-procesos" },
-      { title: "Lead follow-up with no leaks", body: "Every lead that comes in from ads is captured, scored and answered in under two minutes. The team only handles the ones that are already warm.", serviceSlug: "tecnologias-emergentes" },
-      { title: "Centralized internal workflows", body: "Approvals, deliverables and versions in one place, with traceability. No more reviews lost in WhatsApp threads.", serviceSlug: "desarrollo-software" },
+      { title: "Automated booking and reminders", body: "Patients book and confirm over WhatsApp, get a reminder before their appointment, and the front desk is alerted when someone does not confirm, in time to fill that slot.", serviceSlug: "gestion-procesos" },
+      { title: "Patient service over WhatsApp", body: "Instant answers to the usual questions, at any hour. Anything that needs judgment goes to the front desk with the full context.", serviceSlug: "tecnologias-emergentes" },
+      { title: "Clinic follow-up and reporting", body: "Messages that bring patients back for their next session, and a report on appointments, no-shows, payments and new patients that reaches the owner without asking.", serviceSlug: "desarrollo-software" },
     ],
-    stat: { value: "36 hrs/mo", label: "saved on reporting for a performance agency with 12 accounts" },
+    stat: { value: "3 to 15 days", label: "business days to have the system running in your clinic" },
   },
   {
     slug: "servicios-profesionales",
     eyebrow: "Industry",
     title: "Automation for professional services",
     subtitle:
-      "Consultancies, firms, studios and clinics. Businesses where the asset is your people's expert time, and every hour spent on admin is an hour that is not billed.",
+      "Consultancies, firms and studios. Businesses where the asset is your people's expert time, and every hour spent on admin is an hour that is not billed.",
     metaDescription:
-      "Automation for professional services across the Americas: consultancies, firms, studios and clinics. Less admin, more billable time.",
+      "Automation for professional services across the Americas: consultancies, firms and studios. Less admin, more billable time.",
     intro:
       "In a professional services business, the product is your team's judgment. Yet much of their day goes into scheduling, following up, producing documents and chasing payments. We free up that time for the work you actually charge for.",
     challenges: [
@@ -173,35 +174,35 @@ const SECTORS_EN: Sector[] = [
 
 const SECTORS_PT: Sector[] = [
   {
-    slug: "agencias-marketing",
+    slug: "clinicas-privadas",
     eyebrow: "Especialização",
-    title: "Automação para agências de marketing",
+    title: "Automação para clínicas privadas",
     subtitle:
-      "O setor onde mais acumulamos casos. Conhecemos a operação de uma agência por dentro: as contas, os relatórios, as entregas, a pressão de escalar sem contratar meio mundo.",
+      "Nossa especialidade. Clínicas odontológicas, de estética e dermatologia, médicas e de especialistas, de fisioterapia. Clínicas que já atendem bem seus pacientes e querem que a operação do dia a dia funcione com a mesma ordem.",
     metaDescription:
-      "Automação e software para agências de marketing nas Américas: relatórios, gestão de contas, acompanhamento de leads e processos internos.",
+      "Automação para clínicas privadas: agendamento e confirmação de consultas, lembretes, atendimento a pacientes pelo WhatsApp, acompanhamento e relatórios.",
     intro:
-      "Uma agência cresce atendendo mais contas, mas cada conta nova multiplica os relatórios, as aprovações e as tarefas operacionais. Chega um ponto em que a equipe passa mais tempo administrando do que criando. É aí que entramos.",
+      "Em uma clínica, o atendimento médico é o que o paciente lembra. Por trás existe uma operação inteira: confirmar consultas, responder o WhatsApp, fechar o caixa, cuidar das autorizações dos convênios, lembrar o paciente da próxima sessão. Organizamos essa operação para que a clínica funcione com precisão mesmo com o diretor em consulta, sempre com a confidencialidade que os dados dos seus pacientes exigem.",
     challenges: [
-      { icon: "file-text", title: "Relatórios que consomem horas", body: "Cada conta pede seu relatório mensal. Multiplicado por todas as contas, são dias inteiros copiando e colando números entre plataformas." },
-      { icon: "users", title: "Crescer obriga a contratar", body: "Mais clientes deveriam significar mais margem, mas acabam significando mais pessoal operacional para sustentar a carga manual." },
-      { icon: "git-merge", title: "Ferramentas que não conversam", body: "Meta Ads, Google Ads, o CRM, as planilhas, o WhatsApp dos clientes. Informação dispersa que alguém precisa juntar à mão." },
+      { icon: "calendar-check", title: "Consultas confirmadas uma a uma", body: "A recepção passa parte da manhã ligando ou escrevendo para confirmar as consultas do dia seguinte, e mesmo assim alguns pacientes não aparecem." },
+      { icon: "message-square", title: "Um WhatsApp que não dá trégua", body: "Preços, horários, localização, convênios aceitos. As mesmas perguntas o dia todo, enquanto há pacientes esperando na recepção." },
+      { icon: "refresh-cw", title: "Pacientes que não voltam para a próxima sessão", body: "Tratamentos de várias sessões e retornos que ficam pela metade porque ninguém escreveu ao paciente a tempo." },
     ],
     solutions: [
-      { title: "Relatórios automáticos por conta", body: "Conectamos as plataformas de cada cliente a um sistema que gera o relatório com métricas, comparativos e narrativa. De três dias por mês para uma validação de minutos.", serviceSlug: "gestion-procesos" },
-      { title: "Acompanhamento de leads sem perdas", body: "Cada lead que chega pelos anúncios é capturado, classificado e recebe resposta em menos de dois minutos. A equipe só atende os que já estão quentes.", serviceSlug: "tecnologias-emergentes" },
-      { title: "Fluxos internos centralizados", body: "Aprovações, entregas e versões em um só lugar, com rastreabilidade. Nenhuma revisão perdida em conversas de WhatsApp.", serviceSlug: "desarrollo-software" },
+      { title: "Agenda e lembretes automáticos", body: "O paciente agenda e confirma pelo WhatsApp, recebe um lembrete antes da consulta e a recepção recebe um aviso quando alguém não confirma, a tempo de preencher esse horário.", serviceSlug: "gestion-procesos" },
+      { title: "Atendimento a pacientes pelo WhatsApp", body: "Respostas imediatas às perguntas de sempre, a qualquer hora. O que precisa de critério vai para a recepção com o contexto completo.", serviceSlug: "tecnologias-emergentes" },
+      { title: "Acompanhamento e relatórios da clínica", body: "Mensagens para que o paciente volte para a próxima sessão, e um relatório de consultas, faltas, pagamentos e novos pacientes que chega ao dono sem precisar pedir.", serviceSlug: "desarrollo-software" },
     ],
-    stat: { value: "36 h/mês", label: "economizadas em relatórios para uma agência de performance com 12 contas" },
+    stat: { value: "3 a 15 dias", label: "úteis para ter o sistema funcionando na sua clínica" },
   },
   {
     slug: "servicios-profesionales",
     eyebrow: "Setor",
     title: "Automação para serviços profissionais",
     subtitle:
-      "Consultorias, escritórios, estúdios e clínicas. Negócios em que o ativo é o tempo especializado das pessoas, e cada hora gasta em administração é uma hora que não é faturada.",
+      "Consultorias, escritórios e estúdios. Negócios em que o ativo é o tempo especializado das pessoas, e cada hora gasta em administração é uma hora que não é faturada.",
     metaDescription:
-      "Automação para serviços profissionais nas Américas: consultorias, escritórios, estúdios e clínicas. Menos administração, mais tempo faturável.",
+      "Automação para serviços profissionais nas Américas: consultorias, escritórios e estúdios. Menos administração, mais tempo faturável.",
     intro:
       "Em um negócio de serviços profissionais, o produto é o critério da sua equipe. Mas boa parte do dia vai em agendar, acompanhar, gerar documentos e cobrar pagamentos. Liberamos esse tempo para o que você realmente cobra.",
     challenges: [
