@@ -12,23 +12,23 @@ import { asLocale, languageAlternates, localeHref, type Copy } from "@/app/lib/i
 const COPY: Copy<{ description: string; heading: string; lead: string; read: string; more: string }> = {
   es: {
     description:
-      "Historias y conocimiento sobre automatización, procesos e inteligencia artificial aplicada para empresas en Latinoamérica.",
+      "Historias y conocimiento sobre procesos, automatización y tecnología aplicada para empresas en Latinoamérica.",
     heading: "Historias y conocimiento",
-    lead: "Lo que aprendemos automatizando empresas en Latinoamérica, sin relleno. Procesos, inteligencia artificial aplicada y decisiones que hacen más inteligente tu operación.",
+    lead: "Lo que aprendemos automatizando empresas en Latinoamérica, sin relleno. Procesos, tecnología aplicada y decisiones que hacen más inteligente tu operación.",
     read: "Leer artículo",
     more: "Más artículos",
   },
   en: {
-    description: "Stories and insights on automation, processes and applied artificial intelligence for businesses across the Americas.",
+    description: "Stories and insights on processes, automation and applied technology for businesses across the Americas.",
     heading: "Stories and insights",
-    lead: "What we learn automating businesses across the Americas, without the filler. Processes, applied artificial intelligence and decisions that make your operation smarter.",
+    lead: "What we learn automating businesses across the Americas, without the filler. Processes, applied technology and decisions that make your operation smarter.",
     read: "Read article",
     more: "More articles",
   },
   pt: {
-    description: "Histórias e conhecimento sobre automação, processos e inteligência artificial aplicada para empresas nas Américas.",
+    description: "Histórias e conhecimento sobre processos, automação e tecnologia aplicada para empresas nas Américas.",
     heading: "Histórias e conhecimento",
-    lead: "O que aprendemos automatizando empresas nas Américas, sem enrolação. Processos, inteligência artificial aplicada e decisões que tornam sua operação mais inteligente.",
+    lead: "O que aprendemos automatizando empresas nas Américas, sem enrolação. Processos, tecnologia aplicada e decisões que tornam sua operação mais inteligente.",
     read: "Ler artigo",
     more: "Mais artigos",
   },
