@@ -81,7 +81,7 @@ export default async function SectorsIndexPage({ params }: PageProps<"/[lang]/se
 
         <section className="border-b border-rule">
           <Container className="py-section">
-            <div className="grid gap-px bg-rule sm:grid-cols-3">
+            <div className="grid gap-px bg-rule lg:grid-cols-3">
               {SECTORS.map((sector, i) => (
                 <div
                   key={sector.slug}
