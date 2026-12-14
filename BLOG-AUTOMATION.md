@@ -154,7 +154,12 @@ El perfil de Google Business de RDMD & Co. está conectado a Metricool (marca
 Business en las redes de la marca).
 1. Llama `createScheduledPost` del MCP de Metricool con:
    - `blogId`: "7475180"
-   - `date`: ahora + 15 minutos, con la zona horaria de la marca (`getBrandSettings`)
+   - `date`: ahora + 15 minutos en la zona horaria de la marca (`getBrandSettings`,
+     hoy `America/Chicago`). Calcúlala con Python, no con `TZ=... date` (en Git Bash
+     de Windows esa variable no funciona y da la hora UTC):
+     `python -c "from datetime import datetime,timedelta;from zoneinfo import ZoneInfo;print((datetime.now(ZoneInfo('America/Chicago'))+timedelta(minutes=15)).isoformat(timespec='seconds'))"`
+     Usa ese mismo valor en `publicationDate.dateTime` (sin el desfase) con
+     `timezone` = la de la marca.
    - `info`: `providers` = `[{"network":"gmb"}]`, `gmbData` = `{"type":"publication"}`,
      `autoPublish` = true, `media` = `["https://rdmdco.com/blog/<slug>.jpg"]` (JPG: Google Business no acepta webp), y
      `text` (máximo 1500 caracteres, voz RDMD, sin emojis ni exclamaciones):
