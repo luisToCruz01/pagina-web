@@ -8,35 +8,56 @@
 > Modo de publicación decidido por Luis (2026-06-09): **publica solo y avisa.**
 > El artículo sale a producción sin revisión previa, y al final se notifica a
 > Luis con el link para que lo revise después.
+>
+> **Actualizado 2026-12-14:** cliente nuevo (clínicas privadas, foco República
+> Dominicana), portada tipográfica local en vez de Higgsfield, y cada artículo
+> se publica en español, inglés y portugués.
 
 ---
 
 ## Objetivo
 
-Cada lunes: escribir un artículo nuevo (voz RDMD), generar su imagen, agregarlo
-al blog, hacer push (Vercel publica solo) y avisar a Luis.
+Cada lunes: escribir un artículo nuevo (voz RDMD), generar su portada, agregarlo
+al blog en los tres idiomas, hacer push (Vercel publica solo) y avisar a Luis.
 
 ---
 
 ## Contexto del proyecto
 
 - Repo: `C:\Users\luisc\Downloads\Todo lo que hago en Claude Code\pagina-web`
-- Datos del blog: `src/app/lib/blog-data.ts` (array `ARTICLES`)
-- Imágenes del blog: `public/blog/*.webp`
+- Artículos en español: `src/app/lib/blog-data.ts` (array `ARTICLES`)
+- Traducciones: `src/app/lib/blog-data.en.ts` (`ARTICLES_EN`) y
+  `src/app/lib/blog-data.pt.ts` (`ARTICLES_PT`), por slug. Un artículo sin
+  traducción no aparece en /en ni en /pt.
+- Portadas: `public/blog/<slug>.webp` (1600x900)
 - El sitio tiene auto-deploy: cada push a `main` publica en rdmdco.com en ~2 min.
-- Identidad git ya configurada en el repo. El repo es público.
+- Las URLs llevan idioma: `/es/blog/<slug>`, `/en/blog/<slug>`, `/pt/blog/<slug>`.
 
 ---
 
 ## Voz RDMD (no negociable)
 
-- Español neutro LATAM. Sin guiones tipográficos (— ni –). Sin emojis. Sin
-  exclamaciones. Sin buzzwords (revolucionario, disruptivo, sinergia, etc.).
-  Sin AI-tells (delve, aprovechar, robusto, en el panorama, etc.).
-- Tono directo, específico, honesto. Cada artículo enseña algo real y cierra
-  conectando con un servicio, sin venta forzada.
-- Cliente objetivo: Carlos, fundador de empresa pequeña (3 a 15 personas) en
-  MX/CO/AR. Old money, no guru. Aspiracional, nunca de dolor.
+- **Quién es RDMD & Co.:** empresa de optimización de procesos con base en
+  República Dominicana. Slogan: "Soluciones prácticas para empresas."
+  Especialidad: clínicas privadas (odontológicas, estética y dermatología,
+  médicas y de especialistas, fisioterapia). También trabaja con otras industrias.
+- **RDMD no vende IA.** Vende la solución al problema. La IA solo aparece como
+  herramienta dentro de un caso concreto, nunca como el tema central ni como
+  producto. Nada de "agencia de IA" ni "con IA" en títulos.
+- **Lector:** dueño o director médico de una clínica privada en República
+  Dominicana (la mayoría de los artículos), o dueño de una empresa pequeña o
+  mediana. Su negocio ya funciona: el artículo le muestra cómo operar con más
+  orden. Aspiracional, nunca de dolor.
+- **Salud:** nunca prometer resultados clínicos ni hablar de diagnósticos o
+  tratamientos. Se habla de la operación de la clínica, no de la medicina.
+- Español neutro, natural para República Dominicana. Sin guiones tipográficos
+  (— ni –). Sin emojis. Sin exclamaciones. Sin buzzwords (revolucionario,
+  disruptivo, sinergia). Sin AI-tells (delve, aprovechar, robusto, en el
+  panorama, cabe destacar, imagina un mundo donde).
+- **Cifras:** no inventar estadísticas. Si no hay una fuente que se pueda
+  nombrar, usar lenguaje cualitativo. El "Caso real" debe ser ilustrativo y
+  realista, sin nombres de clientes.
+- No usar "Casio", "reloj suizo" ni "15 horas a la semana".
 - Longitud objetivo: 1.000 a 1.400 palabras.
 
 ---
@@ -49,64 +70,68 @@ no repetir tema.
 
 ### 2. Elegir el siguiente tema
 Toma el primer tema del banco de abajo que NO tenga ya un artículo. Si todos
-están usados, elige un ángulo nuevo del nicho (automatización, procesos, IA
-aplicada, casos) que no se solape con los existentes.
+están usados, elige un ángulo nuevo sobre la operación de clínicas o de empresas
+pequeñas en República Dominicana que no se solape con los existentes.
 
-**Banco de temas (en orden de prioridad):**
-1. Cuánto cuesta automatizar un proceso y cómo calcular el retorno
-2. Cinco señales de que tu empresa necesita un sistema, no más gente
-3. WhatsApp como canal de ventas: qué se puede automatizar y qué no
-4. El error de automatizar un proceso roto: primero arréglalo
-5. Cómo es trabajar con una agencia de automatización, paso a paso
-6. Reportes que nadie lee vs reportes que se usan
-7. La diferencia entre un chatbot y un agente de IA
-8. Cuándo conviene un sistema llave en mano y cuándo un desarrollo a medida
-9. Cómo no perder un lead por falta de seguimiento
-10. Dejar de transcribir facturas a mano: procesamiento de documentos
-11. Por qué tus herramientas no se hablan y cómo conectarlas
-12. Qué puede y qué no puede hacer la IA en tu negocio hoy
+**Banco de temas (en orden de prioridad; salen de búsquedas reales en RD):**
+1. Cómo reducir las ausencias de pacientes en tu clínica
+2. Recordatorios de citas por WhatsApp: cómo funcionan y qué decir en el mensaje
+3. Qué debe tener el sistema de una clínica dental, más allá de la agenda
+4. Chatbot de WhatsApp para negocios: qué puede hacer, qué no y de qué depende el precio
+5. Facturación electrónica e-CF: cómo dejar de facturar dos veces
+6. Cómo digitalizar tu negocio paso a paso, empezando por un solo proceso
+7. Clínicas estéticas: cómo responder cada mensaje de Instagram y WhatsApp sin vivir pegado al teléfono
+8. Fisioterapia: cómo lograr que los pacientes completen su plan de sesiones
+9. WhatsApp Business o la vía oficial para empresas: cuál necesita tu negocio
+10. Cinco señales de que tu clínica necesita un sistema, no más personal
+11. Reportes 606 y 607: qué parte se puede preparar sola
+12. Cómo cuidar los datos de tus pacientes cuando ordenas la operación
+
+**Página de solución relacionada** (mencionarla en el último párrafo, como texto,
+porque los bloques no llevan enlaces): recordatorios y ausencias →
+"Recordatorios de citas por WhatsApp"; dental → "Sistema para clínicas
+dentales"; estética → "Sistema para clínicas estéticas"; fisioterapia →
+"Sistema para centros de fisioterapia"; chatbot y WhatsApp → "Chatbot de
+WhatsApp para negocios"; digitalización → "Automatización de procesos
+administrativos"; e-CF y 606/607 → "Facturación electrónica e-CF".
 
 ### 3. Escribir el artículo
 Sigue exactamente la estructura del tipo `Article` en blog-data.ts:
 - `slug`: kebab-case, descriptivo, sin acentos
-- `category`: una de "Procesos", "IA aplicada", "Automatización", "Casos de éxito"
+- `category`: una de "Clínicas", "Procesos", "Automatización", "Casos de éxito"
 - `title`, `excerpt` (1 frase), `author`: "Editorial RDMD"
-- `dateISO` y `dateLabel`: la fecha del lunes en curso (pasada vía args o usar la fecha real del día; el dateLabel en formato "DD de mes, AAAA")
+- `dateISO` y `dateLabel`: la fecha del lunes en curso (el dateLabel en formato "DD de mes, AAAA")
 - `readingTime`: "X min de lectura" (estimar ~200 palabras/min)
-- `image` e `imageAlt`: ver paso 4
+- `image`: `"/blog/<slug>.webp"`; `imageAlt`: describe la portada, por ejemplo
+  `Portada tipográfica: <título>`
 - `hook`: 1-2 frases que enganchan, una pregunta o contraste
-- `blocks`: array de bloques. Usa 4-6 secciones `h2` (con `id` único en
-  kebab-case), párrafos `p`, al menos una `list`, un `callout` (caso real
-  ilustrativo titulado "Caso real") y un `stat` (dato grande). Mira los
-  artículos existentes como molde exacto.
+- `blocks`: 4-6 secciones `h2` (con `id` único en kebab-case), párrafos `p`, al
+  menos una `list`, un `callout` (caso ilustrativo titulado "Caso real") y un
+  `stat` (dato grande; sin cifras inventadas: puede ser un plazo, un paso o un
+  hecho verificable). Mira los artículos existentes como molde exacto.
 - `relatedSlugs`: 2 slugs de otros artículos existentes.
 
-### 4. Generar la imagen
-Usa el MCP de Higgsfield (`generate_image`), modelo `z_image`, aspect `16:9`.
-Prompt base (ajusta el sujeto al tema, MANTÉN el resto):
-
+### 4. Generar la portada (local, sin costo)
+Desde la carpeta del repo:
 ```
-luxury cinematic editorial photograph, horizontal 16:9, [SUJETO RELACIONADO AL
-TEMA, objeto u escena de oficina old-money], dark walnut / marble surface at
-golden hour, warm amber light, painterly bokeh, very subtle fine film grain,
-matte cinematic finish, warm amber and deep black palette, shallow depth of
-field, no text anywhere, no screens, no readable labels, no signage, old-money
-quiet luxury
+python scripts/blog-cover.py <slug> "<título>" "<categoría>"
 ```
+Sale `public/blog/<slug>.webp` (1600x900, estilo de la marca). Ábrela y
+revisa que el título se lea completo. Si el script falla por falta de internet
+(fuentes de Google), reintenta una vez; si sigue fallando, no publiques y avisa.
 
-Reglas de imagen (del CLAUDE.md raíz): cero texto, pantallas apagadas,
-superficies sin texto legible. Polling con `job_display` hasta `completed`.
-
-Luego:
-- Descarga el PNG a `public/blog/<slug>.png`
-- Convierte a webp optimizado y borra el png:
-  `ffmpeg -y -i public/blog/<slug>.png -vf "scale=1600:-1" -c:v libwebp -quality 80 public/blog/<slug>.webp`
-- Usa `image: "/blog/<slug>.webp"` en el data.
-
-### 5. Insertar el artículo
-Agrega el nuevo objeto al **inicio** del array `ARTICLES` en blog-data.ts (para
-que sea el destacado del índice y aparezca primero en la home). Actualiza los
-`relatedSlugs` de algún artículo viejo si tiene sentido.
+### 5. Insertar el artículo en los tres idiomas
+- Español: agrega el objeto al **inicio** del array `ARTICLES` en blog-data.ts.
+- Inglés: agrega la traducción en `blog-data.en.ts` con la misma clave (slug).
+  Campos: `category`, `title`, `excerpt`, `author` ("RDMD Editorial"),
+  `dateLabel` ("Month D, YYYY"), `readingTime` ("X min read"), `imageAlt`,
+  `hook`, `blocks` (mismos ids de h2). Copia el formato de las entradas
+  existentes. Categorías en inglés: "Clinics", "Processes", "Automation",
+  "Case studies".
+- Portugués: igual en `blog-data.pt.ts` (`author`: "Editorial RDMD",
+  `dateLabel` "D de mês de AAAA", `readingTime` "X min de leitura"). Categorías:
+  "Clínicas", "Processos", "Automação", "Casos de sucesso".
+- Las traducciones siguen las mismas reglas de voz.
 
 ### 6. Verificar y publicar
 ```
@@ -116,12 +141,14 @@ git add -A
 git commit -m "blog: <titulo del articulo> (articulo semanal automatico)"
 git push origin main
 ```
-El push dispara el deploy de Vercel. Espera ~60-90s y verifica:
-`curl -s -o /dev/null -w "%{http_code}" https://rdmdco.com/blog/<slug>` → 200.
+El push dispara el deploy de Vercel. Espera ~60-90s y verifica que las tres
+respondan 200:
+`curl -s -o /dev/null -w "%{http_code}" https://rdmdco.com/es/blog/<slug>`
+(y lo mismo con `/en/` y `/pt/`).
 
 ### 7. Avisar a Luis
 Manda un mensaje de cierre con: título del artículo, link
-`https://rdmdco.com/blog/<slug>`, y una línea de qué trata. Recordar que él
+`https://rdmdco.com/es/blog/<slug>`, y una línea de qué trata. Recordar que él
 revisa después y si algo está mal, se corrige.
 
 ---
@@ -130,5 +157,6 @@ revisa después y si algo está mal, se corrige.
 
 - Si `tsc` falla, NO hagas push. Corrige el error primero. Si no se puede,
   revierte los cambios y avisa a Luis que el artículo de esta semana no salió.
-- No toques otros archivos del sitio. Solo `blog-data.ts` y `public/blog/`.
+- Solo toca `blog-data.ts`, `blog-data.en.ts`, `blog-data.pt.ts` y `public/blog/`.
+  No modifiques otros archivos del sitio.
 - Un artículo por ejecución. No publiques varios.
