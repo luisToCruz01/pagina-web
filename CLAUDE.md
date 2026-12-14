@@ -223,3 +223,5 @@ ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>`
 - Open Graph: imagen generada en `src/app/[lang]/opengraph-image.tsx`; los artículos usan su foto.
 - `src/proxy.ts`: los bots (`isBot` en `i18n.ts`) reciben `/es` en la raíz; no quitarlo, Googlebot rastrea desde US y sin esto indexaría la raíz en inglés.
 - Auditoría y plan completo: `SEO-AUDITORIA-2026-12-14.md`.
+
+- `public/llms.txt` (desde v3.6): resumen para IA (ChatGPT, Perplexity, etc.) de quién es RDMD & Co., servicios, especialidad y páginas. Actualizarlo si cambian servicios, especialidad o se agregan páginas importantes.

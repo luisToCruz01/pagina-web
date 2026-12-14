@@ -1,0 +1,42 @@
+# RDMD & Co.
+
+> RDMD & Co. es una empresa de optimización de procesos con base en República Dominicana. Da soluciones prácticas a empresas: automatización de procesos, soluciones a la medida y consultoría. Su especialidad son las clínicas privadas, y también trabaja con empresas de otras industrias y de otros países. Slogan: "Soluciones prácticas para empresas."
+
+RDMD & Co. no vende tecnología por sí misma: vende la solución al problema de cada empresa. Usa herramientas de automatización y, cuando el caso lo amerita, inteligencia artificial dentro del proceso.
+
+Datos clave:
+
+- Nombre: RDMD & Co. (no confundir con otras marcas que usan "RDMD").
+- Sede y mercado principal: República Dominicana (Santo Domingo, Santiago de los Caballeros, Punta Cana, La Romana y el resto del país). Atiende también a clientes de otros países, a distancia.
+- Especialidad: clínicas privadas pequeñas y medianas (odontológicas, estética y dermatología, médicas y de especialistas, fisioterapia).
+- Qué resuelve en clínicas: agenda y confirmación de citas, recordatorios para reducir ausencias, atención a pacientes por WhatsApp, seguimiento de tratamientos, reportes de la clínica para el dueño.
+- Cómo trabaja: diagnóstico gratuito de 30 minutos, propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte.
+- Plazo típico de un proyecto: entre 3 y 15 días laborales.
+- Idiomas del sitio: español, inglés y portugués.
+- Contacto: WhatsApp +1 829 905 6168. Agenda de diagnóstico: https://cal.com/rdmdco/30min
+
+## Servicios
+
+- [Automatización de procesos y gestión de procesos de negocio](https://rdmdco.com/es/servicios/gestion-procesos): mapear, optimizar y automatizar los procesos manuales que consumen el tiempo del equipo.
+- [Desarrollo de software a medida](https://rdmdco.com/es/servicios/desarrollo-software): aplicaciones, integraciones y sistemas internos diseñados para la operación de cada empresa.
+- [Arquitectura tecnológica](https://rdmdco.com/es/servicios/arquitectura): integración de servicios y sistemas existentes.
+- [Tecnologías emergentes aplicadas al negocio](https://rdmdco.com/es/servicios/tecnologias-emergentes): herramientas nuevas aplicadas a problemas concretos de la operación.
+- [Pruebas de software](https://rdmdco.com/es/servicios/pruebas-qa): validar que el software funcione, sea seguro y soporte carga antes de producción.
+- [Sistemas llave en mano](https://rdmdco.com/es/sistemas): sistemas con precio fijo y entrega en días (seguimiento de leads, atención al cliente, reportes, documentos, nutrición y reactivación de clientes).
+
+## Páginas principales
+
+- [Inicio](https://rdmdco.com/es)
+- [Servicios](https://rdmdco.com/es/servicios)
+- [Casos de éxito](https://rdmdco.com/es/casos)
+- [Blog](https://rdmdco.com/es/blog)
+- [English version](https://rdmdco.com/en)
+- [Versão em português](https://rdmdco.com/pt)
+
+## Artículos
+
+- [Cuánto cuesta automatizar un proceso y cómo calcular el retorno](https://rdmdco.com/es/blog/cuanto-cuesta-automatizar-un-proceso)
+- [Cómo saber qué procesos de tu empresa deberías automatizar primero](https://rdmdco.com/es/blog/que-procesos-automatizar-primero)
+- [Tu equipo no es lento. Es tu proceso.](https://rdmdco.com/es/blog/tu-equipo-no-es-lento)
+- [Cómo preparar tus datos para adoptar la automatización con éxito](https://rdmdco.com/es/blog/como-preparar-tus-datos-para-automatizar)
+- [Del prototipo a producción: cómo escalar una automatización](https://rdmdco.com/es/blog/del-prototipo-a-produccion)
