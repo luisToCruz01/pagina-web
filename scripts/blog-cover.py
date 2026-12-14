@@ -6,7 +6,8 @@ y "RDMD & Co." abajo.
 
 Uso (desde la carpeta del repo):
   python scripts/blog-cover.py <slug> "<título>" "<categoría>"
-Sale en public/blog/<slug>.webp
+Sale en public/blog/<slug>.webp (para el sitio) y public/blog/<slug>.jpg (para Google
+Business, que no acepta webp).
 
 Requiere Python con playwright (chromium instalado) y Pillow. Necesita internet
 para cargar las fuentes de Google Fonts.
@@ -65,8 +66,10 @@ def main() -> int:
         page.wait_for_timeout(400)
         png = page.screenshot()
         browser.close()
-    Image.open(io.BytesIO(png)).convert("RGB").save(out, "WEBP", quality=88)
-    print(f"ok {out}")
+    img = Image.open(io.BytesIO(png)).convert("RGB")
+    img.save(out, "WEBP", quality=88)
+    img.save(out.with_suffix(".jpg"), "JPEG", quality=88)
+    print(f"ok {out} + {out.with_suffix('.jpg')}")
     return 0
 
 

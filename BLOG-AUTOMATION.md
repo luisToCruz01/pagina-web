@@ -117,7 +117,8 @@ Desde la carpeta del repo:
 ```
 python scripts/blog-cover.py <slug> "<título>" "<categoría>"
 ```
-Sale `public/blog/<slug>.webp` (1600x900, estilo de la marca). Ábrela y
+Sale `public/blog/<slug>.webp` (1600x900, estilo de la marca) y una copia
+`public/blog/<slug>.jpg` para Google Business. Sube las dos. Ábrela y
 revisa que el título se lea completo. Si el script falla por falta de internet
 (fuentes de Google), reintenta una vez; si sigue fallando, no publiques y avisa.
 
@@ -155,7 +156,7 @@ Business en las redes de la marca).
    - `blogId`: "7475180"
    - `date`: ahora + 15 minutos, con la zona horaria de la marca (`getBrandSettings`)
    - `info`: `providers` = `[{"network":"gmb"}]`, `gmbData` = `{"type":"publication"}`,
-     `autoPublish` = true, `media` = `["https://rdmdco.com/blog/<slug>.webp"]`, y
+     `autoPublish` = true, `media` = `["https://rdmdco.com/blog/<slug>.jpg"]` (JPG: Google Business no acepta webp), y
      `text` (máximo 1500 caracteres, voz RDMD, sin emojis ni exclamaciones):
      2 o 3 frases que resumen el artículo y cierran con
      `Lee el artículo completo en rdmdco.com/es/blog/<slug>`
