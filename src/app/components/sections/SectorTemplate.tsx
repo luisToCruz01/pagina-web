@@ -18,6 +18,7 @@ import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { Button } from "@/app/components/ui/Button";
 import { ease } from "@/app/lib/motion";
 import type { Sector } from "@/app/lib/sectors-data";
+import { SectorSubtitle } from "@/app/components/ui/SectorSubtitle";
 import { useLang } from "@/app/components/ui/LangProvider";
 import { localeHref, type Copy } from "@/app/lib/i18n";
 
@@ -109,7 +110,7 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
               {sector.title}
             </h1>
             <p className="mt-7 max-w-2xl font-sans text-lg leading-relaxed text-fg-muted">
-              {sector.subtitle}
+              <SectorSubtitle sector={sector} lang={lang} />
             </p>
             <div className="mt-9">
               <Button href={CAL_URL} external variant="primary">

@@ -6,6 +6,7 @@ import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Container } from "@/app/components/ui/Container";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { getSectors } from "@/app/lib/sectors-data";
+import { SectorSubtitle } from "@/app/components/ui/SectorSubtitle";
 import { asLocale, languageAlternates, localeHref, type Copy } from "@/app/lib/i18n";
 
 const COPY: Copy<{ title: string; description: string; eyebrow: string; heading: string; lead: string; more: string }> = {
@@ -82,11 +83,16 @@ export default async function SectorsIndexPage({ params }: PageProps<"/[lang]/se
           <Container className="py-section">
             <div className="grid gap-px bg-rule sm:grid-cols-3">
               {SECTORS.map((sector, i) => (
-                <Link
+                <div
                   key={sector.slug}
-                  href={localeHref(lang, `/sectores/${sector.slug}`)}
                   className="group relative flex flex-col justify-between overflow-hidden bg-surface p-8 transition-colors duration-500 hover:bg-surface-raised sm:p-10"
                 >
+                  {/* Enlace que cubre toda la tarjeta; deja espacio para enlaces internos (z-10) */}
+                  <Link
+                    href={localeHref(lang, `/sectores/${sector.slug}`)}
+                    aria-label={sector.title}
+                    className="absolute inset-0 z-0"
+                  />
                   <span
                     aria-hidden
                     className="absolute left-0 top-0 h-full w-px origin-top scale-y-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-y-100"
@@ -99,7 +105,7 @@ export default async function SectorsIndexPage({ params }: PageProps<"/[lang]/se
                       {sector.title}
                     </h2>
                     <p className="mt-4 font-sans text-sm leading-relaxed text-fg-muted">
-                      {sector.subtitle}
+                      <SectorSubtitle sector={sector} lang={lang} />
                     </p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-1.5 font-sans text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
@@ -114,7 +120,7 @@ export default async function SectorsIndexPage({ params }: PageProps<"/[lang]/se
                       />
                     </svg>
                   </span>
-                </Link>
+                </div>
               ))}
             </div>
           </Container>

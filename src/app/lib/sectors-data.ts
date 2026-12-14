@@ -32,6 +32,8 @@ export type Sector = {
   challenges: SectorChallenge[];
   solutions: SectorSolution[];
   stat: { value: string; label: string };
+  /** Palabra del subtítulo que enlaza a otro sector (ej. "clínicas" -> clinicas-privadas) */
+  subtitleLink?: { text: string; slug: string };
 };
 
 export const SECTORS: Sector[] = [
@@ -59,12 +61,13 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: "servicios-profesionales",
+    subtitleLink: { text: "clínicas", slug: "clinicas-privadas" },
     eyebrow: "Sector",
     title: "Automatización para servicios profesionales",
     subtitle:
-      "Consultoras, despachos y estudios. Negocios donde el activo es el tiempo experto de la gente, y cada hora gastada en administración es una hora que no se factura.",
+      "Consultoras, despachos, estudios y clínicas. Negocios donde el activo es el tiempo experto de la gente, y cada hora gastada en administración es una hora que no se factura.",
     metaDescription:
-      "Automatización para servicios profesionales en Latinoamérica: consultoras, despachos y estudios. Menos administración, más tiempo facturable.",
+      "Automatización para servicios profesionales en Latinoamérica: consultoras, despachos, estudios y clínicas. Menos administración, más tiempo facturable.",
     intro:
       "En un negocio de servicios profesionales, el producto es el criterio de tu equipo. Pero buena parte de su día se va en agendar, dar seguimiento, generar documentos y perseguir pagos. Liberamos ese tiempo para lo que de verdad cobras.",
     challenges: [
@@ -128,12 +131,13 @@ const SECTORS_EN: Sector[] = [
   },
   {
     slug: "servicios-profesionales",
+    subtitleLink: { text: "clinics", slug: "clinicas-privadas" },
     eyebrow: "Industry",
     title: "Automation for professional services",
     subtitle:
-      "Consultancies, firms and studios. Businesses where the asset is your people's expert time, and every hour spent on admin is an hour that is not billed.",
+      "Consultancies, firms, studios and clinics. Businesses where the asset is your people's expert time, and every hour spent on admin is an hour that is not billed.",
     metaDescription:
-      "Automation for professional services across the Americas: consultancies, firms and studios. Less admin, more billable time.",
+      "Automation for professional services across the Americas: consultancies, firms, studios and clinics. Less admin, more billable time.",
     intro:
       "In a professional services business, the product is your team's judgment. Yet much of their day goes into scheduling, following up, producing documents and chasing payments. We free up that time for the work you actually charge for.",
     challenges: [
@@ -197,12 +201,13 @@ const SECTORS_PT: Sector[] = [
   },
   {
     slug: "servicios-profesionales",
+    subtitleLink: { text: "clínicas", slug: "clinicas-privadas" },
     eyebrow: "Setor",
     title: "Automação para serviços profissionais",
     subtitle:
-      "Consultorias, escritórios e estúdios. Negócios em que o ativo é o tempo especializado das pessoas, e cada hora gasta em administração é uma hora que não é faturada.",
+      "Consultorias, escritórios, estúdios e clínicas. Negócios em que o ativo é o tempo especializado das pessoas, e cada hora gasta em administração é uma hora que não é faturada.",
     metaDescription:
-      "Automação para serviços profissionais nas Américas: consultorias, escritórios e estúdios. Menos administração, mais tempo faturável.",
+      "Automação para serviços profissionais nas Américas: consultorias, escritórios, estúdios e clínicas. Menos administração, mais tempo faturável.",
     intro:
       "Em um negócio de serviços profissionais, o produto é o critério da sua equipe. Mas boa parte do dia vai em agendar, acompanhar, gerar documentos e cobrar pagamentos. Liberamos esse tempo para o que você realmente cobra.",
     challenges: [
