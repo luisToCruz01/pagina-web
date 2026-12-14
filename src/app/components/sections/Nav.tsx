@@ -27,6 +27,9 @@ function onUseCaseClick(e: React.MouseEvent, href: string, lang: Locale) {
 const COPY: Copy<{
   services: string;
   serviceLinks: string[];
+  solutionLinks: string[];
+  clinics: string;
+  clinicLinks: string[];
   systems: string;
   useCases: string;
   learn: string;
@@ -40,6 +43,9 @@ const COPY: Copy<{
   es: {
     services: "Servicios",
     serviceLinks: ["Gestión de procesos", "Desarrollo de software", "Arquitectura tecnológica", "Tecnologías emergentes", "Pruebas de software (QA)"],
+    solutionLinks: ["Chatbot de WhatsApp", "Procesos administrativos", "Facturación electrónica e-CF"],
+    clinics: "Clínicas",
+    clinicLinks: ["Clínicas privadas", "Recordatorios de citas", "Clínicas dentales", "Clínicas estéticas", "Fisioterapia"],
     systems: "Sistemas",
     useCases: "Casos de uso",
     learn: "Aprende",
@@ -53,6 +59,9 @@ const COPY: Copy<{
   en: {
     services: "Services",
     serviceLinks: ["Process management", "Software development", "Technology architecture", "Emerging technologies", "Software testing (QA)"],
+    solutionLinks: ["WhatsApp chatbot", "Administrative processes", "e-CF electronic invoicing"],
+    clinics: "Clinics",
+    clinicLinks: ["Private clinics", "Appointment reminders", "Dental clinics", "Aesthetic clinics", "Physical therapy"],
     systems: "Systems",
     useCases: "Use cases",
     learn: "Learn",
@@ -66,6 +75,9 @@ const COPY: Copy<{
   pt: {
     services: "Serviços",
     serviceLinks: ["Gestão de processos", "Desenvolvimento de software", "Arquitetura tecnológica", "Tecnologias emergentes", "Testes de software (QA)"],
+    solutionLinks: ["Chatbot de WhatsApp", "Processos administrativos", "Faturamento eletrônico e-CF"],
+    clinics: "Clínicas",
+    clinicLinks: ["Clínicas privadas", "Lembretes de consulta", "Clínicas odontológicas", "Clínicas de estética", "Fisioterapia"],
     systems: "Sistemas",
     useCases: "Casos de uso",
     learn: "Aprenda",
@@ -79,6 +91,14 @@ const COPY: Copy<{
 };
 
 const SERVICE_SLUGS = ["gestion-procesos", "desarrollo-software", "arquitectura", "tecnologias-emergentes", "pruebas-qa"];
+const SOLUTION_PATHS = ["/soluciones/chatbot-whatsapp-para-negocios", "/soluciones/automatizacion-procesos-administrativos", "/soluciones/facturacion-electronica-dgii"];
+const CLINIC_PATHS = [
+  "/sectores/clinicas-privadas",
+  "/soluciones/recordatorios-de-citas-whatsapp",
+  "/soluciones/sistema-para-clinicas-dentales",
+  "/soluciones/sistema-para-clinicas-esteticas",
+  "/soluciones/sistema-para-fisioterapia",
+];
 
 function navItems(lang: Locale): NavItem[] {
   const t = COPY[lang];
@@ -87,7 +107,15 @@ function navItems(lang: Locale): NavItem[] {
     {
       label: t.services,
       href: h("/servicios"),
-      dropdown: SERVICE_SLUGS.map((slug, i) => ({ label: t.serviceLinks[i], href: h(`/servicios/${slug}`) })),
+      dropdown: [
+        ...SERVICE_SLUGS.map((slug, i) => ({ label: t.serviceLinks[i], href: h(`/servicios/${slug}`) })),
+        ...SOLUTION_PATHS.map((path, i) => ({ label: t.solutionLinks[i], href: h(path) })),
+      ],
+    },
+    {
+      label: t.clinics,
+      href: h(CLINIC_PATHS[0]),
+      dropdown: CLINIC_PATHS.map((path, i) => ({ label: t.clinicLinks[i], href: h(path) })),
     },
     { label: t.systems, href: h("/sistemas") },
     { label: t.useCases, href: h("/#casos-de-uso"), dropdown: areaLinks(lang) },

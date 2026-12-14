@@ -34,6 +34,8 @@ export type Sector = {
   stat: { value: string; label: string };
   /** Palabra del subtítulo que enlaza a otro sector (ej. "clínicas" -> clinicas-privadas) */
   subtitleLink?: { text: string; slug: string };
+  /** Preguntas frecuentes (las usan las páginas de /soluciones) */
+  faqs?: { q: string; a: string }[];
 };
 
 export const SECTORS: Sector[] = [

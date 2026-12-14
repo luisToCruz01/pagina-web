@@ -32,6 +32,7 @@ const COPY: Copy<{
   closingBody: string;
   closingCta: string;
   all: string;
+  faqTitle: string;
 }> = {
   es: {
     cta: "Agenda tu diagnóstico",
@@ -43,6 +44,7 @@ const COPY: Copy<{
     closingBody: "Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
     closingCta: "Agenda tu diagnóstico gratuito",
     all: "Ver todos los servicios",
+    faqTitle: "Preguntas frecuentes",
   },
   en: {
     cta: "Book your assessment",
@@ -54,6 +56,7 @@ const COPY: Copy<{
     closingBody: "Book a 30 minute call. Free. If your case is not a fit for us, we will tell you.",
     closingCta: "Book your free assessment",
     all: "See all services",
+    faqTitle: "Frequently asked questions",
   },
   pt: {
     cta: "Agende seu diagnóstico",
@@ -65,6 +68,7 @@ const COPY: Copy<{
     closingBody: "Agende uma conversa de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
     closingCta: "Agende seu diagnóstico gratuito",
     all: "Ver todos os serviços",
+    faqTitle: "Perguntas frequentes",
   },
 };
 
@@ -247,6 +251,39 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
           </motion.div>
         </Container>
       </section>
+
+      {/* === PREGUNTAS FRECUENTES (páginas de /soluciones) === */}
+      {sector.faqs && sector.faqs.length > 0 && (
+        <section className="border-b border-rule">
+          <Container className="py-section">
+            <div className="grid gap-10 md:grid-cols-12 md:gap-12">
+              <div className="md:col-span-4">
+                <h2
+                  className="font-display font-light leading-[1.05] tracking-[-0.02em] text-fg"
+                  style={{ fontSize: "var(--text-h2)" }}
+                >
+                  {t.faqTitle}
+                </h2>
+              </div>
+              <div className="divide-y divide-rule border-t border-rule md:col-span-8">
+                {sector.faqs.map((f) => (
+                  <details key={f.q} className="group py-6">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-xl font-light leading-snug text-fg [&::-webkit-details-marker]:hidden">
+                      {f.q}
+                      <Plus
+                        size={20}
+                        strokeWidth={1.4}
+                        className="mt-1 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45"
+                      />
+                    </summary>
+                    <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-fg-muted">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* === CTA CIERRE === */}
       <section>
