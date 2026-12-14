@@ -225,3 +225,10 @@ ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>`
 - Auditoría y plan completo: `SEO-AUDITORIA-2026-12-14.md`.
 
 - `public/llms.txt` (desde v3.6): resumen para IA (ChatGPT, Perplexity, etc.) de quién es RDMD & Co., servicios, especialidad y páginas. Actualizarlo si cambian servicios, especialidad o se agregan páginas importantes.
+
+## Páginas de solución (desde v3.10, 2026-12-14)
+
+- Ruta `src/app/[lang]/soluciones/[slug]`, datos en `src/app/lib/landings-data.ts` (es/en/pt, mismos slugs). Usan `SectorTemplate` con preguntas frecuentes (campo `faqs`) y JSON-LD Service + FAQPage.
+- 7 páginas: recordatorios de citas por WhatsApp, sistema para clínicas dentales / estéticas / fisioterapia, chatbot de WhatsApp, procesos administrativos, facturación electrónica e-CF (RDMD no es proveedor certificado: integra con el que use el cliente).
+- Menú: apartado "Clínicas" y tres enlaces extra en "Servicios" (`Nav.tsx`, `CLINIC_PATHS` / `SOLUTION_PATHS`). Página nueva: agregarla en `landings-data.ts`; el sitemap la toma sola. Actualizar `public/llms.txt`.
+- Blog: portada tipográfica con `scripts/blog-cover.py`; playbook en `BLOG-AUTOMATION.md` (tarea `blog-rdmd-semanal`, lunes 9:00).
