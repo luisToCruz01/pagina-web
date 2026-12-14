@@ -14,10 +14,24 @@ import { Faq } from "@/app/components/sections/Faq";
 import { BlogPreview } from "@/app/components/sections/BlogPreview";
 import { CtaClosing } from "@/app/components/sections/CtaClosing";
 import { Footer } from "@/app/components/sections/Footer";
+import { FAQ_COPY } from "@/app/lib/faq-data";
+import { asLocale } from "@/app/lib/i18n";
+import { jsonLdString } from "@/app/lib/seo";
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const lang = asLocale((await params).lang);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_COPY[lang].faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
       <Nav />
       <main className="flex-1">
         <Hero />

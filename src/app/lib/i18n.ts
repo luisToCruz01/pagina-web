@@ -35,6 +35,12 @@ export function localeFromCountry(country: string | null | undefined): Locale | 
   return null;
 }
 
+// Buscadores y vistas previas de redes: reciben la versión por defecto (español) en la raíz
+const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|linkedin|embedly|preview/i;
+export function isBot(userAgent: string | null | undefined): boolean {
+  return !!userAgent && BOT_UA.test(userAgent);
+}
+
 export function localeFromAcceptLanguage(header: string | null | undefined): Locale | null {
   if (!header) return null;
   const langs = header
@@ -65,10 +71,11 @@ export function switchLocalePath(pathname: string, lang: Locale): string {
 }
 
 // hreflang para metadata: { es: "/es/blog", en: "/en/blog", pt: "/pt/blog", "x-default": "/es/blog" }
-export function languageAlternates(path: string): Record<string, string> {
+// locales: idiomas en los que existe la página (por defecto, los tres)
+export function languageAlternates(path: string, locales: readonly Locale[] = LOCALES): Record<string, string> {
   const suffix = path === "/" ? "" : path;
   return {
-    ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}${suffix}`])),
+    ...Object.fromEntries(locales.map((l) => [l, `/${l}${suffix}`])),
     "x-default": `/${DEFAULT_LOCALE}${suffix}`,
   };
 }

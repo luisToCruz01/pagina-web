@@ -213,3 +213,13 @@ ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>`
 - **Enlaces internos:** siempre con `localeHref(lang, "/ruta")`. Un `href="/blog"` sin prefijo funciona (el proxy redirige) pero agrega un salto.
 - **Datos:** `services-data.en.ts` / `.pt.ts` (getters `getServices`, `getService(slug, lang)`), y traducciones dentro de `cases-data.ts`, `solutions-data.ts` y `sectors-data.ts`.
 - **Blog:** `blog-data.ts` sigue en español y con el mismo formato (lo usa la automatización semanal). Traducciones por slug en `blog-data.en.ts` / `blog-data.pt.ts`; getters en `blog-i18n.ts`. En en/pt solo se listan artículos traducidos; un artículo sin traducir se ve en español si alguien llega por enlace. **Cada artículo nuevo hay que traducirlo** para que aparezca en inglés y portugués.
+
+---
+
+## SEO (desde v3.1, 2026-12-14)
+
+- `src/app/robots.ts` y `src/app/sitemap.ts` (sitemap con hreflang; los artículos solo listan los idiomas traducidos vía `articleLocales`). Páginas o servicios nuevos: si salen de `SERVICE_SLUGS` / `SECTOR_SLUGS` / `ARTICLES` entran solos; una página nueva fija hay que agregarla a la lista de `sitemap.ts`.
+- JSON-LD: datos de la empresa en `src/app/lib/seo.ts` (layout), FAQPage en la home (textos en `lib/faq-data.ts`, compartidos con el componente Faq), BlogPosting en cada artículo.
+- Open Graph: imagen generada en `src/app/[lang]/opengraph-image.tsx`; los artículos usan su foto.
+- `src/proxy.ts`: los bots (`isBot` en `i18n.ts`) reciben `/es` en la raíz; no quitarlo, Googlebot rastrea desde US y sin esto indexaría la raíz en inglés.
+- Auditoría y plan completo: `SEO-AUDITORIA-2026-12-14.md`.

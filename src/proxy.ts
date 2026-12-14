@@ -3,12 +3,14 @@ import {
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
   hasLocale,
+  isBot,
   localeFromAcceptLanguage,
   localeFromCountry,
   type Locale,
 } from "@/app/lib/i18n";
 
-// Toda ruta lleva idioma (/es, /en, /pt). Si falta, se elige en este orden:
+// Toda ruta lleva idioma (/es, /en, /pt). Si falta, se elige así.
+// Los buscadores reciben siempre español (x-default). Las personas, en este orden:
 // 1) el último idioma que la persona usó (cookie), 2) su país (Vercel), 3) el idioma del navegador, 4) español.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -24,8 +26,9 @@ export function proxy(request: NextRequest) {
   }
 
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
-  const lang: Locale =
-    (cookie && hasLocale(cookie) ? cookie : null) ??
+  const lang: Locale = isBot(request.headers.get("user-agent"))
+    ? DEFAULT_LOCALE
+    : (cookie && hasLocale(cookie) ? cookie : null) ??
     localeFromCountry(request.headers.get("x-vercel-ip-country")) ??
     localeFromAcceptLanguage(request.headers.get("accept-language")) ??
     DEFAULT_LOCALE;

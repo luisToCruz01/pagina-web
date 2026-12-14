@@ -8,6 +8,9 @@ import { Preloader } from "@/app/components/ui/Preloader";
 import { LangProvider } from "@/app/components/ui/LangProvider";
 import { LOCALES, hasLocale, languageAlternates, type Copy } from "@/app/lib/i18n";
 import { notFound } from "next/navigation";
+import { SITE_NAME, SITE_URL, jsonLdString, organizationJsonLd } from "@/app/lib/seo";
+
+const OG_LOCALE: Copy<string> = { es: "es_DO", en: "en_US", pt: "pt_BR" };
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -22,17 +25,17 @@ const dmSans = DM_Sans({
 
 const META: Copy<{ title: string; description: string }> = {
   es: {
-    title: "RDMD & Co. — Automatización IA para empresas",
+    title: "RDMD & Co. | Automatización de procesos con IA en República Dominicana",
     description:
-      "Construimos sistemas de automatización con IA para empresas en Latinoamérica. Especializados en agencias de marketing.",
+      "Automatizamos y digitalizamos los procesos de tu empresa con IA: atención por WhatsApp, citas, reportes y seguimiento de clientes. República Dominicana y Latinoamérica.",
   },
   en: {
-    title: "RDMD & Co. — AI automation for businesses",
+    title: "RDMD & Co. | AI process automation for businesses",
     description:
       "We build AI automation systems for businesses across the Americas, so your team spends less time on repetitive work.",
   },
   pt: {
-    title: "RDMD & Co. — Automação com IA para empresas",
+    title: "RDMD & Co. | Automação de processos com IA para empresas",
     description:
       "Construímos sistemas de automação com IA para empresas nas Américas, para que sua equipe gaste menos tempo com trabalho repetitivo.",
   },
@@ -48,10 +51,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const m = META[hasLocale(lang) ? lang : "es"];
   return {
-    metadataBase: new URL("https://rdmdco.com"),
+    metadataBase: new URL(SITE_URL),
     title: m.title,
     description: m.description,
+    applicationName: SITE_NAME,
     alternates: { canonical: `/${lang}`, languages: languageAlternates("/") },
+    // Sin título ni URL: las páginas internas heredan esto y las redes usan su <title>
+    openGraph: { type: "website", siteName: SITE_NAME, locale: OG_LOCALE[hasLocale(lang) ? lang : "es"] },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -64,6 +71,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-surface text-fg font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(organizationJsonLd(lang)) }}
+        />
         <CustomCursor />
         <Preloader />
         <LangProvider lang={lang}>{children}</LangProvider>

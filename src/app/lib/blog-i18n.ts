@@ -32,3 +32,8 @@ export function getLocalizedArticle(slug: string, lang: Locale): Article | undef
   if (!article) return undefined;
   return translate(article, lang) ?? article;
 }
+
+// Idiomas en los que existe el artículo (español siempre). Para hreflang y sitemap.
+export function articleLocales(slug: string): Locale[] {
+  return ["es", ...(["en", "pt"] as const).filter((l) => TRANSLATIONS[l][slug])];
+}
