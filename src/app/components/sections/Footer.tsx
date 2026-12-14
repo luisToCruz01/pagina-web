@@ -9,24 +9,28 @@ import { localeHref, type Copy } from "@/app/lib/i18n";
 const COPY: Copy<{
   nav: string[];
   contact: string[];
+  tagline: string;
   columns: [string, string, string];
   rights: string;
 }> = {
   es: {
     nav: ["Servicios", "Casos de uso", "Soluciones", "Contacto"],
     contact: ["Agenda diagnóstico", "WhatsApp"],
+    tagline: "Soluciones prácticas para empresas.",
     columns: ["Navegación", "Contacto", "Síguenos"],
     rights: "Todos los derechos reservados.",
   },
   en: {
     nav: ["Services", "Use cases", "Solutions", "Contact"],
     contact: ["Book an assessment", "WhatsApp"],
+    tagline: "Practical solutions for businesses.",
     columns: ["Navigation", "Contact", "Follow us"],
     rights: "All rights reserved.",
   },
   pt: {
     nav: ["Serviços", "Casos de uso", "Soluções", "Contato"],
     contact: ["Agende um diagnóstico", "WhatsApp"],
+    tagline: "Soluções práticas para empresas.",
     columns: ["Navegação", "Contato", "Siga-nos"],
     rights: "Todos os direitos reservados.",
   },
@@ -61,7 +65,7 @@ export function Footer() {
               RDMD <span className="text-accent">&amp;</span> Co.
             </p>
             <p className="mt-3 font-display text-base italic text-fg-faint">
-              Automation. Redefined.
+              {t.tagline}
             </p>
           </motion.div>
 

@@ -11,16 +11,17 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
+// Slogan de RDMD & Co. (decisión de Luis, 2026-12-14). Mismo texto que el pie de página.
 const TAGLINE: Copy<string> = {
-  es: "Soluciones prácticas para empresas",
-  en: "Practical solutions for businesses",
-  pt: "Soluções práticas para empresas",
+  es: "Soluciones prácticas para empresas.",
+  en: "Practical solutions for businesses.",
+  pt: "Soluções práticas para empresas.",
 };
 
-// Cormorant Garamond desde Google Fonts; si no hay red en el build, queda la fuente por defecto
-async function cormorant(): Promise<ArrayBuffer | null> {
+// Fuentes desde Google Fonts. Si no hay red en el build, quedan las fuentes por defecto.
+async function googleFont(family: string): Promise<ArrayBuffer | null> {
   try {
-    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500")).text();
+    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family}`)).text();
     const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
     return url ? await (await fetch(url)).arrayBuffer() : null;
   } catch {
@@ -28,10 +29,20 @@ async function cormorant(): Promise<ArrayBuffer | null> {
   }
 }
 
+// Mismo estilo que el pie de página: nombre en crema con el "&" dorado, línea dorada,
+// slogan en cursiva gris y el dominio debajo.
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
   const lang = asLocale((await params).lang);
-  const font = await cormorant();
-  const display = font ? "Cormorant" : "serif";
+  const [regular, italic, sans] = await Promise.all([
+    googleFont("Cormorant+Garamond:wght@400"),
+    googleFont("Cormorant+Garamond:ital,wght@1,400"),
+    googleFont("DM+Sans:wght@400"),
+  ]);
+  const fonts = [
+    regular && { name: "Cormorant", data: regular, weight: 400 as const, style: "normal" as const },
+    italic && { name: "Cormorant", data: italic, weight: 400 as const, style: "italic" as const },
+    sans && { name: "DM Sans", data: sans, weight: 400 as const, style: "normal" as const },
+  ].filter((f): f is NonNullable<typeof f> => Boolean(f));
   return new ImageResponse(
     (
       <div
@@ -41,17 +52,21 @@ export default async function Image({ params }: { params: Promise<{ lang: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "0 96px",
+          padding: "0 110px",
           background: "#0A0A0A",
           color: "#F5F0E8",
         }}
       >
-        <div style={{ fontFamily: display, fontSize: 132, lineHeight: 1 }}>RDMD &amp; Co.</div>
-        <div style={{ width: 120, height: 3, background: "#C8973B", margin: "44px 0" }} />
-        <div style={{ fontFamily: display, fontSize: 54, color: "#C8973B" }}>{TAGLINE[lang]}</div>
-        <div style={{ fontSize: 28, marginTop: 28, opacity: 0.6 }}>rdmdco.com</div>
+        <div style={{ display: "flex", fontFamily: "Cormorant", fontSize: 150, lineHeight: 1 }}>
+          RDMD&nbsp;<span style={{ color: "#C8973B" }}>&amp;</span>&nbsp;Co.
+        </div>
+        <div style={{ width: 120, height: 3, background: "#C8973B", margin: "44px 0 40px" }} />
+        <div style={{ fontFamily: "Cormorant", fontStyle: "italic", fontSize: 64, color: "#7d7a75" }}>
+          {TAGLINE[lang]}
+        </div>
+        <div style={{ fontFamily: "DM Sans", fontSize: 26, marginTop: 26, opacity: 0.45 }}>rdmdco.com</div>
       </div>
     ),
-    { ...size, fonts: font ? [{ name: "Cormorant", data: font, weight: 500, style: "normal" }] : undefined },
+    { ...size, fonts: fonts.length ? fonts : undefined },
   );
 }
