@@ -18,7 +18,8 @@
 ## Objetivo
 
 Cada lunes: escribir un artículo nuevo (voz RDMD), generar su portada, agregarlo
-al blog en los tres idiomas, hacer push (Vercel publica solo) y avisar a Luis.
+al blog en los tres idiomas, hacer push (Vercel publica solo), publicarlo como
+novedad en Google Business y avisar a Luis.
 
 ---
 
@@ -146,9 +147,29 @@ respondan 200:
 `curl -s -o /dev/null -w "%{http_code}" https://rdmdco.com/es/blog/<slug>`
 (y lo mismo con `/en/` y `/pt/`).
 
-### 7. Avisar a Luis
+### 7. Publicar la novedad en Google Business (vía Metricool)
+El perfil de Google Business de RDMD & Co. está conectado a Metricool (marca
+`blogId` 7475180; confírmalo con `getBrandSettings`: debe aparecer Google
+Business en las redes de la marca).
+1. Llama `createScheduledPost` del MCP de Metricool con:
+   - `blogId`: "7475180"
+   - `date`: ahora + 15 minutos, con la zona horaria de la marca (`getBrandSettings`)
+   - `info`: `providers` = `[{"network":"gmb"}]`, `gmbData` = `{"type":"publication"}`,
+     `autoPublish` = true, `media` = `["https://rdmdco.com/blog/<slug>.webp"]`, y
+     `text` (máximo 1500 caracteres, voz RDMD, sin emojis ni exclamaciones):
+     2 o 3 frases que resumen el artículo y cierran con
+     `Lee el artículo completo en rdmdco.com/es/blog/<slug>`
+2. Si Metricool responde con error (Google Business no conectado, plan sin
+   acceso, etc.), NO reintentes en bucle: manda un recordatorio a Luis con
+   `PushNotification` (status "proactive"), por ejemplo:
+   `Publica en Google Business el articulo nuevo: rdmdco.com/es/blog/<slug> (Metricool fallo)`
+   e incluye el texto preparado en el mensaje de cierre para que lo pegue a mano
+   en business.google.com > Publicaciones > Agregar novedad, con la portada.
+
+### 8. Avisar a Luis
 Manda un mensaje de cierre con: título del artículo, link
-`https://rdmdco.com/es/blog/<slug>`, y una línea de qué trata. Recordar que él
+`https://rdmdco.com/es/blog/<slug>`, una línea de qué trata y si la novedad de
+Google Business quedó programada (con el `plannerUrl` de Metricool) o no. Recordar que él
 revisa después y si algo está mal, se corrige.
 
 ---
