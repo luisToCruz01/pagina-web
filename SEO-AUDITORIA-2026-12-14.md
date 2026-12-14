@@ -32,7 +32,7 @@
 3. Raíz `/`: que los bots reciban Español (o redirección 301/308 a `/es`), y x-default coherente.
 4. JSON-LD: `Organization` + `ProfessionalService`/`LocalBusiness` (nombre "RDMD & Co.", alternateName "RDMD", país DO, áreas servidas, logo, redes `sameAs`), `Service` en cada servicio, `Article` en el blog, `FAQPage` en el FAQ, `BreadcrumbList`.
 5. Open Graph + imagen OG 1200x630 por idioma.
-7. Title y description de la home con marca + intención: ej. "RDMD & Co. | Automatización de procesos con IA en República Dominicana".
+7. Title y description de la home con marca + intención: ej. "RDMD & Co. | Optimización de procesos en República Dominicana".
 
 ### Fase 2: fuera del sitio (Luis, 1 hora)
 1. Google Search Console: verificar dominio (registro TXT en DNS), enviar sitemap, pedir indexación.
@@ -58,5 +58,5 @@ Search Console (impresiones y posición por consulta) + Vercel Analytics. Revisa
 - Raíz `/`: buscadores y vistas previas de redes van a `/es`; las personas siguen con la detección por país.
 - JSON-LD: ProfessionalService + WebSite (layout), FAQPage (home), BlogPosting (artículos).
 - Open Graph y Twitter card en todo el sitio; imagen 1200x630 por idioma (`[lang]/opengraph-image.tsx`); artículos usan su foto.
-- Title y description de la home con "Automatización de procesos con IA en República Dominicana". La description ya no dice "agencias de marketing".
+- Title y description de la home: "RDMD & Co. | Optimización de procesos en República Dominicana" (sin "IA": RDMD vende soluciones, no IA). La description ya no dice "agencias de marketing".
 - hreflang de artículos sin traducir ya no apunta a /en y /pt (evitaba contenido duplicado).

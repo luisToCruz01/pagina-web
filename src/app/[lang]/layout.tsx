@@ -25,19 +25,19 @@ const dmSans = DM_Sans({
 
 const META: Copy<{ title: string; description: string }> = {
   es: {
-    title: "RDMD & Co. | Automatización de procesos con IA en República Dominicana",
+    title: "RDMD & Co. | Optimización de procesos en República Dominicana",
     description:
-      "Automatizamos y digitalizamos los procesos de tu empresa con IA: atención por WhatsApp, citas, reportes y seguimiento de clientes. República Dominicana y Latinoamérica.",
+      "Soluciones prácticas para los procesos de tu empresa: atención por WhatsApp, citas, reportes y seguimiento de clientes. Especialistas en clínicas privadas, en República Dominicana y Latinoamérica.",
   },
   en: {
-    title: "RDMD & Co. | AI process automation for businesses",
+    title: "RDMD & Co. | Business process optimization",
     description:
-      "We build AI automation systems for businesses across the Americas, so your team spends less time on repetitive work.",
+      "Practical solutions for your business processes: WhatsApp customer service, scheduling, reports and client follow-up. Specialists in private clinics across the Americas.",
   },
   pt: {
-    title: "RDMD & Co. | Automação de processos com IA para empresas",
+    title: "RDMD & Co. | Otimização de processos para empresas",
     description:
-      "Construímos sistemas de automação com IA para empresas nas Américas, para que sua equipe gaste menos tempo com trabalho repetitivo.",
+      "Soluções práticas para os processos da sua empresa: atendimento por WhatsApp, agendamentos, relatórios e acompanhamento de clientes. Especialistas em clínicas privadas nas Américas.",
   },
 };
 

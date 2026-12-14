@@ -5,15 +5,15 @@ export const SITE_URL = "https://rdmdco.com";
 export const SITE_NAME = "RDMD & Co.";
 
 const DESCRIPTION: Record<Locale, string> = {
-  es: "Automatización de procesos con IA, soluciones a la medida y consultoría para empresas en República Dominicana y Latinoamérica.",
-  en: "AI process automation, custom software and consulting for businesses in the Dominican Republic and across the Americas.",
-  pt: "Automação de processos com IA, soluções sob medida e consultoria para empresas na República Dominicana e nas Américas.",
+  es: "Optimización y automatización de procesos para empresas. Soluciones prácticas a la medida y consultoría, con especialidad en clínicas privadas. República Dominicana y Latinoamérica.",
+  en: "Business process optimization and automation. Practical custom solutions and consulting, specialized in private clinics. Dominican Republic and the Americas.",
+  pt: "Otimização e automação de processos para empresas. Soluções práticas sob medida e consultoria, com especialidade em clínicas privadas. República Dominicana e Américas.",
 };
 
 const SERVICES: Record<Locale, string[]> = {
-  es: ["Automatización de procesos", "Soluciones a la medida", "Consultoría y estrategia", "Chatbots de WhatsApp con IA"],
-  en: ["Process automation", "Custom solutions", "Consulting and strategy", "AI WhatsApp chatbots"],
-  pt: ["Automação de processos", "Soluções sob medida", "Consultoria e estratégia", "Chatbots de WhatsApp com IA"],
+  es: ["Optimización de procesos", "Automatización de procesos", "Soluciones a la medida", "Consultoría y estrategia"],
+  en: ["Process optimization", "Process automation", "Custom solutions", "Consulting and strategy"],
+  pt: ["Otimização de processos", "Automação de processos", "Soluções sob medida", "Consultoria e estratégia"],
 };
 
 export function organizationJsonLd(lang: Locale) {
@@ -35,7 +35,7 @@ export function organizationJsonLd(lang: Locale) {
           { "@type": "Country", name: "República Dominicana" },
           { "@type": "Place", name: "Latinoamérica" },
         ],
-        knowsAbout: ["automatización de procesos", "inteligencia artificial", "transformación digital", "chatbots de WhatsApp", "n8n"],
+        knowsAbout: ["optimización de procesos", "automatización de procesos", "digitalización de empresas", "gestión de clínicas privadas", "atención al cliente por WhatsApp"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: SITE_NAME,

@@ -12,9 +12,9 @@ export function generateStaticParams() {
 }
 
 const TAGLINE: Copy<string> = {
-  es: "Automatización de procesos con IA",
-  en: "AI process automation",
-  pt: "Automação de processos com IA",
+  es: "Soluciones prácticas para empresas",
+  en: "Practical solutions for businesses",
+  pt: "Soluções práticas para empresas",
 };
 
 // Cormorant Garamond desde Google Fonts; si no hay red en el build, queda la fuente por defecto
