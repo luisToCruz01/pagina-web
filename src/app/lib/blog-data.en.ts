@@ -2,6 +2,64 @@
 import type { ArticleTranslation } from "./blog-i18n";
 
 export const ARTICLES_EN: Record<string, ArticleTranslation> = {
+  "como-reducir-ausencias-pacientes-clinica": {
+    category: "Clinics",
+    title: "How to reduce patient no-shows at your clinic",
+    excerpt:
+      "A patient who does not show up leaves a slot nobody else can use. With a clear confirmation process, that slot goes back on the schedule.",
+    author: "RDMD Editorial",
+    dateLabel: "December 14, 2026",
+    readingTime: "6 min read",
+    imageAlt: "Typographic cover: How to reduce patient no-shows at your clinic",
+    hook: "Every appointment that turns into an empty slot mid-morning has a cause. That cause almost always shows up before the appointment, not on the day.",
+    blocks: [
+      { type: "p", text: "In a private clinic, the schedule is the main asset. A dental chair, an aesthetics room or a physical therapy table only produces when there is a patient in it. That is why a no-show weighs more than it seems: the specialist was already available, the front desk had already reserved the slot and, often, another patient wanted that time and was told there was no opening." },
+      { type: "p", text: "Most no-shows can be anticipated and reduced. What works combines three things: understanding why patients miss appointments, confirming in a way that makes replying easy, and having a plan to fill the slot when someone cancels. In this article we go through each one." },
+
+      { type: "h2", text: "Why patients miss appointments", id: "por-que-faltan" },
+      { type: "p", text: "Before changing anything, it helps to look at the reasons. When a clinic reviews its no-shows from the last few months, the same causes tend to appear." },
+      { type: "list", items: [
+        "Forgetting: the appointment was booked two or three weeks ahead and the patient simply did not have it in mind.",
+        "A change of plans nobody was told about: the patient knew they could not make it, but cancelling meant calling during office hours and waiting on hold.",
+        "Unanswered questions: they were not sure about the price, the preparation or the address, and chose not to go rather than ask.",
+        "Appointments booked by someone else: a relative booked for the patient and the notice never reached the right person.",
+      ]},
+      { type: "p", text: "None of these causes reflects badly on the patient or the clinic. They are friction in the process, and friction can be reduced." },
+
+      { type: "h2", text: "Confirmation as a fixed part of the process", id: "confirmar-la-cita" },
+      { type: "p", text: "In many clinics, confirmation depends on the receptionist having time to call the day before. On quiet days it happens. On days with a full waiting room, it gets done halfway. The result is that confirmation exists, but it is not consistent." },
+      { type: "p", text: "The change is turning confirmation into a fixed step that always happens at the same time, regardless of how many people are at the front desk. In the Dominican Republic the natural channel is WhatsApp: it is where patients already write, read and reply. A well written message arrives, gets read and is answered with a single word." },
+      { type: "p", text: "A simple sequence that works in most clinics:" },
+      { type: "list", items: [
+        "When booking: a message with the date, time, specialist's name, address and any preparation instructions.",
+        "One day before: a reminder asking for confirmation, with clear options to confirm, reschedule or cancel.",
+        "On the day, only if there was no reply: a short notice a few hours before, and an alert to the front desk so they know whom to call.",
+      ]},
+
+      { type: "stat", value: "3 messages", label: "when booking, one day before, and on the day if there was no reply: the basic confirmation sequence" },
+
+      { type: "h2", text: "What to say in the message", id: "que-decir-en-el-mensaje" },
+      { type: "p", text: "Tone matters as much as timing. A reminder that sounds like a bill or a scolding makes the patient put it off. One that sounds like care invites a reply." },
+      { type: "list", items: [
+        "Use the patient's name and the specialist's name. The message has to feel like it comes from their clinic, not from an anonymous system.",
+        "Put all the details in the same message: date, time, address and what to bring. Every missing detail is a reason to postpone the reply.",
+        "Make cancelling easy. A patient who lets you know they cannot come gives the slot back to the clinic; one who does not dare to cancel leaves a gap.",
+        "End with a simple question that can be answered in one word.",
+      ]},
+      { type: "p", text: "The third point surprises many owners. It seems that making cancellation easy increases cancellations, but what it does is turn no-shows into cancellations with notice. And a cancellation with a day's notice is a slot that can still be filled." },
+
+      { type: "h2", text: "What to do with the slot that opens up", id: "espacio-que-se-libera" },
+      { type: "p", text: "Reducing no-shows is half the work. The other half is making use of the slots that open up when a patient reschedules or cancels." },
+      { type: "p", text: "That is what an organized waiting list is for: patients who asked for an earlier appointment and found no opening, or who said they could come on short notice. When a slot opens up, the clinic messages them in order until someone takes it. If that list lives in a notebook or in the front desk's memory, it is rarely used in time. If it lives in the same system as the schedule, the notice can go out in minutes." },
+      { type: "p", text: "It also helps to record every no-show with its reason, when it is known. After a few weeks of records you can see whether missed appointments cluster on a certain day, time slot or type of visit, and adjust the schedule accordingly." },
+
+      { type: "callout", title: "Real case", body: "A dental clinic with two specialists confirmed appointments by phone whenever the front desk had time. On Mondays and Fridays, the busiest days, almost nobody got the call, and those were also the days with the most empty chairs. The clinic moved to a fixed WhatsApp sequence: a message when booking, a reminder the day before with the option to reschedule, and an alert to the front desk only for patients who did not reply. Within a few weeks, a good share of the no-shows became reschedules with advance notice, and the front desk stopped spending afternoons on the phone so it could attend to the patients in the waiting room." },
+
+      { type: "h2", text: "Where to start", id: "por-donde-empezar" },
+      { type: "p", text: "You do not need to change the clinic's whole system to see results. The first step is to measure: how many appointments are lost per week and on which days. The second is to set the confirmation sequence and the text of each message. The third is to connect that sequence to the schedule so it goes out on its own, without anyone having to remember." },
+      { type: "p", text: "With those three steps running, the front desk gains time, the specialist works with a more predictable schedule and the patient is looked after before they even arrive. If you want to see how this is set up in your clinic, our WhatsApp appointment reminders page explains how it works and what it includes." },
+    ],
+  },
   "cuanto-cuesta-automatizar-un-proceso": {
     category: "Automation",
     title: "How much it costs to automate a process and how to calculate the return",

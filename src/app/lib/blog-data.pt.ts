@@ -2,6 +2,64 @@
 import type { ArticleTranslation } from "./blog-i18n";
 
 export const ARTICLES_PT: Record<string, ArticleTranslation> = {
+  "como-reducir-ausencias-pacientes-clinica": {
+    category: "Clínicas",
+    title: "Como reduzir as faltas de pacientes na sua clínica",
+    excerpt:
+      "Um paciente que não aparece deixa um horário que ninguém mais pode usar. Com um processo claro de confirmação, esse horário volta para a agenda.",
+    author: "Editorial RDMD",
+    dateLabel: "14 de dezembro de 2026",
+    readingTime: "6 min de leitura",
+    imageAlt: "Capa tipográfica: Como reduzir as faltas de pacientes na sua clínica",
+    hook: "Cada consulta que vira um horário vazio no meio da manhã tem uma causa. Quase sempre essa causa aparece antes da consulta, não no mesmo dia.",
+    blocks: [
+      { type: "p", text: "Em uma clínica particular, a agenda é o ativo principal. Uma cadeira odontológica, uma sala de estética ou uma maca de fisioterapia só produzem quando há um paciente nelas. Por isso uma falta pesa mais do que parece: o especialista já estava disponível, a recepção já tinha reservado o horário e, muitas vezes, outro paciente queria aquele horário e ouviu que não havia vaga." },
+      { type: "p", text: "A maioria das faltas pode ser prevista e reduzida. O que funciona combina três coisas: entender por que o paciente falta, confirmar a consulta de um jeito que facilite responder e ter um plano para preencher o horário quando alguém cancela. Neste artigo passamos por cada uma." },
+
+      { type: "h2", text: "Por que os pacientes faltam", id: "por-que-faltan" },
+      { type: "p", text: "Antes de mudar qualquer coisa, vale olhar os motivos. Quando uma clínica revisa as faltas dos últimos meses, costumam aparecer as mesmas causas." },
+      { type: "list", items: [
+        "Esquecimento: a consulta foi marcada com duas ou três semanas de antecedência e o paciente simplesmente não se lembrava dela.",
+        "Uma mudança de planos que não foi avisada: o paciente sabia que não poderia ir, mas cancelar significava ligar em horário comercial e esperar na linha.",
+        "Dúvidas sem resposta: não tinha certeza do preço, do preparo ou do endereço, e preferiu não ir em vez de perguntar.",
+        "Consultas marcadas por outra pessoa: um familiar agendou pelo paciente e o aviso nunca chegou a quem devia.",
+      ]},
+      { type: "p", text: "Nenhuma dessas causas fala mal do paciente nem da clínica. São atritos do processo, e atritos podem ser reduzidos." },
+
+      { type: "h2", text: "A confirmação como parte fixa do processo", id: "confirmar-la-cita" },
+      { type: "p", text: "Em muitas clínicas a confirmação depende de a recepcionista ter tempo de ligar no dia anterior. Nos dias tranquilos, isso acontece. Nos dias com a sala cheia, fica pela metade. O resultado é que a confirmação existe, mas não é constante." },
+      { type: "p", text: "A mudança está em transformar a confirmação em um passo fixo, que acontece sempre e no mesmo horário, sem depender de quantas pessoas há na recepção. Na República Dominicana o canal natural é o WhatsApp: é onde os pacientes já escrevem, leem e respondem. Uma mensagem bem feita chega, é lida e é respondida com uma única palavra." },
+      { type: "p", text: "Uma sequência simples que funciona na maioria das clínicas:" },
+      { type: "list", items: [
+        "Ao agendar: uma mensagem com a data, o horário, o nome do especialista, o endereço e qualquer orientação prévia.",
+        "Um dia antes: um lembrete pedindo confirmação, com opções claras para confirmar, remarcar ou cancelar.",
+        "No mesmo dia, só se não houve resposta: um aviso breve algumas horas antes, e um alerta para a recepção saber para quem ligar.",
+      ]},
+
+      { type: "stat", value: "3 mensagens", label: "ao agendar, um dia antes e no mesmo dia se não houve resposta: a sequência básica de confirmação" },
+
+      { type: "h2", text: "O que dizer na mensagem", id: "que-decir-en-el-mensaje" },
+      { type: "p", text: "O tom importa tanto quanto o momento. Um lembrete que soa como cobrança ou bronca faz o paciente deixar para depois. Um que soa como cuidado convida a responder." },
+      { type: "list", items: [
+        "Usar o nome do paciente e o do especialista. A mensagem precisa parecer da clínica dele, não de um sistema anônimo.",
+        "Colocar todos os dados na mesma mensagem: data, horário, endereço e o que levar. Cada dado que falta é um motivo para adiar a resposta.",
+        "Facilitar o cancelamento. Um paciente que avisa que não pode ir devolve o horário para a clínica; um que não tem coragem de cancelar deixa o buraco.",
+        "Terminar com uma pergunta simples que se responde com uma palavra.",
+      ]},
+      { type: "p", text: "O terceiro ponto surpreende muitos donos. Parece que facilitar o cancelamento aumenta os cancelamentos, mas o que ele faz é transformar faltas em cancelamentos avisados. E um cancelamento avisado com um dia de antecedência é um horário que ainda pode ser preenchido." },
+
+      { type: "h2", text: "O que fazer com o horário que fica livre", id: "espacio-que-se-libera" },
+      { type: "p", text: "Reduzir as faltas é metade do trabalho. A outra metade é aproveitar os horários que ficam livres quando um paciente remarca ou cancela." },
+      { type: "p", text: "Para isso serve uma lista de espera organizada: pacientes que pediram uma consulta antes e não encontraram horário, ou que disseram que poderiam ir com pouco aviso. Quando um horário fica livre, a clínica escreve para eles em ordem até alguém aceitar. Se essa lista vive em um caderno ou na memória da recepção, quase nunca é usada a tempo. Se vive no mesmo sistema da agenda, o aviso pode sair em minutos." },
+      { type: "p", text: "Também ajuda registrar cada falta com o motivo, quando ele é conhecido. Com algumas semanas de registros dá para ver se as faltas se concentram em um dia, em um horário ou em um tipo de consulta, e a agenda é ajustada de acordo." },
+
+      { type: "callout", title: "Caso real", body: "Uma clínica odontológica com dois especialistas confirmava as consultas por telefone quando a recepção tinha tempo. Nas segundas e sextas, os dias mais cheios, quase ninguém recebia a ligação, e eram também os dias com mais cadeiras vazias. A clínica passou para uma sequência fixa pelo WhatsApp: mensagem ao agendar, lembrete no dia anterior com opção de remarcar e alerta para a recepção só dos pacientes que não respondiam. Em poucas semanas, boa parte das faltas virou remarcações avisadas com antecedência, e a recepção deixou de passar as tardes ao telefone para atender os pacientes que estavam na sala." },
+
+      { type: "h2", text: "Por onde começar", id: "por-donde-empezar" },
+      { type: "p", text: "Não é preciso mudar todo o sistema da clínica para ver resultados. O primeiro passo é medir: quantas consultas se perdem por semana e em quais dias. O segundo é definir a sequência de confirmação e o texto de cada mensagem. O terceiro é conectar essa sequência à agenda para que ela saia sozinha, sem que ninguém precise lembrar." },
+      { type: "p", text: "Com esses três passos funcionando, a recepção ganha tempo, o especialista trabalha com uma agenda mais previsível e o paciente é bem atendido antes mesmo de chegar. Se você quer ver como isso é montado na sua clínica, na nossa página de Lembretes de consultas pelo WhatsApp explicamos como funciona e o que inclui." },
+    ],
+  },
   "cuanto-cuesta-automatizar-un-proceso": {
     category: "Automação",
     title: "Quanto custa automatizar um processo e como calcular o retorno",
