@@ -30,7 +30,7 @@ const COPY: Copy<{
     eyebrow: "Sistemas llave en mano",
     heading: "Resultados desde el día uno, con precio cerrado",
     lead: "Para empresas pequeñas que quieren un sistema funcionando rápido, sin un proyecto de consultoría. Pago único, alcance definido, entrega en días. Eliges la solución, la construimos, la pones a trabajar.",
-    talk: "Habla con nosotros",
+    talk: "Haz tu diagnóstico gratis",
     custom: "¿Necesitas algo a medida?",
     systemsLabel: "Sistemas (esta página)",
     systemsBody: "Producto con precio fijo. Resuelven un problema concreto y entran a operar en días. Ideales si sabes exactamente qué necesitas y lo quieres rápido.",
@@ -46,7 +46,7 @@ const COPY: Copy<{
     eyebrow: "Turnkey systems",
     heading: "Results from day one, at a fixed price",
     lead: "For small businesses that want a system running fast, without a consulting project. One-time payment, defined scope, delivered in days. You choose the solution, we build it, you put it to work.",
-    talk: "Talk to us",
+    talk: "Get your free assessment",
     custom: "Need something custom?",
     systemsLabel: "Systems (this page)",
     systemsBody: "Fixed price products. They solve one concrete problem and start running in days. Ideal if you know exactly what you need and want it fast.",
@@ -62,7 +62,7 @@ const COPY: Copy<{
     eyebrow: "Sistemas prontos",
     heading: "Resultados desde o primeiro dia, com preço fechado",
     lead: "Para pequenas empresas que querem um sistema funcionando rápido, sem um projeto de consultoria. Pagamento único, escopo definido, entrega em dias. Você escolhe a solução, nós construímos, você coloca para trabalhar.",
-    talk: "Fale conosco",
+    talk: "Faça seu diagnóstico grátis",
     custom: "Precisa de algo sob medida?",
     systemsLabel: "Sistemas (esta página)",
     systemsBody: "Produtos com preço fixo. Resolvem um problema concreto e começam a operar em dias. Ideais se você sabe exatamente o que precisa e quer rápido.",
@@ -112,7 +112,7 @@ export default async function SistemasPage({ params }: PageProps<"/[lang]/sistem
                 {t.lead}
               </p>
               <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <Button href="https://cal.com/rdmdco/30min" external variant="primary">
+                <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                   {t.talk}
                 </Button>
                 <Button href={localeHref(lang, "/servicios")} variant="secondary">

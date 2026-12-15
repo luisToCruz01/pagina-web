@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/app/lib/cn";
 import { useLang } from "@/app/components/ui/LangProvider";
+import { localeHref } from "@/app/lib/i18n";
 import { FAQ_COPY as COPY } from "@/app/lib/faq-data";
 
 // Seccion copiada del codigo de "FAQs Section" de la referencia Xirex (plantilla con licencia).
@@ -13,7 +14,7 @@ import { FAQ_COPY as COPY } from "@/app/lib/faq-data";
 // flecha doble que se desliza). Derecha: preguntas con padding 20/16, linea inferior #1f1f1f;
 // la activa lleva numero en acento (RDMD quito el borde de la abierta y el icono "+");
 // respuesta de 440px (14/18.2, 60%) con 40px de espacio arriba. La primera viene abierta.
-// Cambios RDMD: textos y respuestas propias, dorado, Cormorant/DM Sans, boton a Cal.com.
+// Cambios RDMD: textos y respuestas propias, dorado, Cormorant/DM Sans, boton al formulario de diagnostico.
 
 
 // Flecha de Xirex (viewBox 24x24)
@@ -26,12 +27,10 @@ function maskStyle(url: string) {
 
 const EASE = "duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-function TalkButton({ label }: { label: string }) {
+function TalkButton({ label, href }: { label: string; href: string }) {
   return (
     <a
-      href="https://cal.com/rdmdco/30min"
-      target="_blank"
-      rel="noopener noreferrer"
+      href={href}
       className="group relative inline-flex items-center gap-2 border-b border-fg px-4 py-3"
     >
       <span aria-hidden className={cn("absolute -bottom-px left-0 h-px w-0 bg-accent transition-[width] group-hover:w-full", EASE)} />
@@ -47,7 +46,8 @@ function TalkButton({ label }: { label: string }) {
 }
 
 export function Faq() {
-  const t = COPY[useLang()];
+  const lang = useLang();
+  const t = COPY[lang];
   const FAQS = t.faqs;
   const [open, setOpen] = useState<number | null>(0);
 
@@ -66,7 +66,7 @@ export function Faq() {
               <p>{t.still}</p>
             </div>
             <div>
-              <TalkButton label={t.talk} />
+              <TalkButton label={t.talk} href={localeHref(lang, "/diagnostico")} />
             </div>
           </div>
         </div>

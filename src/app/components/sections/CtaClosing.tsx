@@ -6,37 +6,38 @@ import { Button } from "@/app/components/ui/Button";
 import { Eyebrow } from "@/app/components/ui/Eyebrow";
 import { fadeUp, ease } from "@/app/lib/motion";
 import { useLang } from "@/app/components/ui/LangProvider";
-import type { Copy } from "@/app/lib/i18n";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 
 const COPY: Copy<{ eyebrow: string; heading: string; lead: string; cta: string; whatsapp: string; note: string }> = {
   es: {
     eyebrow: "Última parada",
     heading: "¿Listo para dejar de hacerlo todo manual?",
-    lead: "Agenda una llamada de 30 minutos. Sin costo. Sin compromiso. Si tu caso no es para nosotros, te lo decimos.",
-    cta: "Agenda tu diagnóstico gratuito",
+    lead: "Responde 8 preguntas en 2 minutos y te enviamos por WhatsApp qué conviene resolver primero en tu empresa. Sin costo. Sin compromiso.",
+    cta: "Haz tu diagnóstico gratis",
     whatsapp: "Escríbenos en WhatsApp",
     note: "Cupos limitados por mes",
   },
   en: {
     eyebrow: "Last stop",
     heading: "Ready to stop doing everything by hand?",
-    lead: "Book a 30 minute call. Free. No commitment. If your case is not a fit for us, we will tell you.",
-    cta: "Book your free assessment",
+    lead: "Answer 8 questions in 2 minutes and we will send you on WhatsApp what is worth solving first in your business. Free. No commitment.",
+    cta: "Get your free assessment",
     whatsapp: "Message us on WhatsApp",
     note: "Limited spots each month",
   },
   pt: {
     eyebrow: "Última parada",
     heading: "Pronto para parar de fazer tudo à mão?",
-    lead: "Agende uma conversa de 30 minutos. Sem custo. Sem compromisso. Se o seu caso não for para nós, dizemos.",
-    cta: "Agende seu diagnóstico gratuito",
+    lead: "Responda 8 perguntas em 2 minutos e enviamos pelo WhatsApp o que vale resolver primeiro na sua empresa. Sem custo. Sem compromisso.",
+    cta: "Faça seu diagnóstico grátis",
     whatsapp: "Fale conosco no WhatsApp",
     note: "Vagas limitadas por mês",
   },
 };
 
 export function CtaClosing() {
-  const t = COPY[useLang()];
+  const lang = useLang();
+  const t = COPY[lang];
   return (
     <section id="contacto" className="border-t border-rule">
       <Container className="pb-[clamp(6rem,12vw,10rem)] pt-[clamp(3rem,6vw,5rem)] text-center">
@@ -78,8 +79,7 @@ export function CtaClosing() {
           className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <Button
-            href="https://cal.com/rdmdco/30min"
-            external
+            href={localeHref(lang, "/diagnostico")}
             variant="primary"
           >
             {t.cta}

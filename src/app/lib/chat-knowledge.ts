@@ -16,7 +16,7 @@ export type KnowledgeEntry = { href: string; title: string; text: string };
 // Datos generales de la empresa (mismos de public/llms.txt). El bot traduce al idioma del visitante.
 const COMPANY = `RDMD & Co. es una empresa de optimización de procesos con base en República Dominicana. Da soluciones prácticas a empresas: automatización de procesos, soluciones a la medida y consultoría. Su especialidad son las clínicas privadas pequeñas y medianas (odontológicas, estética y dermatología, médicas y de especialistas, fisioterapia), y también trabaja con empresas de otras industrias y de otros países, a distancia. RDMD no vende tecnología por sí misma: vende la solución al problema de cada empresa, y usa inteligencia artificial solo cuando el caso lo amerita.
 Cómo trabaja: diagnóstico gratuito de 30 minutos, propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte. Plazo típico de un proyecto: entre 3 y 15 días laborales.
-Contacto: WhatsApp +1 829 905 6168 (https://wa.me/18299056168). Agendar diagnóstico gratuito: https://cal.com/rdmdco/30min. Instagram @rdmd.co. El sitio está en español, inglés y portugués.`;
+Contacto: WhatsApp +1 829 905 6168 (https://wa.me/18299056168). Diagnóstico gratuito: formulario de 8 preguntas en https://rdmdco.com/diagnostico (2 minutos; un representante envía el diagnóstico por WhatsApp). Instagram @rdmd.co. El sitio está en español, inglés y portugués.`;
 
 function sectorText(s: {
   subtitle: string;
@@ -49,12 +49,12 @@ function build(lang: Locale): KnowledgeEntry[] {
   entries.push({
     href: "/#como-trabajamos",
     title: lang === "en" ? "How we work" : lang === "pt" ? "Como trabalhamos" : "Cómo trabajamos",
-    text: "Proceso para trabajar con RDMD & Co.: 1) diagnóstico gratuito de 30 minutos para entender la operación, 2) propuesta con plazo y precio claros, 3) construcción de la solución, 4) capacitación del equipo y soporte. Plazo típico: entre 3 y 15 días laborales.",
+    text: "Proceso para trabajar con RDMD & Co.: 1) diagnóstico gratuito (formulario de 2 minutos en /diagnostico) para entender la operación, 2) propuesta con plazo y precio claros, 3) construcción de la solución, 4) capacitación del equipo y soporte. Plazo típico: entre 3 y 15 días laborales.",
   });
   entries.push({
-    href: "/#contacto",
-    title: lang === "en" ? "Contact" : lang === "pt" ? "Contato" : "Contacto",
-    text: "Agendar diagnóstico gratuito de 30 minutos en https://cal.com/rdmdco/30min o escribir por WhatsApp al +1 829 905 6168.",
+    href: "/diagnostico",
+    title: lang === "en" ? "Free assessment" : lang === "pt" ? "Diagnóstico gratuito" : "Diagnóstico gratuito",
+    text: "Formulario de diagnóstico gratuito: 8 preguntas en 2 minutos sobre la empresa, qué le gustaría que funcionara solo y cómo lo hacen hoy. Al final deja su WhatsApp y un representante de RDMD analiza las respuestas y le envía el diagnóstico personalmente por WhatsApp. También puede escribir por WhatsApp al +1 829 905 6168.",
   });
 
   for (const l of getLandings(lang)) {

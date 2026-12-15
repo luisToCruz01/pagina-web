@@ -51,7 +51,7 @@ const COPY: Copy<{
     learn: "Aprende",
     blog: "Blog",
     cases: "Casos de éxito",
-    cta: "Conversemos",
+    cta: "Diagnóstico gratis",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     expand: "Expandir",
@@ -67,7 +67,7 @@ const COPY: Copy<{
     learn: "Learn",
     blog: "Blog",
     cases: "Case studies",
-    cta: "Let's talk",
+    cta: "Free assessment",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     expand: "Expand",
@@ -83,7 +83,7 @@ const COPY: Copy<{
     learn: "Aprenda",
     blog: "Blog",
     cases: "Casos de sucesso",
-    cta: "Vamos conversar",
+    cta: "Diagnóstico grátis",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     expand: "Expandir",
@@ -288,9 +288,7 @@ export function Nav() {
         <div className="hidden items-center gap-7 md:flex">
         <LanguageSwitcher />
         <a
-          href="https://cal.com/rdmdco/30min"
-          target="_blank"
-          rel="noreferrer noopener"
+          href={localeHref(lang, "/diagnostico")}
           aria-label={t.cta}
           className="group relative inline-flex items-center gap-2 self-center py-1 font-sans text-sm text-fg"
         >
@@ -406,8 +404,7 @@ export function Nav() {
             <LanguageSwitcherInline onPick={() => setMenuOpen(false)} />
             <div className="pt-4">
               <Button
-                href="https://cal.com/rdmdco/30min"
-                external
+                href={localeHref(lang, "/diagnostico")}
                 variant="primary"
                 className="h-11 w-full text-[13px]"
               >

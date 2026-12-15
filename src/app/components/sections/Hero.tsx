@@ -7,7 +7,7 @@ import { Button } from "@/app/components/ui/Button";
 import { cn } from "@/app/lib/cn";
 import { ease, wordContainer, wordItem } from "@/app/lib/motion";
 import { useLang } from "@/app/components/ui/LangProvider";
-import type { Copy } from "@/app/lib/i18n";
+import { localeHref, type Copy } from "@/app/lib/i18n";
 
 // Estructura tomada del hero de la referencia Xirex: un renglon por linea,
 // el renglon central con la palabra destacada en dorado.
@@ -18,27 +18,28 @@ const COPY: Copy<{ lines: Word[][]; tags: string[]; lead: string; cta: string; s
     lines: [[{ text: "Soluciones" }], [{ text: "prácticas", accent: true }, { text: "para" }], [{ text: "empresas" }]],
     tags: ["Simple.", "Práctico.", "Efectivo."],
     lead: "Ayudamos a las empresas a agilizar su operación, automatizar el trabajo repetitivo e implementar soluciones prácticas que generan valor medible y crecimiento.",
-    cta: "Habla con un experto",
+    cta: "Haz tu diagnóstico gratis",
     secondary: "Conoce RDMD",
   },
   en: {
     lines: [[{ text: "Practical", accent: true }], [{ text: "solutions" }, { text: "for" }], [{ text: "businesses" }]],
     tags: ["Simple.", "Practical.", "Effective."],
     lead: "We help businesses run their operations faster, automate repetitive work and put practical solutions in place that deliver measurable value and growth.",
-    cta: "Talk to an expert",
+    cta: "Get your free assessment",
     secondary: "Meet RDMD",
   },
   pt: {
     lines: [[{ text: "Soluções" }], [{ text: "práticas", accent: true }, { text: "para" }], [{ text: "empresas" }]],
     tags: ["Simples.", "Prático.", "Eficaz."],
     lead: "Ajudamos as empresas a agilizar sua operação, automatizar o trabalho repetitivo e implementar soluções práticas que geram valor mensurável e crescimento.",
-    cta: "Fale com um especialista",
+    cta: "Faça seu diagnóstico grátis",
     secondary: "Conheça a RDMD",
   },
 };
 
 export function Hero() {
-  const t = COPY[useLang()];
+  const lang = useLang();
+  const t = COPY[lang];
   const HEADLINE_LINES = t.lines;
   const TAGS = t.tags;
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -195,7 +196,7 @@ export function Hero() {
                 transition={{ duration: 0.7, ease: ease.outCinematic, delay: 1.15 }}
                 className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center [&_a]:whitespace-nowrap"
               >
-                <Button href="https://cal.com/rdmdco/30min" external variant="primary">
+                <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                   {t.cta}
                 </Button>
                 <Button href="#casos" variant="secondary">

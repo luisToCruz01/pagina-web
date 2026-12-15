@@ -35,38 +35,38 @@ const COPY: Copy<{
   faqTitle: string;
 }> = {
   es: {
-    cta: "Agenda tu diagnóstico",
+    cta: "Haz tu diagnóstico gratis",
     challenges: "Lo que enfrentan",
     solveEyebrow: "Cómo lo resolvemos",
     solveTitle: "Tus servicios, traducidos a tu operación",
     seeService: "Ver el servicio",
     closingTitle: "¿Listo para operar al nivel siguiente?",
     closingBody: "Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
-    closingCta: "Agenda tu diagnóstico gratuito",
+    closingCta: "Haz tu diagnóstico gratis",
     all: "Ver todos los servicios",
     faqTitle: "Preguntas frecuentes",
   },
   en: {
-    cta: "Book your assessment",
+    cta: "Get your free assessment",
     challenges: "What they face",
     solveEyebrow: "How we solve it",
     solveTitle: "Our services, translated to your operation",
     seeService: "See the service",
     closingTitle: "Ready to operate at the next level?",
     closingBody: "Book a 30 minute call. Free. If your case is not a fit for us, we will tell you.",
-    closingCta: "Book your free assessment",
+    closingCta: "Get your free assessment",
     all: "See all services",
     faqTitle: "Frequently asked questions",
   },
   pt: {
-    cta: "Agende seu diagnóstico",
+    cta: "Faça seu diagnóstico grátis",
     challenges: "O que enfrentam",
     solveEyebrow: "Como resolvemos",
     solveTitle: "Nossos serviços, traduzidos para a sua operação",
     seeService: "Ver o serviço",
     closingTitle: "Pronto para operar no próximo nível?",
     closingBody: "Agende uma conversa de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
-    closingCta: "Agende seu diagnóstico gratuito",
+    closingCta: "Faça seu diagnóstico grátis",
     all: "Ver todos os serviços",
     faqTitle: "Perguntas frequentes",
   },
@@ -82,7 +82,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "refresh-cw": RefreshCw,
 };
 
-const CAL_URL = "https://cal.com/rdmdco/30min";
 
 export function SectorTemplate({ sector }: { sector: Sector }) {
   const lang = useLang();
@@ -117,7 +116,7 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
               <SectorSubtitle sector={sector} lang={lang} />
             </p>
             <div className="mt-9">
-              <Button href={CAL_URL} external variant="primary">
+              <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                 {t.cta}
               </Button>
             </div>
@@ -304,7 +303,7 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
               {t.closingBody}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href={CAL_URL} external variant="primary">
+              <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                 {t.closingCta}
               </Button>
               <Button href={localeHref(lang, "/servicios")} variant="secondary">

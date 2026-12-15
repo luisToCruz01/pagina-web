@@ -99,7 +99,7 @@ Aplican estas decisiones de Luis (2026-05-06):
    - Resultados típicos de cada producto llave en mano (sin nombres falsos)
    - Cuando Luis tenga testimoniales reales, se reactiva la sección.
 
-**Captura de leads:** Cal.com ya integrado en rdmdco.com → reusar `https://cal.com/rdmdco/30min` como destino de todos los CTAs principales. Secondary: WhatsApp `wa.me/18299056168`.
+**Captura de leads (desde v3.20):** todos los CTAs principales llevan al formulario `/diagnostico` (ver sección "Formulario de diagnóstico"). Cal.com ya no se usa en botones. Secondary: WhatsApp `wa.me/18299056168`.
 
 ## Anti-patrones — NUNCA hacer
 
@@ -244,3 +244,13 @@ ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>`
 - En Vercel (producción) `LLM_API_KEY` y `GOOGLE_API` tienen la misma clave de Google. El código lee `LLM_API_KEY` primero: si se cambia la clave, cambiar esa. Verificado 2026-12-15: un `LLM_API_KEY` viejo con la clave de Ollama hacía que Google respondiera 400 "Please pass a valid API key".
 - Variables de entorno y firewall de Vercel: el MCP de Vercel da 403/404, pero la CLI sí funciona (sesión iniciada 2026-12-15): `npx vercel --scope rdmd-projects env ls --project rdmd`, `printf 'valor' | npx vercel --scope rdmd-projects env add NOMBRE production --project rdmd --force --sensitive`, y para aplicar `npx vercel --scope rdmd-projects redeploy <url-del-deploy> --target production`.
 - Anti-abuso (v3.19): solo acepta pedidos con Origin de rdmdco.com, previews `*.vercel.app` o localhost (403 si no); 8 mensajes por minuto y 40 por hora por IP; 60 llamadas al modelo por minuto en total por instancia; cuerpo máximo 40 KB; 600 caracteres por mensaje y 30 mensajes por conversación. Los contadores son en memoria por instancia: si algún día hace falta un límite global real, agregar una regla de rate limit en Vercel Firewall (dashboard, proyecto rdmd), porque el MCP de Vercel no tiene permiso de firewall ni de variables de entorno.
+
+## Formulario de diagnóstico (desde v3.20, 2026-12-15)
+
+- Página `src/app/[lang]/diagnostico`, componente `components/sections/DiagnosticForm.tsx`. Una pregunta por pantalla (8 preguntas + comentario opcional + contacto al final). Preguntas, opciones y reglas del servicio recomendado en `lib/diagnostico.ts` (es/en/pt); informe, Airtable, Telegram y reescritura en `lib/diagnostico-server.ts`.
+- Todos los botones que antes iban a cal.com (hero, menú, casos de uso, FAQ, cierre, footer, servicios, sectores, artículos, sistemas, pestaña Estrategia de Expertise) van a `/diagnostico` con el texto "Haz tu diagnóstico gratis" / "Get your free assessment" / "Faça seu diagnóstico grátis" (menú y footer: "Diagnóstico gratis"). `Solutions.tsx` no se usa en ninguna página y quedó con cal.com.
+- Prefijo de WhatsApp: `GET /api/diagnostico` devuelve el país (`x-vercel-ip-country`); si no hay, es→DO, en→US, pt→BR. El visitante puede elegir cualquier país. Validación con `libphonenumber-js` en cliente y servidor; se guarda en E.164.
+- `POST /api/diagnostico`: mismo filtro de Origin que el chatbot, campo trampa `website`, 5 envíos por hora por IP. Guarda en Airtable base RDMD CRM, tabla `Diagnosticos` (`tbl7FKGYaz8GbHQSG`), y manda a Luis por Telegram dos mensajes: las respuestas y el informe (en el idioma del cliente) con botón que abre WhatsApp del cliente con el informe ya escrito. No se le muestra el informe al cliente: Luis lo envía personalmente.
+- Bot de Telegram: webhook `POST /api/telegram` en Vercel (funciona con la PC apagada). Luis responde al mensaje del informe con un cambio y el bot lo reescribe con Gemini (mismas variables `LLM_*` del chatbot) y manda la versión nueva; responder "enviado" marca `Estado = Enviado`. Solo obedece al chat `TELEGRAM_DIAG_CHAT_ID`; cualquiera que escriba `/start` recibe su chat id (para configurarlo).
+- Variables en Vercel: `TELEGRAM_DIAG_BOT_TOKEN`, `TELEGRAM_DIAG_CHAT_ID`, `TELEGRAM_DIAG_SECRET` (+ las de Airtable y LLM que ya existen; `AIRTABLE_DIAGNOSTICO_TABLE` es opcional). Activar el webhook una vez: `https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://rdmdco.com/api/telegram&secret_token=<SECRETO>&allowed_updates=["message"]`.
+- Es un bot propio, no `@rdmd_atencion_bot`: ese tiene su webhook apuntando al sistema de atención y cambiarlo lo rompería.

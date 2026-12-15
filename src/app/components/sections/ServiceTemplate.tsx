@@ -47,7 +47,7 @@ const COPY: Copy<{
   all: string;
 }> = {
   es: {
-    cta: "Agenda tu diagnóstico",
+    cta: "Haz tu diagnóstico gratis",
     how: "Ver cómo funciona",
     includes: ["Qué incluye", "Todo lo que necesitas, en un solo lugar"],
     advantages: ["Ventajas", "Por qué se hace bien"],
@@ -55,11 +55,11 @@ const COPY: Copy<{
     faq: ["Preguntas frecuentes", "Lo que sueles querer saber"],
     closingTitle: "¿Listo para llevar tu operación al nivel siguiente?",
     closingBody: "Agenda una llamada de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
-    closingCta: "Agenda tu diagnóstico gratuito",
+    closingCta: "Haz tu diagnóstico gratis",
     all: "Ver todos los servicios",
   },
   en: {
-    cta: "Book your assessment",
+    cta: "Get your free assessment",
     how: "See how it works",
     includes: ["What's included", "Everything you need, in one place"],
     advantages: ["Advantages", "Why it is done right"],
@@ -67,11 +67,11 @@ const COPY: Copy<{
     faq: ["Frequently asked questions", "What you usually want to know"],
     closingTitle: "Ready to take your operation to the next level?",
     closingBody: "Book a 30 minute call. Free. If your case is not a fit for us, we will tell you.",
-    closingCta: "Book your free assessment",
+    closingCta: "Get your free assessment",
     all: "See all services",
   },
   pt: {
-    cta: "Agende seu diagnóstico",
+    cta: "Faça seu diagnóstico grátis",
     how: "Ver como funciona",
     includes: ["O que inclui", "Tudo o que você precisa, em um só lugar"],
     advantages: ["Vantagens", "Por que é bem feito"],
@@ -79,7 +79,7 @@ const COPY: Copy<{
     faq: ["Perguntas frequentes", "O que você costuma querer saber"],
     closingTitle: "Pronto para levar sua operação ao próximo nível?",
     closingBody: "Agende uma conversa de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
-    closingCta: "Agende seu diagnóstico gratuito",
+    closingCta: "Faça seu diagnóstico grátis",
     all: "Ver todos os serviços",
   },
 };
@@ -106,7 +106,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "refresh-cw": RefreshCw,
 };
 
-const CAL_URL = "https://cal.com/rdmdco/30min";
 
 export function ServiceTemplate({ service }: { service: Service }) {
   const lang = useLang();
@@ -145,7 +144,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
               {service.subtitle}
             </p>
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Button href={CAL_URL} external variant="primary">
+              <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                 {t.cta}
               </Button>
               <Button href="#proceso" variant="secondary">
@@ -417,7 +416,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
               {t.closingBody}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href={CAL_URL} external variant="primary">
+              <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                 {t.closingCta}
               </Button>
               <Button href={localeHref(lang, "/servicios")} variant="secondary">

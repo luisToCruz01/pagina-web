@@ -22,7 +22,7 @@ function entries(path: string, locales: readonly Locale[], opts: { lastModified?
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries("/", LOCALES, { priority: 1 }),
-    ...["/servicios", "/sistemas", "/sectores", "/casos", "/blog"].flatMap((p) => entries(p, LOCALES, { priority: 0.8 })),
+    ...["/servicios", "/sistemas", "/sectores", "/casos", "/blog", "/diagnostico"].flatMap((p) => entries(p, LOCALES, { priority: 0.8 })),
     ...SERVICE_SLUGS.flatMap((s) => entries(`/servicios/${s}`, LOCALES, { priority: 0.7 })),
     ...SECTOR_SLUGS.flatMap((s) => entries(`/sectores/${s}`, LOCALES, { priority: 0.7 })),
     ...LANDING_SLUGS.flatMap((s) => entries(`/soluciones/${s}`, LOCALES, { priority: 0.8 })),

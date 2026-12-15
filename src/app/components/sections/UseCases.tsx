@@ -182,9 +182,9 @@ const CASES_COPY: Copy<Omit<UseCase, "slug">[]> = {
 };
 
 const LABELS: Copy<{ eyebrow: string; help: string; get: string; cta: string }> = {
-  es: { eyebrow: "Casos de uso", help: "Cómo ayuda", get: "Qué recibes", cta: "Habla con un experto" },
-  en: { eyebrow: "Use cases", help: "How it helps", get: "What you get", cta: "Talk to an expert" },
-  pt: { eyebrow: "Casos de uso", help: "Como ajuda", get: "O que você recebe", cta: "Fale com um especialista" },
+  es: { eyebrow: "Casos de uso", help: "Cómo ayuda", get: "Qué recibes", cta: "Haz tu diagnóstico gratis" },
+  en: { eyebrow: "Use cases", help: "How it helps", get: "What you get", cta: "Get your free assessment" },
+  pt: { eyebrow: "Casos de uso", help: "Como ajuda", get: "O que você recebe", cta: "Faça seu diagnóstico grátis" },
 };
 
 function casesFor(lang: Locale): UseCase[] {
@@ -196,7 +196,6 @@ export function areaLinks(lang: Locale) {
   return casesFor(lang).map((uc) => ({ label: uc.area, href: localeHref(lang, `/#uso-${uc.slug}`) }));
 }
 
-const CTA_HREF = "https://cal.com/rdmdco/30min";
 
 // Baja hasta el tramo de scroll de la seccion fija que activa el area i
 function scrollToCase(el: HTMLElement, i: number) {
@@ -412,7 +411,7 @@ export function UseCases() {
               </AnimatePresence>
 
               <div className="absolute bottom-[80px] left-0">
-                <Button href={CTA_HREF} external variant="primary">
+                <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                   {t.cta}
                 </Button>
               </div>
@@ -482,7 +481,7 @@ export function UseCases() {
             ))}
           </div>
           <div className="mt-12">
-            <Button href={CTA_HREF} external variant="primary">
+            <Button href={localeHref(lang, "/diagnostico")} variant="primary">
               {t.cta}
             </Button>
           </div>

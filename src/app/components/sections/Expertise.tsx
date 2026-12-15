@@ -22,7 +22,7 @@ const TAB_MS = 5000;
 const TAB_MEDIA = [
   { href: "/servicios/gestion-procesos", video: "/expertise/automatizacion.mp4" },
   { href: "/servicios/desarrollo-software", video: "/expertise/integracion.mp4" },
-  { href: "https://cal.com/rdmdco/30min", video: "/expertise/estrategia.mp4" },
+  { href: "/diagnostico", video: "/expertise/estrategia.mp4" },
 ];
 const TAB_COUNT = TAB_MEDIA.length;
 

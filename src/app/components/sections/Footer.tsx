@@ -15,21 +15,21 @@ const COPY: Copy<{
 }> = {
   es: {
     nav: ["Servicios", "Casos de uso", "Soluciones", "Contacto"],
-    contact: ["Agenda diagnóstico", "WhatsApp"],
+    contact: ["Diagnóstico gratis", "WhatsApp"],
     tagline: "Soluciones prácticas para empresas.",
     columns: ["Navegación", "Contacto", "Síguenos"],
     rights: "Todos los derechos reservados.",
   },
   en: {
     nav: ["Services", "Use cases", "Solutions", "Contact"],
-    contact: ["Book an assessment", "WhatsApp"],
+    contact: ["Free assessment", "WhatsApp"],
     tagline: "Practical solutions for businesses.",
     columns: ["Navigation", "Contact", "Follow us"],
     rights: "All rights reserved.",
   },
   pt: {
     nav: ["Serviços", "Casos de uso", "Soluções", "Contato"],
-    contact: ["Agende um diagnóstico", "WhatsApp"],
+    contact: ["Diagnóstico grátis", "WhatsApp"],
     tagline: "Soluções práticas para empresas.",
     columns: ["Navegação", "Contato", "Siga-nos"],
     rights: "Todos os direitos reservados.",
@@ -37,7 +37,7 @@ const COPY: Copy<{
 };
 
 const NAV_HREFS = ["#servicios", "/#casos-de-uso", "#soluciones", "#contacto"];
-const CONTACT_HREFS = ["https://cal.com/rdmdco/30min", "https://wa.me/18299056168"];
+const CONTACT_HREFS = ["/diagnostico", "https://wa.me/18299056168"];
 
 const SOCIAL = [
   { label: "@rdmd.co", href: "https://www.instagram.com/rdmd.co/" },
@@ -49,7 +49,7 @@ export function Footer() {
   const lang = useLang();
   const t = COPY[lang];
   const NAV = t.nav.map((label, i) => ({ label, href: localeHref(lang, NAV_HREFS[i]) }));
-  const CONTACT = t.contact.map((label, i) => ({ label, href: CONTACT_HREFS[i] }));
+  const CONTACT = t.contact.map((label, i) => ({ label, href: localeHref(lang, CONTACT_HREFS[i]) }));
   return (
     <footer className="border-t border-rule">
       <Container className="py-16">
@@ -109,8 +109,8 @@ function FooterColumn({
           <li key={link.href}>
             <a
               href={link.href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer noopener" : undefined}
+              target={external && link.href.startsWith("http") ? "_blank" : undefined}
+              rel={external && link.href.startsWith("http") ? "noreferrer noopener" : undefined}
               className="font-sans text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
             >
               {link.label}

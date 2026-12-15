@@ -12,30 +12,29 @@ import { getArticles } from "@/app/lib/blog-i18n";
 import { useLang } from "@/app/components/ui/LangProvider";
 import { localeHref, type Copy } from "@/app/lib/i18n";
 
-const CAL_URL = "https://cal.com/rdmdco/30min";
 
 const COPY: Copy<{ toc: string; ctaTitle: string; ctaBody: string; cta: string; keepReading: string; read: string }> = {
   es: {
     toc: "En este artículo",
     ctaTitle: "¿Quieres aplicar esto en tu empresa?",
-    ctaBody: "Agenda un diagnóstico de 30 minutos. Sin costo. Si tu caso no es para nosotros, te lo decimos.",
-    cta: "Agenda tu diagnóstico",
+    ctaBody: "Responde 8 preguntas en 2 minutos y te enviamos por WhatsApp qué conviene resolver primero. Sin costo.",
+    cta: "Haz tu diagnóstico gratis",
     keepReading: "Sigue leyendo",
     read: "Leer artículo",
   },
   en: {
     toc: "In this article",
     ctaTitle: "Want to apply this in your business?",
-    ctaBody: "Book a 30 minute assessment. Free. If your case is not a fit for us, we will tell you.",
-    cta: "Book your assessment",
+    ctaBody: "Answer 8 questions in 2 minutes and we will send you on WhatsApp what is worth solving first. Free.",
+    cta: "Get your free assessment",
     keepReading: "Keep reading",
     read: "Read article",
   },
   pt: {
     toc: "Neste artigo",
     ctaTitle: "Quer aplicar isto na sua empresa?",
-    ctaBody: "Agende um diagnóstico de 30 minutos. Sem custo. Se o seu caso não for para nós, dizemos.",
-    cta: "Agende seu diagnóstico",
+    ctaBody: "Responda 8 perguntas em 2 minutos e enviamos pelo WhatsApp o que vale resolver primeiro. Sem custo.",
+    cta: "Faça seu diagnóstico grátis",
     keepReading: "Continue lendo",
     read: "Ler artigo",
   },
@@ -219,7 +218,7 @@ export function ArticleTemplate({ article }: { article: Article }) {
                   {t.ctaBody}
                 </p>
                 <div className="mt-7">
-                  <Button href={CAL_URL} external variant="primary">
+                  <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                     {t.cta}
                   </Button>
                 </div>
