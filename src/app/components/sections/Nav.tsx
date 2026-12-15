@@ -51,7 +51,7 @@ const COPY: Copy<{
     learn: "Aprende",
     blog: "Blog",
     cases: "Casos de éxito",
-    cta: "Diagnóstico gratis",
+    cta: "Conversemos",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     expand: "Expandir",
@@ -67,7 +67,7 @@ const COPY: Copy<{
     learn: "Learn",
     blog: "Blog",
     cases: "Case studies",
-    cta: "Free assessment",
+    cta: "Let's talk",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     expand: "Expand",
@@ -83,7 +83,7 @@ const COPY: Copy<{
     learn: "Aprenda",
     blog: "Blog",
     cases: "Casos de sucesso",
-    cta: "Diagnóstico grátis",
+    cta: "Vamos conversar",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     expand: "Expandir",
@@ -288,7 +288,9 @@ export function Nav() {
         <div className="hidden items-center gap-7 md:flex">
         <LanguageSwitcher />
         <a
-          href={localeHref(lang, "/diagnostico")}
+          href="https://wa.me/18299056168"
+          target="_blank"
+          rel="noreferrer noopener"
           aria-label={t.cta}
           className="group relative inline-flex items-center gap-2 self-center py-1 font-sans text-sm text-fg"
         >
@@ -404,7 +406,8 @@ export function Nav() {
             <LanguageSwitcherInline onPick={() => setMenuOpen(false)} />
             <div className="pt-4">
               <Button
-                href={localeHref(lang, "/diagnostico")}
+                href="https://wa.me/18299056168"
+                external
                 variant="primary"
                 className="h-11 w-full text-[13px]"
               >

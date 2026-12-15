@@ -121,6 +121,15 @@ export function ChatWidget() {
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
+  // En la parte de arriba de la página (hero) el botón va solo con el ícono, pegado al borde,
+  // para no tapar los botones del hero. Al bajar aparece el texto.
+  const [compact, setCompact] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY < window.innerHeight * 0.5);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [store, setStore] = useState<Stored | null>(null);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -203,10 +212,10 @@ export function ChatWidget() {
             setOpen(true);
           }}
           aria-label={t.open}
-          className="fixed bottom-5 right-5 z-[60] flex cursor-pointer items-center gap-2 rounded-full border border-accent/40 bg-surface-raised px-4 py-3 font-sans text-sm text-fg shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-colors duration-200 hover:border-accent md:bottom-8 md:right-8"
+          className="fixed bottom-4 right-3 z-[60] flex cursor-pointer items-center gap-2 rounded-full border border-accent/40 bg-surface-raised px-3.5 py-3.5 font-sans text-sm text-fg shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-colors duration-200 hover:border-accent md:bottom-6 md:right-4"
         >
           <MessageCircle size={18} strokeWidth={1.75} className="text-accent" />
-          <span className="hidden sm:inline">{t.open}</span>
+          {!compact && <span className="hidden pr-1 sm:inline">{t.open}</span>}
         </button>
       )}
 
