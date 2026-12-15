@@ -3,7 +3,7 @@
 // (base RDMD CRM, tabla "Chatbot Web", una fila por visitante).
 //
 // Variables de entorno (Vercel y .env.local):
-//   LLM_API_KEY   clave del proveedor del modelo (Ollama cloud: ollama.com/settings/keys)
+//   LLM_API_KEY o GOOGLE_API  clave del proveedor del modelo (en Vercel se llama GOOGLE_API)
 //   LLM_BASE_URL  opcional, API compatible con OpenAI. Default https://ollama.com/v1
 //   LLM_MODEL     opcional, uno o varios separados por coma (respaldo en orden). Default gpt-oss:120b
 //   AIRTABLE_TOKEN, AIRTABLE_BASE_ID (ya existen por el newsletter)
@@ -53,16 +53,41 @@ BASE DE CONOCIMIENTO
 ${knowledgeText(lang)}`;
 }
 
-// Límite simple por IP (por instancia; suficiente para frenar abuso casual)
+// Protección contra abuso, en capas:
+// 1) por IP: 8 mensajes por minuto y 40 por hora;
+// 2) total: 60 llamadas al modelo por minuto entre todos los visitantes (protege la cuota gratis de Gemini);
+// 3) solo se aceptan pedidos desde rdmdco.com, previews de Vercel o localhost.
+// Los contadores viven en memoria de cada instancia de Vercel. Un ataque masivo igual no puede generar
+// costos: la cuota gratis de Gemini es el techo, y al agotarse el bot solo manda a WhatsApp.
+const PER_MIN = 8;
+const PER_HOUR = 40;
+const GLOBAL_PER_MIN = 60;
 const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
+
 function rateLimited(ip: string): boolean {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 3_600_000);
+  if (recent.filter((t) => now - t < 60_000).length >= PER_MIN || recent.length >= PER_HOUR) {
+    hits.set(ip, recent);
+    return true;
+  }
+  globalHits = globalHits.filter((t) => now - t < 60_000);
+  if (globalHits.length >= GLOBAL_PER_MIN) return true;
   recent.push(now);
+  globalHits.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > 12;
+  if (hits.size > 10_000) hits.clear();
+  return false;
 }
+
+const ALLOWED_ORIGIN = /^https?:\/\/((www\.)?rdmdco\.com|[a-z0-9-]+\.vercel\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/;
+
+const BUSY: Record<Locale, string> = {
+  es: "Recibimos muchos mensajes en poco tiempo. Espera un minuto o escríbenos por WhatsApp al +1 829 905 6168.",
+  en: "We received many messages in a short time. Wait a minute or message us on WhatsApp at +1 829 905 6168.",
+  pt: "Recebemos muitas mensagens em pouco tempo. Aguarde um minuto ou escreva para nós no WhatsApp +1 829 905 6168.",
+};
 
 function parseModel(raw: string): { reply: string; link: string | null } | null {
   const start = raw.indexOf("{");
@@ -79,7 +104,7 @@ function parseModel(raw: string): { reply: string; link: string | null } | null 
 
 // LLM_MODEL acepta varios modelos separados por coma: si uno está saturado o tarda, prueba el siguiente
 async function askModel(lang: Locale, messages: Msg[]): Promise<{ reply: string; link: string | null } | null> {
-  const key = process.env.LLM_API_KEY;
+  const key = process.env.LLM_API_KEY || process.env.GOOGLE_API;
   if (!key) return null;
   const base = (process.env.LLM_BASE_URL || "https://ollama.com/v1").replace(/\/$/, "");
   const models = (process.env.LLM_MODEL || "gpt-oss:120b").split(",").map((m) => m.trim()).filter(Boolean);
@@ -157,8 +182,11 @@ async function saveConversation(p: {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) return Response.json({ ok: false, error: "rate" }, { status: 429 });
+  const origin = request.headers.get("origin");
+  if (!origin || !ALLOWED_ORIGIN.test(origin)) return Response.json({ ok: false, error: "origin" }, { status: 403 });
+  if (Number(request.headers.get("content-length") ?? 0) > 40_000) {
+    return Response.json({ ok: false, error: "size" }, { status: 413 });
+  }
 
   let body: { sessionId?: unknown; lang?: unknown; page?: unknown; messages?: unknown };
   try {
@@ -180,10 +208,13 @@ export async function POST(request: Request) {
         !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim() !== "",
     )
     .map((m) => ({ role: m.role, content: m.content.slice(0, m.role === "user" ? MAX_INPUT : 2000) }));
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (rateLimited(ip)) return Response.json({ ok: false, error: "rate", reply: BUSY[lang] }, { status: 429 });
+
   const last = messages.at(-1);
   if (!last || last.role !== "user") return Response.json({ ok: false, error: "invalid" }, { status: 400 });
 
-  if (messages.filter((m) => m.role === "user").length > MAX_TURNS) {
+  if (messages.length > MAX_TURNS * 2 + 1 || messages.filter((m) => m.role === "user").length > MAX_TURNS) {
     return Response.json({ ok: true, reply: LIMIT[lang], link: null });
   }
 

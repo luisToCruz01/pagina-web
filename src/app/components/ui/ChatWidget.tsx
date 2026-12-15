@@ -177,7 +177,10 @@ export function ChatWidget() {
           }),
         });
         const data = await res.json();
-        reply = data.ok ? { role: "assistant", content: data.reply, link: data.link } : { role: "assistant", content: t.error };
+        reply =
+          typeof data.reply === "string"
+            ? { role: "assistant", content: data.reply, link: data.ok ? data.link : null }
+            : { role: "assistant", content: t.error };
       } catch {
         reply = { role: "assistant", content: t.error };
       }
