@@ -47,6 +47,11 @@ function build(lang: Locale): KnowledgeEntry[] {
     text: faq.faqs.map((f) => `P: ${f.q} R: ${f.a}`).join("\n"),
   });
   entries.push({
+    href: "/#como-trabajamos",
+    title: lang === "en" ? "How we work" : lang === "pt" ? "Como trabalhamos" : "Cómo trabajamos",
+    text: "Proceso para trabajar con RDMD & Co.: 1) diagnóstico gratuito de 30 minutos para entender la operación, 2) propuesta con plazo y precio claros, 3) construcción de la solución, 4) capacitación del equipo y soporte. Plazo típico: entre 3 y 15 días laborales.",
+  });
+  entries.push({
     href: "/#contacto",
     title: lang === "en" ? "Contact" : lang === "pt" ? "Contato" : "Contacto",
     text: "Agendar diagnóstico gratuito de 30 minutos en https://cal.com/rdmdco/30min o escribir por WhatsApp al +1 829 905 6168.",
