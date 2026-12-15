@@ -15,7 +15,7 @@ export type KnowledgeEntry = { href: string; title: string; text: string };
 
 // Datos generales de la empresa (mismos de public/llms.txt). El bot traduce al idioma del visitante.
 const COMPANY = `RDMD & Co. es una empresa de optimización de procesos con base en República Dominicana. Da soluciones prácticas a empresas: automatización de procesos, soluciones a la medida y consultoría. Su especialidad son las clínicas privadas pequeñas y medianas (odontológicas, estética y dermatología, médicas y de especialistas, fisioterapia), y también trabaja con empresas de otras industrias y de otros países, a distancia. RDMD no vende tecnología por sí misma: vende la solución al problema de cada empresa, y usa inteligencia artificial solo cuando el caso lo amerita.
-Cómo trabaja: diagnóstico gratuito de 30 minutos, propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte. Plazo típico de un proyecto: entre 3 y 15 días laborales.
+Cómo trabaja: diagnóstico gratuito (formulario de 2 minutos en /diagnostico), propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte. Plazo típico de un proyecto: entre 3 y 15 días laborales.
 Contacto: WhatsApp +1 829 905 6168 (https://wa.me/18299056168). Diagnóstico gratuito: formulario de 8 preguntas en https://rdmdco.com/diagnostico (2 minutos; un representante envía el diagnóstico por WhatsApp). Instagram @rdmd.co. El sitio está en español, inglés y portugués.`;
 
 function sectorText(s: {
