@@ -199,7 +199,7 @@ export function Hero() {
                 <Button href={localeHref(lang, "/diagnostico")} variant="primary">
                   {t.cta}
                 </Button>
-                <Button href="#casos" variant="secondary">
+                <Button href="#trayectoria" variant="secondary">
                   {t.secondary}
                 </Button>
               </motion.div>
