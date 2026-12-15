@@ -232,3 +232,11 @@ ELU Analytics SDK (https://elu.dev) embebido en `src/app/layout.tsx` (`<Script>`
 - 7 páginas: recordatorios de citas por WhatsApp, sistema para clínicas dentales / estéticas / fisioterapia, chatbot de WhatsApp, procesos administrativos, facturación electrónica e-CF (RDMD no es proveedor certificado: integra con el que use el cliente).
 - Menú: apartado "Clínicas" y tres enlaces extra en "Servicios" (`Nav.tsx`, `CLINIC_PATHS` / `SOLUTION_PATHS`). Página nueva: agregarla en `landings-data.ts`; el sitemap la toma sola. Actualizar `public/llms.txt`.
 - Blog: portada tipográfica con `scripts/blog-cover.py`; playbook en `BLOG-AUTOMATION.md` (tarea `blog-rdmd-semanal`, lunes 9:00).
+
+## Chatbot del sitio (desde v3.17, 2026-12-15)
+
+- Widget `components/ui/ChatWidget.tsx`, montado en `[lang]/layout.tsx` (no se cierra al navegar). Ruta `src/app/api/chat/route.ts`.
+- Base de conocimiento: `lib/chat-knowledge.ts`, armada con los mismos datos de la página (servicios, soluciones, sectores, sistemas, casos, FAQ, blog). Página nueva con datos propios: sumarla ahí. El bot solo puede llevar a rutas que estén en esa lista.
+- Modelo: Ollama cloud `gpt-oss:120b` (gratis) por API compatible con OpenAI. Variables en Vercel: `LLM_API_KEY` (obligatoria), `LLM_BASE_URL` y `LLM_MODEL` (opcionales; sirven para cambiar a Groq u otro sin tocar código). Sin clave responde con un mensaje de respaldo que manda a WhatsApp.
+- Conversaciones: Airtable base RDMD CRM, tabla `Chatbot Web` (`tblEhIg8PPkH7j9Qx`), una fila por visitante (id en localStorage 7 días), upsert por `Sesion`. Usa el mismo `AIRTABLE_TOKEN` del newsletter.
+- Límites: 600 caracteres por mensaje, 30 mensajes por conversación, 12 por minuto por IP.

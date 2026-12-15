@@ -6,6 +6,7 @@ import "../globals.css";
 import { CustomCursor } from "@/app/components/ui/CustomCursor";
 import { Preloader } from "@/app/components/ui/Preloader";
 import { LangProvider } from "@/app/components/ui/LangProvider";
+import { ChatWidget } from "@/app/components/ui/ChatWidget";
 import { LOCALES, hasLocale, languageAlternates, type Copy } from "@/app/lib/i18n";
 import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL, jsonLdString, organizationJsonLd } from "@/app/lib/seo";
@@ -77,7 +78,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         />
         <CustomCursor />
         <Preloader />
-        <LangProvider lang={lang}>{children}</LangProvider>
+        <LangProvider lang={lang}>
+          {children}
+          <ChatWidget />
+        </LangProvider>
         {/* ELU Analytics: product analytics + session replay. Detecta dónde
             los usuarios se traban y permite que el coding agent reciba
             sugerencias via MCP. Ver https://elu.dev */}
