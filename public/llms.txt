@@ -10,10 +10,10 @@ Datos clave:
 - Sede y mercado principal: República Dominicana (Santo Domingo, Santiago de los Caballeros, Punta Cana, La Romana y el resto del país). Atiende también a clientes de otros países, a distancia.
 - Especialidad: clínicas privadas pequeñas y medianas (odontológicas, estética y dermatología, médicas y de especialistas, fisioterapia).
 - Qué resuelve en clínicas: agenda y confirmación de citas, recordatorios para reducir ausencias, atención a pacientes por WhatsApp, seguimiento de tratamientos, reportes de la clínica para el dueño.
-- Cómo trabaja: diagnóstico gratuito de 30 minutos, propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte.
+- Cómo trabaja: diagnóstico gratuito (formulario de 8 preguntas, 2 minutos), propuesta con plazo y precio claros, construcción de la solución, capacitación del equipo y soporte.
 - Plazo típico de un proyecto: entre 3 y 15 días laborales.
 - Idiomas del sitio: español, inglés y portugués.
-- Contacto: WhatsApp +1 829 905 6168. Agenda de diagnóstico: https://cal.com/rdmdco/30min
+- Contacto: WhatsApp +1 829 905 6168. Diagnóstico gratuito: https://rdmdco.com/diagnostico
 
 ## Especialidad
 

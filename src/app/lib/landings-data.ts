@@ -66,7 +66,7 @@ const ES: Landing[] = [
       { q: "¿Es un software que tenemos que aprender desde cero?", a: "No. Partimos de cómo trabaja hoy tu clínica y de las herramientas que ya usan. Lo que construimos se adapta a ese flujo y capacitamos a la recepción para usarlo." },
       { q: "¿Reemplaza nuestro programa de historias clínicas?", a: "No hace falta. Nos enfocamos en la operación: agenda, recordatorios, seguimiento, cobros y reportes. Si ya tienen un programa de historias clínicas, lo dejamos como está o lo conectamos cuando se puede." },
       { q: "¿Qué pasa con los datos de nuestros pacientes?", a: "Se manejan con confidencialidad. Usamos solo los datos necesarios para la operación, con acceso restringido al equipo de la clínica." },
-      { q: "¿Cuánto cuesta?", a: "Depende del alcance. En el diagnóstico gratuito de 30 minutos vemos qué conviene resolver primero y te damos un precio cerrado y un plazo antes de empezar." },
+      { q: "¿Cuánto cuesta?", a: "Depende del alcance. Con el diagnóstico gratuito vemos qué conviene resolver primero y te damos un precio cerrado y un plazo antes de empezar." },
     ],
   },
   {
@@ -122,7 +122,7 @@ const ES: Landing[] = [
       { q: "¿Funciona con varios terapeutas?", a: "Sí. La agenda se organiza por terapeuta, sala o tipo de sesión, según cómo trabaje tu centro." },
       { q: "¿Puede llevar los paquetes de sesiones?", a: "Sí. Cada paquete registra cuántas sesiones se pagaron, cuántas se usaron y cuántas faltan." },
       { q: "¿Tenemos que cambiar las herramientas que ya usamos?", a: "No necesariamente. Partimos de lo que ya tienen y lo conectamos. Solo cambiamos algo si de verdad mejora la operación." },
-      { q: "¿Cuánto cuesta?", a: "Depende del alcance. En el diagnóstico gratuito de 30 minutos definimos qué resolver primero, con precio cerrado y plazo." },
+      { q: "¿Cuánto cuesta?", a: "Depende del alcance. Con el diagnóstico gratuito definimos qué resolver primero, con precio cerrado y plazo." },
     ],
   },
   {
@@ -173,7 +173,7 @@ const ES: Landing[] = [
       { title: "Automatización de tareas repetitivas", body: "Captura de datos, generación de documentos, recordatorios de cobro y reportes que se arman solos.", serviceSlug: "gestion-procesos" },
       { title: "Herramientas conectadas", body: "Integramos tus sistemas para que la información fluya sola entre ellos, sin copiar y pegar.", serviceSlug: "arquitectura" },
     ],
-    stat: { value: "30 min", label: "de diagnóstico gratuito para encontrar qué proceso conviene resolver primero" },
+    stat: { value: "2 min", label: "para pedir el diagnóstico gratuito y ver qué proceso conviene resolver primero" },
     faqs: [
       { q: "¿Por dónde empiezo a digitalizar mi negocio?", a: "Por el proceso que más tiempo consume y que más se repite. En el diagnóstico gratuito lo identificamos contigo y te decimos si conviene resolverlo ahora." },
       { q: "¿Tengo que cambiar los programas que ya uso?", a: "Casi nunca. La mayoría de las veces conectamos lo que ya tienes. Solo proponemos cambiar algo si de verdad mejora la operación." },
@@ -265,7 +265,7 @@ const EN: Landing[] = [
       { q: "Is it software we have to learn from scratch?", a: "No. We start from how your clinic works today and the tools you already use. What we build fits that flow, and we train the front desk to use it." },
       { q: "Does it replace our clinical records software?", a: "It does not need to. We focus on operations: scheduling, reminders, follow-up, payments and reports. If you already have a clinical records program, we leave it as is or connect it when possible." },
       { q: "What happens with our patients' data?", a: "It is handled confidentially. We only use the data the operation needs, with access restricted to the clinic's team." },
-      { q: "How much does it cost?", a: "It depends on the scope. In the free 30 minute assessment we see what is worth solving first and give you a fixed price and timeline before we start." },
+      { q: "How much does it cost?", a: "It depends on the scope. With the free assessment we see what is worth solving first and give you a fixed price and timeline before we start." },
     ],
   },
   {
@@ -321,7 +321,7 @@ const EN: Landing[] = [
       { q: "Does it work with several therapists?", a: "Yes. The schedule is organized by therapist, room or session type, depending on how your center works." },
       { q: "Can it track session packages?", a: "Yes. Every package records how many sessions were paid, how many were used and how many remain." },
       { q: "Do we have to change the tools we already use?", a: "Not necessarily. We start from what you have and connect it. We only change something if it truly improves the operation." },
-      { q: "How much does it cost?", a: "It depends on the scope. In the free 30 minute assessment we define what to solve first, with a fixed price and timeline." },
+      { q: "How much does it cost?", a: "It depends on the scope. With the free assessment we define what to solve first, with a fixed price and timeline." },
     ],
   },
   {
@@ -372,7 +372,7 @@ const EN: Landing[] = [
       { title: "Repetitive task automation", body: "Data capture, document generation, payment reminders and reports that build themselves.", serviceSlug: "gestion-procesos" },
       { title: "Connected tools", body: "We integrate your systems so information flows between them on its own, with no copy and paste.", serviceSlug: "arquitectura" },
     ],
-    stat: { value: "30 min", label: "free assessment to find which process is worth solving first" },
+    stat: { value: "2 min", label: "to request the free assessment and see which process is worth solving first" },
     faqs: [
       { q: "Where do I start digitalizing my business?", a: "With the process that takes the most time and repeats the most. In the free assessment we identify it with you and tell you whether it is worth solving now." },
       { q: "Do I have to change the programs I already use?", a: "Rarely. Most of the time we connect what you have. We only suggest a change if it truly improves the operation." },
@@ -464,7 +464,7 @@ const PT: Landing[] = [
       { q: "É um software que temos que aprender do zero?", a: "Não. Partimos de como sua clínica trabalha hoje e das ferramentas que vocês já usam. O que construímos se adapta a esse fluxo e treinamos a recepção para usá-lo." },
       { q: "Substitui nosso programa de prontuários?", a: "Não precisa. Focamos na operação: agenda, lembretes, acompanhamento, pagamentos e relatórios. Se vocês já têm um programa de prontuários, deixamos como está ou o conectamos quando possível." },
       { q: "O que acontece com os dados dos nossos pacientes?", a: "São tratados com confidencialidade. Usamos só os dados necessários para a operação, com acesso restrito à equipe da clínica." },
-      { q: "Quanto custa?", a: "Depende do escopo. No diagnóstico gratuito de 30 minutos vemos o que vale resolver primeiro e passamos um preço fechado e um prazo antes de começar." },
+      { q: "Quanto custa?", a: "Depende do escopo. Com o diagnóstico gratuito vemos o que vale resolver primeiro e passamos um preço fechado e um prazo antes de começar." },
     ],
   },
   {
@@ -520,7 +520,7 @@ const PT: Landing[] = [
       { q: "Funciona com vários fisioterapeutas?", a: "Sim. A agenda é organizada por fisioterapeuta, sala ou tipo de sessão, conforme o funcionamento do seu centro." },
       { q: "Pode controlar pacotes de sessões?", a: "Sim. Cada pacote registra quantas sessões foram pagas, quantas foram usadas e quantas faltam." },
       { q: "Temos que trocar as ferramentas que já usamos?", a: "Não necessariamente. Partimos do que vocês têm e conectamos. Só mudamos algo se realmente melhora a operação." },
-      { q: "Quanto custa?", a: "Depende do escopo. No diagnóstico gratuito de 30 minutos definimos o que resolver primeiro, com preço fechado e prazo." },
+      { q: "Quanto custa?", a: "Depende do escopo. Com o diagnóstico gratuito definimos o que resolver primeiro, com preço fechado e prazo." },
     ],
   },
   {
@@ -571,7 +571,7 @@ const PT: Landing[] = [
       { title: "Automação de tarefas repetitivas", body: "Coleta de dados, geração de documentos, lembretes de cobrança e relatórios que se montam sozinhos.", serviceSlug: "gestion-procesos" },
       { title: "Ferramentas conectadas", body: "Integramos seus sistemas para que a informação flua sozinha entre eles, sem copiar e colar.", serviceSlug: "arquitectura" },
     ],
-    stat: { value: "30 min", label: "de diagnóstico gratuito para encontrar qual processo vale resolver primeiro" },
+    stat: { value: "2 min", label: "para pedir o diagnóstico gratuito e ver qual processo vale resolver primeiro" },
     faqs: [
       { q: "Por onde começo a digitalizar meu negócio?", a: "Pelo processo que mais consome tempo e que mais se repete. No diagnóstico gratuito identificamos com você e dizemos se vale resolver agora." },
       { q: "Tenho que trocar os programas que já uso?", a: "Quase nunca. Na maioria das vezes conectamos o que você já tem. Só propomos mudar algo se realmente melhora a operação." },

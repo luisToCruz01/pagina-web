@@ -56,7 +56,7 @@ const COPY: Copy<{ heading: string; more: string; tabs: TabCopy[] }> = {
         tag: "Diagnóstico de automatización",
         body: "Identificamos oportunidades concretas y armamos una hoja de ruta clara para automatizar con éxito.",
         stats: [
-          { value: "30 min", label: "Diagnóstico gratuito" },
+          { value: "2 min", label: "Diagnóstico gratuito" },
           { value: "4 pasos", label: "Del diagnóstico al soporte" },
         ],
       },
@@ -89,7 +89,7 @@ const COPY: Copy<{ heading: string; more: string; tabs: TabCopy[] }> = {
         tag: "Automation assessment",
         body: "We identify concrete opportunities and build a clear roadmap to automate successfully.",
         stats: [
-          { value: "30 min", label: "Free assessment" },
+          { value: "2 min", label: "Free assessment" },
           { value: "4 steps", label: "From assessment to support" },
         ],
       },
@@ -122,7 +122,7 @@ const COPY: Copy<{ heading: string; more: string; tabs: TabCopy[] }> = {
         tag: "Diagnóstico de automação",
         body: "Identificamos oportunidades concretas e montamos um roteiro claro para automatizar com sucesso.",
         stats: [
-          { value: "30 min", label: "Diagnóstico gratuito" },
+          { value: "2 min", label: "Diagnóstico gratuito" },
           { value: "4 etapas", label: "Do diagnóstico ao suporte" },
         ],
       },

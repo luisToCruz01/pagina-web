@@ -53,7 +53,7 @@ const COPY: Copy<{ eyebrow: string; heading: string; steps: { title: string; bod
     eyebrow: "Cómo trabajamos",
     heading: "Un método práctico para automatizar tu empresa",
     steps: [
-      { title: "Descubrir", body: "En un diagnóstico gratuito de 30 minutos analizamos tu operación y detectamos dónde se va el tiempo de tu equipo." },
+      { title: "Descubrir", body: "Con un diagnóstico gratuito analizamos tu operación y detectamos dónde se va el tiempo de tu equipo." },
       { title: "Planear", body: "Definimos juntos el alcance, los entregables y los tiempos de un plan hecho a la medida de tus procesos." },
       { title: "Construir", body: "Construimos e integramos los flujos con las herramientas que ya usas. Tú apruebas cada avance." },
       { title: "Lanzar", body: "Ponemos el sistema en marcha con tu equipo y acompañamos los primeros días de operación." },
@@ -64,7 +64,7 @@ const COPY: Copy<{ eyebrow: string; heading: string; steps: { title: string; bod
     eyebrow: "How we work",
     heading: "A practical method to automate your business",
     steps: [
-      { title: "Discover", body: "In a free 30 minute assessment we review your operation and find where your team's time goes." },
+      { title: "Discover", body: "With a free assessment we review your operation and find where your team's time goes." },
       { title: "Plan", body: "Together we define the scope, deliverables and timeline of a plan built around your processes." },
       { title: "Build", body: "We build and integrate the workflows with the tools you already use. You approve every step." },
       { title: "Launch", body: "We put the system to work with your team and stay with you through the first days of operation." },
@@ -75,7 +75,7 @@ const COPY: Copy<{ eyebrow: string; heading: string; steps: { title: string; bod
     eyebrow: "Como trabalhamos",
     heading: "Um método prático para automatizar sua empresa",
     steps: [
-      { title: "Descobrir", body: "Em um diagnóstico gratuito de 30 minutos analisamos sua operação e identificamos para onde vai o tempo da sua equipe." },
+      { title: "Descobrir", body: "Com um diagnóstico gratuito analisamos sua operação e identificamos para onde vai o tempo da sua equipe." },
       { title: "Planejar", body: "Definimos juntos o escopo, as entregas e os prazos de um plano feito sob medida para seus processos." },
       { title: "Construir", body: "Construímos e integramos os fluxos com as ferramentas que você já usa. Você aprova cada avanço." },
       { title: "Lançar", body: "Colocamos o sistema em funcionamento com sua equipe e acompanhamos os primeiros dias de operação." },
