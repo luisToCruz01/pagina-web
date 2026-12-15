@@ -11,6 +11,7 @@
 import { after } from "next/server";
 import { asLocale, type Locale } from "@/app/lib/i18n";
 import { getKnowledge, knowledgeText } from "@/app/lib/chat-knowledge";
+import { esc, telegram } from "@/app/lib/diagnostico-server";
 
 export const maxDuration = 60;
 
@@ -181,6 +182,23 @@ async function saveConversation(p: {
   if (!res.ok) console.error("chat airtable", res.status, (await res.text()).slice(0, 500));
 }
 
+// Aviso a Luis por Telegram (mismo bot y chat del diagnóstico) por cada mensaje del visitante.
+async function notifyTelegram(p: { sessionId: string; lang: Locale; page: string; count: number; question: string; reply: string; section: string }) {
+  const chatId = process.env.TELEGRAM_DIAG_CHAT_ID;
+  if (!chatId) return;
+  const head = p.count === 1 ? "Nueva conversación en el chatbot" : `Chatbot, mensaje ${p.count}`;
+  await telegram("sendMessage", {
+    chat_id: chatId,
+    parse_mode: "HTML",
+    disable_web_page_preview: true,
+    text:
+      `<b>${head}</b> · ${p.lang} · #${esc(p.sessionId.slice(0, 6))}\n` +
+      (p.count === 1 && p.page ? `Página: ${esc(p.page)}\n` : "") +
+      `\n<b>Visitante:</b> ${esc(p.question)}\n\n<b>Bot:</b> ${esc(p.reply.slice(0, 1500))}` +
+      (p.section ? `\n\nLo llevó a: ${esc(p.section)}` : ""),
+  });
+}
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || !ALLOWED_ORIGIN.test(origin)) return Response.json({ ok: false, error: "origin" }, { status: 403 });
@@ -226,14 +244,25 @@ export async function POST(request: Request) {
   const link = entry ? { href: entry.href, title: entry.title } : null;
 
   after(() =>
-    saveConversation({
-      sessionId,
-      lang,
-      page,
-      transcript: [...messages, { role: "assistant", content: reply }],
-      lastQuestion: last.content,
-      section: entry?.href ?? "",
-    }),
+    Promise.all([
+      saveConversation({
+        sessionId,
+        lang,
+        page,
+        transcript: [...messages, { role: "assistant", content: reply }],
+        lastQuestion: last.content,
+        section: entry?.href ?? "",
+      }),
+      notifyTelegram({
+        sessionId,
+        lang,
+        page,
+        count: messages.filter((m) => m.role === "user").length,
+        question: last.content,
+        reply,
+        section: entry?.href ?? "",
+      }),
+    ]),
   );
 
   return Response.json({ ok: true, reply, link });
