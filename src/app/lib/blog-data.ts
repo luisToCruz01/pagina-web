@@ -36,6 +36,83 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "recordatorios-de-citas-por-whatsapp",
+    category: "Clínicas",
+    title: "Recordatorios de citas por WhatsApp: cómo funcionan y qué decir en el mensaje",
+    excerpt:
+      "Un recordatorio que reduce ausencias depende de dos cosas: cómo se dispara desde la agenda y qué le dice al paciente. Aquí están las dos, con mensajes de ejemplo.",
+    author: "Editorial RDMD",
+    dateISO: "2026-12-21",
+    dateLabel: "21 de diciembre, 2026",
+    readingTime: "6 min de lectura",
+    image: "/blog/recordatorios-de-citas-por-whatsapp.webp",
+    imageAlt: "Portada tipográfica: Recordatorios de citas por WhatsApp: cómo funcionan y qué decir en el mensaje",
+    hook: "Muchas clínicas ya mandan recordatorios por WhatsApp. Algunas ven la agenda más llena y otras siguen con los mismos huecos. La diferencia está en lo que pasa antes y después de que el mensaje sale.",
+    blocks: [
+      { type: "p", text: "WhatsApp es el canal donde los pacientes en República Dominicana ya leen y responden. Por eso casi todas las clínicas privadas lo usan para recordar citas, aunque de formas muy distintas: desde la recepcionista que copia y pega el mismo texto desde su celular, hasta el sistema que envía cada mensaje solo, a la misma hora, con los datos de cada paciente." },
+      { type: "p", text: "En nuestro artículo sobre cómo reducir las ausencias vimos la secuencia básica de confirmación. Aquí vamos al detalle práctico: qué pasa por dentro cuando un recordatorio sale de forma automática, qué necesita la clínica para tenerlo, qué conviene escribir en cada mensaje y qué hacer con las respuestas." },
+
+      { type: "h2", text: "De la agenda al mensaje", id: "de-la-agenda-al-mensaje" },
+      { type: "p", text: "Un recordatorio automático es una regla conectada a la agenda. Cada cita ya tiene fecha, hora, paciente, teléfono y especialista. A una hora fija, el sistema revisa las citas del día siguiente y le envía a cada paciente su mensaje con sus propios datos. Nadie tiene que acordarse de hacerlo, y los días con la sala llena el recordatorio sale igual que los días tranquilos." },
+      { type: "p", text: "Para que eso funcione, la clínica necesita cuatro piezas:" },
+      { type: "list", items: [
+        "Una agenda digital donde cada cita tenga el teléfono del paciente completo, con el código de país.",
+        "Un texto base para cada momento: al agendar, el día anterior y el mismo día si no hubo respuesta.",
+        "Una cuenta de WhatsApp para empresas desde la que salen los mensajes.",
+        "Un lugar donde quedan registradas las respuestas, para que la agenda muestre quién confirmó y quién no.",
+      ]},
+      { type: "p", text: "Si hoy la agenda vive en una libreta o en hojas sueltas, ese es el primer paso. Sin una agenda digital no hay de dónde sacar los datos para el mensaje." },
+
+      { type: "h2", text: "El número desde el que salen los mensajes", id: "numero-de-envio" },
+      { type: "p", text: "Enviar mensajes automáticos a muchos pacientes se hace por la vía oficial de WhatsApp para empresas, la plataforma de Meta, y no desde la aplicación del celular. La vía oficial tiene tres reglas que conviene conocer desde el principio." },
+      { type: "list", items: [
+        "Los mensajes que inicia la clínica usan plantillas aprobadas por Meta. Cada plantilla tiene espacios variables, como el nombre, la fecha y la hora, que el sistema llena en cada envío. Se aprueban una vez y se reutilizan.",
+        "El paciente tiene que haber aceptado recibir mensajes de la clínica. Se resuelve al agendar, con una pregunta de recepción o una casilla en el formulario.",
+        "Los mensajes iniciados por la empresa tienen un costo por envío que fija Meta según el tipo de mensaje y el país.",
+      ]},
+      { type: "p", text: "A cambio, el envío es estable, el número queda verificado a nombre de la clínica y no corre el riesgo de bloqueo que tiene un celular personal cuando manda muchos mensajes iguales. Cuando el paciente responde, se abre una ventana para conversar con él sin necesidad de plantilla." },
+
+      { type: "stat", value: "24 horas", label: "la ventana que abre la respuesta del paciente para conversar libremente por la vía oficial de WhatsApp" },
+
+      { type: "h2", text: "Qué decir: tres mensajes de ejemplo", id: "mensajes-de-ejemplo" },
+      { type: "p", text: "Estos textos sirven de base para adaptar al tono de cada clínica. Lo que está entre corchetes se llena solo desde la agenda." },
+      { type: "list", items: [
+        "Al agendar: Hola [nombre], le confirmamos su cita con [especialista] el [día y fecha] a las [hora] en [clínica], [dirección]. Recuerde traer [indicación previa]. Si necesita cambiar la cita, responda a este mensaje.",
+        "Un día antes: Hola [nombre], le recordamos su cita de mañana a las [hora] con [especialista]. ¿Nos confirma su asistencia? Puede elegir Confirmar, Reprogramar o Cancelar.",
+        "El mismo día, solo si no hubo respuesta: Hola [nombre], le esperamos hoy a las [hora] en [clínica]. Si ya no puede venir, avísenos por aquí y le buscamos otro horario.",
+      ]},
+      { type: "p", text: "En la vía oficial, las tres opciones del segundo mensaje pueden ir como botones de respuesta rápida. El paciente toca uno y listo, sin escribir. Cuanto menos esfuerzo pide la respuesta, más pacientes responden." },
+      { type: "p", text: "Fíjate en lo que los tres mensajes tienen en común: son cortos, usan el nombre del paciente y del especialista, traen todos los datos en el mismo texto y dejan claro cómo cambiar o cancelar. Ninguno suena a cobro ni a advertencia." },
+
+      { type: "h2", text: "Qué pasa cuando el paciente responde", id: "cuando-el-paciente-responde" },
+      { type: "p", text: "Esta es la parte que más se descuida. Un recordatorio que pide confirmar y cuya respuesta nadie lee a tiempo no cambia nada en la agenda. Cada respuesta posible necesita un destino claro:" },
+      { type: "list", items: [
+        "Confirmar: la cita se marca como confirmada en la agenda, sin que nadie tenga que tocarla.",
+        "Reprogramar: el paciente recibe horarios disponibles para elegir, o pasa a recepción con un aviso y el contexto de su cita.",
+        "Cancelar: el espacio se libera en la agenda y se puede ofrecer a la lista de espera.",
+        "Una pregunta abierta, como el precio, el parqueo o cómo llegar: pasa a una persona de recepción, que ve de qué cita se trata antes de contestar.",
+      ]},
+      { type: "p", text: "La regla es que ninguna respuesta se quede sin dueño. Lo automático resuelve lo repetitivo y deja a la recepción lo que necesita criterio y trato humano." },
+
+      { type: "callout", title: "Caso real", body: "Un centro de estética con tres cabinas enviaba los recordatorios desde el celular de la recepción, uno por uno, copiando el mismo texto cada tarde. Las respuestas llegaban mezcladas con consultas de Instagram y a veces se veían horas después, cuando ya no daba tiempo de ofrecer el espacio a otra clienta. El centro pasó a la vía oficial con una plantilla para cada momento y botones de respuesta. Ahora las confirmaciones se marcan solas en la agenda, las cancelaciones liberan el espacio en el momento y la recepción solo recibe las conversaciones que necesitan a una persona." },
+
+      { type: "h2", text: "Errores comunes al empezar", id: "errores-comunes" },
+      { type: "list", items: [
+        "Enviar el recordatorio a una hora en que nadie lo ve. Funciona mejor a media mañana o a primera hora de la tarde del día anterior.",
+        "Mensajes largos con todas las políticas de la clínica. Lo importante se pierde entre párrafos.",
+        "Pedir confirmación sin decir cómo cancelar. El paciente que no puede ir y no sabe cómo avisar simplemente no va.",
+        "Usar un número que nadie atiende. Si el paciente responde con una duda y no recibe respuesta, la confianza baja.",
+        "Teléfonos incompletos o mal escritos en la agenda. El mensaje nunca llega y nadie se entera.",
+      ]},
+
+      { type: "h2", text: "Por dónde empezar", id: "por-donde-empezar" },
+      { type: "p", text: "Antes de cualquier herramienta, revisa tres cosas: que la agenda tenga los teléfonos completos, que los tres mensajes estén escritos con el tono de tu clínica y que esté decidido quién atiende las respuestas que no son automáticas. Con eso resuelto, conectar la agenda a la vía oficial de WhatsApp es un trabajo de días." },
+      { type: "p", text: "El resultado es una recepción que deja de pasar la tarde enviando mensajes uno por uno, una agenda que muestra en todo momento quién viene, y pacientes que reciben atención desde antes de llegar. Si quieres ver cómo se arma esto en tu clínica, en nuestra página de Recordatorios de citas por WhatsApp explicamos cómo funciona y qué incluye." },
+    ],
+    relatedSlugs: ["como-reducir-ausencias-pacientes-clinica", "que-procesos-automatizar-primero"],
+  },
+
+  {
     slug: "como-reducir-ausencias-pacientes-clinica",
     category: "Clínicas",
     title: "Cómo reducir las ausencias de pacientes en tu clínica",

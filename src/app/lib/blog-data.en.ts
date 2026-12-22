@@ -2,6 +2,78 @@
 import type { ArticleTranslation } from "./blog-i18n";
 
 export const ARTICLES_EN: Record<string, ArticleTranslation> = {
+  "recordatorios-de-citas-por-whatsapp": {
+    category: "Clinics",
+    title: "WhatsApp appointment reminders: how they work and what to say in the message",
+    excerpt:
+      "A reminder that reduces no-shows depends on two things: how it is triggered from the schedule and what it tells the patient. Here are both, with sample messages.",
+    author: "RDMD Editorial",
+    dateLabel: "December 21, 2026",
+    readingTime: "6 min read",
+    imageAlt: "Typographic cover: WhatsApp appointment reminders: how they work and what to say in the message",
+    hook: "Many clinics already send reminders on WhatsApp. Some see a fuller schedule and others keep the same empty slots. The difference lies in what happens before and after the message goes out.",
+    blocks: [
+      { type: "p", text: "WhatsApp is the channel where patients in the Dominican Republic already read and reply. That is why almost every private clinic uses it to remind patients of appointments, though in very different ways: from the receptionist who copies and pastes the same text from a phone, to the system that sends each message on its own, at the same time, with each patient's details." },
+      { type: "p", text: "In our article on reducing no-shows we covered the basic confirmation sequence. Here we go into the practical detail: what happens behind the scenes when a reminder goes out automatically, what the clinic needs to have one, what to write in each message and what to do with the replies." },
+
+      { type: "h2", text: "From the schedule to the message", id: "de-la-agenda-al-mensaje" },
+      { type: "p", text: "An automatic reminder is a rule connected to the schedule. Each appointment already has a date, time, patient, phone number and specialist. At a fixed time, the system checks the next day's appointments and sends each patient a message with their own details. Nobody has to remember to do it, and on days with a full waiting room the reminder goes out just like on quiet days." },
+      { type: "p", text: "For that to work, the clinic needs four pieces:" },
+      { type: "list", items: [
+        "A digital schedule where every appointment has the patient's full phone number, including the country code.",
+        "A base text for each moment: when booking, the day before and the same day if there was no reply.",
+        "A WhatsApp business account the messages are sent from.",
+        "A place where replies are recorded, so the schedule shows who confirmed and who did not.",
+      ]},
+      { type: "p", text: "If the schedule lives in a notebook or on loose sheets today, that is the first step. Without a digital schedule there is nowhere to pull the message details from." },
+
+      { type: "h2", text: "The number the messages come from", id: "numero-de-envio" },
+      { type: "p", text: "Sending automatic messages to many patients is done through the official WhatsApp channel for businesses, Meta's platform, not from the phone app. The official channel has three rules worth knowing from the start." },
+      { type: "list", items: [
+        "Messages the clinic starts use templates approved by Meta. Each template has variable fields, such as the name, date and time, that the system fills in on every send. They are approved once and reused.",
+        "The patient must have agreed to receive messages from the clinic. This is handled at booking, with a question from the front desk or a checkbox on the form.",
+        "Messages started by the business have a per-message cost set by Meta according to the message type and the country.",
+      ]},
+      { type: "p", text: "In return, sending is stable, the number is verified in the clinic's name and it does not run the risk of being blocked that a personal phone faces when it sends many identical messages. When the patient replies, a window opens to talk with them without needing a template." },
+
+      { type: "stat", value: "24 hours", label: "the window a patient's reply opens for free conversation on the official WhatsApp channel" },
+
+      { type: "h2", text: "What to say: three sample messages", id: "mensajes-de-ejemplo" },
+      { type: "p", text: "These texts are a starting point to adapt to each clinic's tone. Whatever is in brackets is filled in automatically from the schedule." },
+      { type: "list", items: [
+        "When booking: Hello [name], we confirm your appointment with [specialist] on [day and date] at [time] at [clinic], [address]. Please remember to bring [prior instructions]. If you need to change the appointment, reply to this message.",
+        "The day before: Hello [name], this is a reminder of your appointment tomorrow at [time] with [specialist]. Can you confirm you will attend? You can choose Confirm, Reschedule or Cancel.",
+        "The same day, only if there was no reply: Hello [name], we look forward to seeing you today at [time] at [clinic]. If you can no longer make it, let us know here and we will find you another time.",
+      ]},
+      { type: "p", text: "On the official channel, the three options in the second message can be quick reply buttons. The patient taps one and that is it, no typing. The less effort a reply takes, the more patients reply." },
+      { type: "p", text: "Notice what the three messages have in common: they are short, they use the patient's and the specialist's names, they include all the details in the same text and they make it clear how to change or cancel. None of them sounds like a bill or a warning." },
+
+      { type: "h2", text: "What happens when the patient replies", id: "cuando-el-paciente-responde" },
+      { type: "p", text: "This is the most neglected part. A reminder that asks for confirmation, with a reply nobody reads in time, changes nothing on the schedule. Every possible reply needs a clear destination:" },
+      { type: "list", items: [
+        "Confirm: the appointment is marked as confirmed on the schedule, without anyone touching it.",
+        "Reschedule: the patient receives available times to choose from, or is passed to the front desk with a notice and the context of the appointment.",
+        "Cancel: the slot is freed on the schedule and can be offered to the waiting list.",
+        "An open question, such as the price, parking or directions: it goes to a person at the front desk, who sees which appointment it is about before answering.",
+      ]},
+      { type: "p", text: "The rule is that no reply is left without an owner. Automation handles the repetitive part and leaves the front desk what needs judgment and a human touch." },
+
+      { type: "callout", title: "Real case", body: "An aesthetics center with three treatment rooms sent reminders from the front desk phone, one by one, copying the same text every afternoon. Replies arrived mixed with Instagram inquiries and were sometimes seen hours later, when it was too late to offer the slot to another client. The center moved to the official channel with a template for each moment and reply buttons. Now confirmations are marked on the schedule automatically, cancellations free the slot right away and the front desk only receives the conversations that need a person." },
+
+      { type: "h2", text: "Common mistakes when starting out", id: "errores-comunes" },
+      { type: "list", items: [
+        "Sending the reminder at a time when nobody sees it. It works better mid-morning or early afternoon the day before.",
+        "Long messages with every clinic policy. What matters gets lost between paragraphs.",
+        "Asking for confirmation without saying how to cancel. A patient who cannot come and does not know how to let you know simply does not show up.",
+        "Using a number nobody answers. If the patient replies with a question and gets no answer, trust drops.",
+        "Incomplete or mistyped phone numbers on the schedule. The message never arrives and nobody notices.",
+      ]},
+
+      { type: "h2", text: "Where to start", id: "por-donde-empezar" },
+      { type: "p", text: "Before any tool, check three things: that the schedule has complete phone numbers, that the three messages are written in your clinic's tone and that it is decided who handles the replies that are not automatic. With that in place, connecting the schedule to the official WhatsApp channel is a matter of days." },
+      { type: "p", text: "The result is a front desk that no longer spends the afternoon sending messages one by one, a schedule that shows at all times who is coming, and patients who receive care before they even arrive. If you want to see how this is set up at your clinic, our WhatsApp appointment reminders page explains how it works and what it includes." },
+    ],
+  },
   "como-reducir-ausencias-pacientes-clinica": {
     category: "Clinics",
     title: "How to reduce patient no-shows at your clinic",

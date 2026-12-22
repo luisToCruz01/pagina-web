@@ -2,6 +2,78 @@
 import type { ArticleTranslation } from "./blog-i18n";
 
 export const ARTICLES_PT: Record<string, ArticleTranslation> = {
+  "recordatorios-de-citas-por-whatsapp": {
+    category: "Clínicas",
+    title: "Lembretes de consulta pelo WhatsApp: como funcionam e o que dizer na mensagem",
+    excerpt:
+      "Um lembrete que reduz faltas depende de duas coisas: como ele é disparado a partir da agenda e o que ele diz ao paciente. Aqui estão as duas, com mensagens de exemplo.",
+    author: "Editorial RDMD",
+    dateLabel: "21 de dezembro de 2026",
+    readingTime: "6 min de leitura",
+    imageAlt: "Capa tipográfica: Lembretes de consulta pelo WhatsApp: como funcionam e o que dizer na mensagem",
+    hook: "Muitas clínicas já enviam lembretes pelo WhatsApp. Algumas veem a agenda mais cheia e outras continuam com os mesmos horários vazios. A diferença está no que acontece antes e depois de a mensagem sair.",
+    blocks: [
+      { type: "p", text: "O WhatsApp é o canal onde os pacientes na República Dominicana já leem e respondem. Por isso quase todas as clínicas particulares o usam para lembrar consultas, embora de formas muito diferentes: desde a recepcionista que copia e cola o mesmo texto pelo celular até o sistema que envia cada mensagem sozinho, no mesmo horário, com os dados de cada paciente." },
+      { type: "p", text: "No nosso artigo sobre como reduzir as faltas vimos a sequência básica de confirmação. Aqui vamos ao detalhe prático: o que acontece por dentro quando um lembrete sai de forma automática, o que a clínica precisa para tê-lo, o que convém escrever em cada mensagem e o que fazer com as respostas." },
+
+      { type: "h2", text: "Da agenda à mensagem", id: "de-la-agenda-al-mensaje" },
+      { type: "p", text: "Um lembrete automático é uma regra conectada à agenda. Cada consulta já tem data, horário, paciente, telefone e especialista. Em um horário fixo, o sistema revisa as consultas do dia seguinte e envia a cada paciente sua mensagem com seus próprios dados. Ninguém precisa se lembrar de fazer isso, e nos dias de sala cheia o lembrete sai igual aos dias tranquilos." },
+      { type: "p", text: "Para que isso funcione, a clínica precisa de quatro peças:" },
+      { type: "list", items: [
+        "Uma agenda digital em que cada consulta tenha o telefone completo do paciente, com o código do país.",
+        "Um texto base para cada momento: ao agendar, no dia anterior e no mesmo dia se não houve resposta.",
+        "Uma conta de WhatsApp para empresas de onde saem as mensagens.",
+        "Um lugar onde as respostas ficam registradas, para que a agenda mostre quem confirmou e quem não confirmou.",
+      ]},
+      { type: "p", text: "Se hoje a agenda vive em um caderno ou em folhas soltas, esse é o primeiro passo. Sem uma agenda digital não há de onde tirar os dados para a mensagem." },
+
+      { type: "h2", text: "O número de onde saem as mensagens", id: "numero-de-envio" },
+      { type: "p", text: "Enviar mensagens automáticas para muitos pacientes é feito pela via oficial do WhatsApp para empresas, a plataforma da Meta, e não pelo aplicativo do celular. A via oficial tem três regras que vale conhecer desde o começo." },
+      { type: "list", items: [
+        "As mensagens que a clínica inicia usam modelos aprovados pela Meta. Cada modelo tem campos variáveis, como o nome, a data e o horário, que o sistema preenche em cada envio. São aprovados uma vez e reutilizados.",
+        "O paciente precisa ter aceitado receber mensagens da clínica. Isso se resolve ao agendar, com uma pergunta da recepção ou uma caixa no formulário.",
+        "As mensagens iniciadas pela empresa têm um custo por envio definido pela Meta conforme o tipo de mensagem e o país.",
+      ]},
+      { type: "p", text: "Em troca, o envio é estável, o número fica verificado em nome da clínica e não corre o risco de bloqueio que um celular pessoal tem quando envia muitas mensagens iguais. Quando o paciente responde, abre-se uma janela para conversar com ele sem precisar de modelo." },
+
+      { type: "stat", value: "24 horas", label: "a janela que a resposta do paciente abre para conversar livremente pela via oficial do WhatsApp" },
+
+      { type: "h2", text: "O que dizer: três mensagens de exemplo", id: "mensajes-de-ejemplo" },
+      { type: "p", text: "Estes textos servem de base para adaptar ao tom de cada clínica. O que está entre colchetes é preenchido sozinho a partir da agenda." },
+      { type: "list", items: [
+        "Ao agendar: Olá [nome], confirmamos sua consulta com [especialista] em [dia e data] às [horário] na [clínica], [endereço]. Lembre-se de trazer [orientação prévia]. Se precisar mudar a consulta, responda a esta mensagem.",
+        "Um dia antes: Olá [nome], lembramos sua consulta de amanhã às [horário] com [especialista]. Pode nos confirmar sua presença? Você pode escolher Confirmar, Remarcar ou Cancelar.",
+        "No mesmo dia, só se não houve resposta: Olá [nome], esperamos você hoje às [horário] na [clínica]. Se não puder mais vir, avise por aqui e buscamos outro horário.",
+      ]},
+      { type: "p", text: "Na via oficial, as três opções da segunda mensagem podem ir como botões de resposta rápida. O paciente toca em um e pronto, sem digitar. Quanto menos esforço a resposta exige, mais pacientes respondem." },
+      { type: "p", text: "Repare no que as três mensagens têm em comum: são curtas, usam o nome do paciente e do especialista, trazem todos os dados no mesmo texto e deixam claro como mudar ou cancelar. Nenhuma soa como cobrança ou advertência." },
+
+      { type: "h2", text: "O que acontece quando o paciente responde", id: "cuando-el-paciente-responde" },
+      { type: "p", text: "Esta é a parte mais descuidada. Um lembrete que pede confirmação, cuja resposta ninguém lê a tempo, não muda nada na agenda. Cada resposta possível precisa de um destino claro:" },
+      { type: "list", items: [
+        "Confirmar: a consulta é marcada como confirmada na agenda, sem que ninguém precise mexer nela.",
+        "Remarcar: o paciente recebe horários disponíveis para escolher, ou passa para a recepção com um aviso e o contexto da consulta.",
+        "Cancelar: o horário é liberado na agenda e pode ser oferecido à lista de espera.",
+        "Uma pergunta aberta, como o preço, o estacionamento ou como chegar: vai para uma pessoa da recepção, que vê de qual consulta se trata antes de responder.",
+      ]},
+      { type: "p", text: "A regra é que nenhuma resposta fique sem dono. O automático resolve o repetitivo e deixa para a recepção o que precisa de critério e atendimento humano." },
+
+      { type: "callout", title: "Caso real", body: "Um centro de estética com três salas enviava os lembretes pelo celular da recepção, um por um, copiando o mesmo texto toda tarde. As respostas chegavam misturadas com mensagens do Instagram e às vezes eram vistas horas depois, quando já não dava tempo de oferecer o horário a outra cliente. O centro passou para a via oficial com um modelo para cada momento e botões de resposta. Agora as confirmações são marcadas sozinhas na agenda, os cancelamentos liberam o horário na hora e a recepção só recebe as conversas que precisam de uma pessoa." },
+
+      { type: "h2", text: "Erros comuns ao começar", id: "errores-comunes" },
+      { type: "list", items: [
+        "Enviar o lembrete em um horário em que ninguém vê. Funciona melhor no meio da manhã ou no começo da tarde do dia anterior.",
+        "Mensagens longas com todas as políticas da clínica. O importante se perde entre parágrafos.",
+        "Pedir confirmação sem dizer como cancelar. O paciente que não pode ir e não sabe como avisar simplesmente não vai.",
+        "Usar um número que ninguém atende. Se o paciente responde com uma dúvida e não recebe resposta, a confiança cai.",
+        "Telefones incompletos ou digitados errado na agenda. A mensagem nunca chega e ninguém percebe.",
+      ]},
+
+      { type: "h2", text: "Por onde começar", id: "por-donde-empezar" },
+      { type: "p", text: "Antes de qualquer ferramenta, revise três coisas: que a agenda tenha os telefones completos, que as três mensagens estejam escritas no tom da sua clínica e que esteja decidido quem atende as respostas que não são automáticas. Com isso resolvido, conectar a agenda à via oficial do WhatsApp é um trabalho de dias." },
+      { type: "p", text: "O resultado é uma recepção que deixa de passar a tarde enviando mensagens uma por uma, uma agenda que mostra a todo momento quem vem, e pacientes que recebem atenção antes mesmo de chegar. Se quiser ver como isso é montado na sua clínica, na nossa página de Lembretes de consulta pelo WhatsApp explicamos como funciona e o que inclui." },
+    ],
+  },
   "como-reducir-ausencias-pacientes-clinica": {
     category: "Clínicas",
     title: "Como reduzir as faltas de pacientes na sua clínica",
